@@ -1,0 +1,2242 @@
+[
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      4719
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "中文",
+    "bytes": [
+      503
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "EN",
+    "bytes": [
+      518
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Increment",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      213
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Dark",
+    "bytes": [
+      2584
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Light",
+    "bytes": [
+      2583
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Reset",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      162
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      218
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      115
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Add",
+    "bytes": [
+      1218
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      5462
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 960",
+    "bytes": [
+      2485
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      4719
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "中文",
+    "bytes": [
+      503
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "EN",
+    "bytes": [
+      518
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Increment",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      213
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Dark",
+    "bytes": [
+      2584
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Light",
+    "bytes": [
+      2583
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Reset",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      162
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      218
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      115
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Add",
+    "bytes": [
+      1218
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      5462
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 960",
+    "bytes": [
+      2485
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      4719
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "中文",
+    "bytes": [
+      503
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "EN",
+    "bytes": [
+      518
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Increment",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      213
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Dark",
+    "bytes": [
+      2584
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Light",
+    "bytes": [
+      2583
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Reset",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      162
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      218
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      115
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Add",
+    "bytes": [
+      1218
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      5462
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 960",
+    "bytes": [
+      2485
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      4719
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "中文",
+    "bytes": [
+      503
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "EN",
+    "bytes": [
+      518
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Increment",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      213
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Dark",
+    "bytes": [
+      2584
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Light",
+    "bytes": [
+      2583
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Reset",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      162
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      218
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      115
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Add",
+    "bytes": [
+      1218
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      5462
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 960",
+    "bytes": [
+      2485
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      4719
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "中文",
+    "bytes": [
+      503
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "EN",
+    "bytes": [
+      518
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Increment",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      213
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Dark",
+    "bytes": [
+      2584
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Light",
+    "bytes": [
+      2583
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Reset",
+    "bytes": [
+      19
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Switch the theme",
+    "bytes": [
+      162
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      218
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "New task",
+    "bytes": [
+      115
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Add",
+    "bytes": [
+      1218
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      5462
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "scroll 960",
+    "bytes": [
+      2485
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      13920
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Change units",
+    "bytes": [
+      880
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Search runs",
+    "bytes": [
+      8553
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      13920
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Change units",
+    "bytes": [
+      880
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Search runs",
+    "bytes": [
+      8553
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      13920
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Change units",
+    "bytes": [
+      880
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Search runs",
+    "bytes": [
+      8553
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      13920
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Change units",
+    "bytes": [
+      880
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Search runs",
+    "bytes": [
+      8553
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      13920
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Change units",
+    "bytes": [
+      880
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "Search runs",
+    "bytes": [
+      8553
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      5500
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1511
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1244
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      5500
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1511
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1244
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      5500
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1511
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1244
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      5500
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1511
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1244
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      5500
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "indexed",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1511
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "indexed",
+    "action": "load",
+    "bytes": [
+      1244
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      6420
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "中文",
+    "bytes": [
+      549
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "EN",
+    "bytes": [
+      564
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Increment",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6480
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Dark",
+    "bytes": [
+      3048
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Light",
+    "bytes": [
+      3047
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Reset",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6338
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      239
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      117
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Add",
+    "bytes": [
+      7522
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      18596
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 960",
+    "bytes": [
+      20935
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      6420
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "中文",
+    "bytes": [
+      549
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "EN",
+    "bytes": [
+      564
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Increment",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6480
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Dark",
+    "bytes": [
+      3048
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Light",
+    "bytes": [
+      3047
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Reset",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6338
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      239
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      117
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Add",
+    "bytes": [
+      7522
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      18596
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 960",
+    "bytes": [
+      20935
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      6420
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "中文",
+    "bytes": [
+      549
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "EN",
+    "bytes": [
+      564
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Increment",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6480
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Dark",
+    "bytes": [
+      3048
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Light",
+    "bytes": [
+      3047
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Reset",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6338
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      239
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      117
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Add",
+    "bytes": [
+      7522
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      18596
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 960",
+    "bytes": [
+      20935
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      6420
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "中文",
+    "bytes": [
+      549
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "EN",
+    "bytes": [
+      564
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Increment",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6480
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Dark",
+    "bytes": [
+      3048
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Light",
+    "bytes": [
+      3047
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Reset",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6338
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      239
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      117
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Add",
+    "bytes": [
+      7522
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      18596
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 960",
+    "bytes": [
+      20935
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      6420
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "中文",
+    "bytes": [
+      549
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "EN",
+    "bytes": [
+      564
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Increment",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6480
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Dark",
+    "bytes": [
+      3048
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Light",
+    "bytes": [
+      3047
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Reset",
+    "bytes": [
+      21
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Switch the theme",
+    "bytes": [
+      6338
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      239
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "New task",
+    "bytes": [
+      117
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Add",
+    "bytes": [
+      7522
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 60",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 0",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Explore 100,000 rows",
+    "bytes": [
+      18596
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "studio",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "scroll 960",
+    "bytes": [
+      20935
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      38424
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Change units",
+    "bytes": [
+      952
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Search runs",
+    "bytes": [
+      32708
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      38424
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Change units",
+    "bytes": [
+      952
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Search runs",
+    "bytes": [
+      32708
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      38424
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Change units",
+    "bytes": [
+      952
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Search runs",
+    "bytes": [
+      32708
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      38424
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Change units",
+    "bytes": [
+      952
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Search runs",
+    "bytes": [
+      32708
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      38424
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Change units",
+    "bytes": [
+      952
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "stride",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "Search runs",
+    "bytes": [
+      32708
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      11191
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1879
+    ]
+  },
+  {
+    "target": "wechat",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1566
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      11191
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1879
+    ]
+  },
+  {
+    "target": "douyin",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1566
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      11191
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1879
+    ]
+  },
+  {
+    "target": "alipay",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1566
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      11191
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1879
+    ]
+  },
+  {
+    "target": "baidu",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1566
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      11191
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/home/index",
+    "format": "rows",
+    "action": "查看晴空",
+    "bytes": []
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1879
+    ]
+  },
+  {
+    "target": "kuaishou",
+    "app": "palette",
+    "path": "pages/color/index",
+    "format": "rows",
+    "action": "load",
+    "bytes": [
+      1566
+    ]
+  }
+]

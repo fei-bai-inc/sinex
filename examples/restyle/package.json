@@ -1,0 +1,20 @@
+{
+  "name": "sinex-restyle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sinex": "sinex",
+    "dev": "sinex dev",
+    "build": "sinex build web"
+  },
+  "dependencies": {
+    "@shopify/restyle": "2.4.5",
+    "react": "^19.3.0",
+    "react-native": "file:../../packages/cli/templates/react-native",
+    "sinex": "0.1.0"
+  },
+  "devDependencies": {
+    "@sinex/cli": "0.1.0"
+  }
+}

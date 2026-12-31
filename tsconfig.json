@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/sinex" },
+    { "path": "packages/cli" },
+    { "path": "examples/studio" },
+    { "path": "examples/mini-pages" },
+    { "path": "examples/restyle" }
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "target": "wechat",
+    "pages": [
+      "pages/home/index",
+      "pages/color/index"
+    ],
+    "bytes": 279892,
+    "scriptBytes": 179233,
+    "styleBytes": 88690,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "douyin",
+    "pages": [
+      "pages/home/index",
+      "pages/color/index"
+    ],
+    "bytes": 279891,
+    "scriptBytes": 179233,
+    "styleBytes": 88690,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "alipay",
+    "pages": [
+      "pages/home/index",
+      "pages/color/index"
+    ],
+    "bytes": 279757,
+    "scriptBytes": 179223,
+    "styleBytes": 88690,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "baidu",
+    "pages": [
+      "pages/home/index",
+      "pages/color/index"
+    ],
+    "bytes": 279770,
+    "scriptBytes": 179234,
+    "styleBytes": 88690,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "kuaishou",
+    "pages": [
+      "pages/home/index",
+      "pages/color/index"
+    ],
+    "bytes": 279775,
+    "scriptBytes": 179235,
+    "styleBytes": 88690,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  }
+]

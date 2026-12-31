@@ -1,0 +1,65 @@
+// Separate release APKs so no process pays for another implementation's runtime.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.13.2' }
+}
+subprojects { peer ->
+    apply plugin: 'com.android.application'
+    android {
+        namespace 'dev.sinex'
+        compileSdk 36
+        ndkVersion '29.0.14206865'
+        defaultConfig {
+            applicationId 'dev.sinex.peer.' + peer.name + (rootProject.hasProperty('touchGrid') ? '.touch' : '')
+            minSdk 28
+            targetSdk 36
+            versionCode 1
+            versionName '1.0'
+            ndk { abiFilters 'arm64-v8a' }
+            if (peer.name == 'reactnative') {
+                externalNativeBuild {
+                    cmake {
+                        arguments '-DANDROID_STL=c++_shared',
+                            "-DPROJECT_BUILD_DIR=${peer.layout.buildDirectory.get().asFile}",
+                            "-DREACT_ANDROID_DIR=${rootProject.file('../rn/node_modules/react-native/ReactAndroid')}",
+                            '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                    }
+                }
+            }
+        }
+        if (peer.name == 'reactnative') {
+            buildFeatures { prefab true }
+            externalNativeBuild { cmake { path 'CMakeLists.txt'; version '3.22.1' } }
+        }
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+        }
+        buildTypes {
+            release {
+                debuggable false
+                signingConfig signingConfigs.debug
+                minifyEnabled true
+                shrinkResources true
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), rootProject.file('peers.pro')
+            }
+        }
+        // Each fixture is installed only on an isolated benchmark device.
+        lint { checkReleaseBuilds false }
+        packaging { jniLibs { pickFirsts += ['**/libc++_shared.so'] } }
+    }
+    dependencies {
+        if (peer.name == 'flutter') {
+            def engine = '1.0.0-9cd60c2018612c4602571f959abc20236181c996'
+            implementation 'io.flutter:flutter_embedding_release:' + engine
+            implementation 'io.flutter:arm64_v8a_release:' + engine
+        }
+        if (peer.name == 'reactnative') {
+            implementation 'com.facebook.react:react-android:0.89.1'
+            implementation 'com.facebook.hermes:hermes-android:260318099.0.9'
+        }
+    }
+    tasks.register('fetchRelease') {
+        doLast { configurations.releaseRuntimeClasspath.files.each { println it.name } }
+    }
+}

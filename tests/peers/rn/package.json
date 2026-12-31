@@ -1,0 +1,10 @@
+{
+  "name": "sinex-rn-peer",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "react-native": "0.89.1"
+  }
+}

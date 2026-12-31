@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+import os, sys
+args=[a for a in sys.argv[1:] if not a.startswith('--target=') and a not in ('-lgcc_s', '-lgcc','-lunwind','-Wl,-Bdynamic','-Wl,-Bstatic')]
+os.execvp('zig',['zig','cc','-target','x86_64-linux-gnu']+args+(['-lunwind'] if '-nodefaultlibs' in args else []))

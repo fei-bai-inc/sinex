@@ -1,0 +1,46 @@
+[
+  {
+    "round": 1,
+    "top": 142,
+    "end": 1129,
+    "width": 1080,
+    "height": 2424,
+    "compared": 1065960,
+    "above": 117,
+    "content": 0,
+    "below": 0
+  },
+  {
+    "round": 2,
+    "top": 142,
+    "end": 1129,
+    "width": 1080,
+    "height": 2424,
+    "compared": 1065960,
+    "above": 591,
+    "content": 0,
+    "below": 0
+  },
+  {
+    "round": 3,
+    "top": 142,
+    "end": 1129,
+    "width": 1080,
+    "height": 2424,
+    "compared": 1065960,
+    "above": 399,
+    "content": 0,
+    "below": 0
+  },
+  {
+    "round": 4,
+    "top": 142,
+    "end": 1129,
+    "width": 1080,
+    "height": 2424,
+    "compared": 1065960,
+    "above": 235,
+    "content": 0,
+    "below": 0
+  }
+]

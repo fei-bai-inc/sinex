@@ -1,0 +1,510 @@
+{
+  "chromium-canvas": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "safeTopPixels": 0,
+    "rectangles": {
+      "counter": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "increment": {
+        "maxLogicalOffset": 0.667,
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "maxLogicalOffset": 0.333,
+        "maxChannelDelta": 0
+      },
+      "tasks": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "newTask": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "list": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          58
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "caption": {
+        "bounds": [
+          46,
+          113,
+          175,
+          124
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      },
+      "number": {
+        "bounds": [
+          50,
+          155,
+          83,
+          202
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          359
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 0.99
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          383,
+          252,
+          398
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "footer": {
+        "bounds": [
+          118,
+          667,
+          272,
+          677
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      }
+    }
+  },
+  "chromium-canvas-zh": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "safeTopPixels": 0,
+    "rectangles": {
+      "counter": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "increment": {
+        "maxLogicalOffset": 0.667,
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "maxLogicalOffset": 0.333,
+        "maxChannelDelta": 0
+      },
+      "tasks": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "newTask": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "list": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          58
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "caption": {
+        "bounds": [
+          46,
+          112,
+          147,
+          125
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      },
+      "number": {
+        "bounds": [
+          50,
+          155,
+          83,
+          202
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      },
+      "heading": {
+        "bounds": [
+          43,
+          339,
+          113,
+          356
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          381,
+          180,
+          395
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      "footer": {
+        "bounds": [
+          118,
+          667,
+          272,
+          677
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1
+      }
+    }
+  },
+  "webkit-canvas": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "safeTopPixels": 0,
+    "rectangles": {
+      "counter": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "increment": {
+        "maxLogicalOffset": 0.667,
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "maxLogicalOffset": 0.333,
+        "maxChannelDelta": 0
+      },
+      "tasks": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "newTask": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "list": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          57
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 0.939
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.013
+      },
+      "caption": {
+        "bounds": [
+          46,
+          113,
+          175,
+          124
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 0.988
+      },
+      "number": {
+        "bounds": [
+          50,
+          155,
+          83,
+          202
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 0.969
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          359
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.02
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          383,
+          252,
+          398
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.033
+      },
+      "footer": {
+        "bounds": [
+          117,
+          667,
+          272,
+          677
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1.037
+      }
+    }
+  },
+  "webkit-canvas-zh": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "safeTopPixels": 0,
+    "rectangles": {
+      "counter": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "increment": {
+        "maxLogicalOffset": 0.667,
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "maxLogicalOffset": 0.333,
+        "maxChannelDelta": 0
+      },
+      "tasks": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "newTask": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      },
+      "list": {
+        "maxLogicalOffset": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          57
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 0.939
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.013
+      },
+      "caption": {
+        "bounds": [
+          46,
+          112,
+          147,
+          125
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1.027
+      },
+      "number": {
+        "bounds": [
+          50,
+          155,
+          83,
+          202
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 0.969
+      },
+      "heading": {
+        "bounds": [
+          42,
+          339,
+          113,
+          356
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1.008
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          381,
+          180,
+          395
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.053
+      },
+      "footer": {
+        "bounds": [
+          117,
+          667,
+          272,
+          677
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1.037
+      }
+    }
+  },
+  "chromium-canvas-edit": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "textX": 55,
+    "textWidth": 38,
+    "textArea": 171,
+    "caretWidth": 0
+  },
+  "webkit-canvas-edit": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "textX": 55,
+    "textWidth": 38,
+    "textArea": 177,
+    "caretWidth": 0
+  },
+  "chromium-canvas-wrap": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "lines": [
+      {
+        "bounds": [
+          75,
+          5,
+          343,
+          20
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      {
+        "bounds": [
+          75,
+          5,
+          313,
+          16
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      },
+      {
+        "bounds": [
+          74,
+          5,
+          208,
+          16
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1
+      }
+    ]
+  },
+  "webkit-canvas-wrap": {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "lines": [
+      {
+        "bounds": [
+          75,
+          5,
+          343,
+          20
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.022
+      },
+      {
+        "bounds": [
+          75,
+          5,
+          312,
+          16
+        ],
+        "maxLogicalOffset": 1,
+        "relativeArea": 1.004
+      },
+      {
+        "bounds": [
+          74,
+          5,
+          208,
+          16
+        ],
+        "maxLogicalOffset": 0,
+        "relativeArea": 1.028
+      }
+    ]
+  }
+}

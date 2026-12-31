@@ -1,0 +1,335 @@
+import {
+  createContext,
+  createElement,
+  useContext,
+  useSyncExternalStore,
+  type ReactElement,
+  type ReactNode,
+  type Key,
+  memo,
+  useRef,
+} from 'react'
+import type { Style, Viewport, Color, ImageFit, PageLocation } from './protocol.js'
+import type { RowLayout } from './row-layout.js'
+
+export interface HostContext {
+  viewport: Viewport
+  platform: string
+  page?: PageLocation
+  runtime: import('../runtime.js').Runtime
+  getScroll: () => number
+  subscribeScroll: (fn: () => void) => () => void
+}
+export const ScreenContext = createContext<HostContext | null>(null)
+function useScreen() {
+  const value = useContext(ScreenContext)
+  if (!value) throw new Error('Sinex components require a portable surface')
+  return value
+}
+export function useViewport() {
+  return useScreen().viewport
+}
+export function useRuntime() {
+  return useScreen().runtime
+}
+export function usePlatform() {
+  return useScreen().platform
+}
+const rootPage = Object.freeze({ path: '/', query: Object.freeze({}) })
+/** Entry location supplied by the host. In-app router state stays independent. */
+export function usePage(): PageLocation {
+  return useScreen().page ?? rootPage
+}
+
+export interface Theme {
+  background: Color
+  foreground: Color
+  accent: Color
+  onAccent: Color
+  surface: Color
+  muted: Color
+  radius: number
+}
+export const lightTheme: Theme = {
+  background: '#f5f7fb',
+  foreground: '#141b2a',
+  accent: '#3058f4',
+  onAccent: '#ffffff',
+  surface: '#ffffff',
+  muted: '#606d83',
+  radius: 12,
+}
+export const ThemeContext = createContext(lightTheme)
+export function useTheme() {
+  return useContext(ThemeContext)
+}
+export function ThemeProvider({ value, children }: { value: Theme; children?: ReactNode }) {
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+}
+
+export interface ViewProps {
+  style?: Style
+  children?: ReactNode
+  onPress?: () => void
+  disabled?: boolean
+  label?: string
+}
+export interface HostProps extends ViewProps {
+  source?: string
+  fit?: ImageFit
+  text?: string
+  checked?: boolean
+  layoutLines?: (width: number) => HostProps[]
+  window?: {
+    top: { current: number }
+    offset?: number
+    rangeStart: number | null
+    rangeEnd: number | null
+    earliest: number | null
+    latest: number | null
+  }
+  placeholder?: string
+  autoCorrect?: boolean
+  onChangeText?: (text: string) => void
+  onSubmitEditing?: (text: string) => void
+}
+export function View(props: ViewProps): ReactElement {
+  return createElement('sx-view', props)
+}
+export function Row({ style, ...props }: ViewProps): ReactElement {
+  return createElement('sx-view', { ...props, style: { direction: 'row', align: 'center', ...style } })
+}
+export interface ImageProps {
+  /** Key in sinex.config.ts assets. */
+  source: string
+  fit?: ImageFit
+  label?: string
+  style?: Style
+}
+export function Image({ source, fit = 'contain', label = '', style }: ImageProps): ReactElement {
+  if (!/^[a-z][a-z0-9_-]{0,63}$/.test(source)) throw new TypeError('Expected a bundled asset id')
+  return createElement('sx-image', { source, fit, label, style: { height: 96, ...style } })
+}
+export function Text({
+  children,
+  style,
+  ...props
+}: Omit<ViewProps, 'children'> & { children: string | number }): ReactElement {
+  const theme = useTheme()
+  return createElement('sx-text', {
+    ...props,
+    text: String(children),
+    style: { color: theme.foreground, ...style },
+  })
+}
+export interface TextInputProps {
+  label: string
+  value: string
+  placeholder?: string
+  /** Set false to request literal input from iOS, Android and web keyboards. */
+  autoCorrect?: boolean
+  disabled?: boolean
+  style?: Style
+  onChangeText: (value: string) => void
+  onSubmitEditing?: (value: string) => void
+}
+/** Single-line controlled field. The input method owns composition and selection. */
+export function TextInput({ value, style, placeholder = '', ...props }: TextInputProps): ReactElement {
+  const theme = useTheme()
+  if (!props.label?.trim()) throw new TypeError('TextInput requires an accessible label')
+  if (typeof value !== 'string') throw new TypeError('TextInput value must be a string')
+  return createElement('sx-input', {
+    ...props,
+    text: value,
+    placeholder,
+    style: {
+      height: 44,
+      paddingX: 12,
+      radius: theme.radius,
+      background: theme.surface,
+      borderWidth: 1,
+      borderColor: theme.muted,
+      color: props.disabled ? theme.muted : theme.foreground,
+      fontSize: 16,
+      ...style,
+    },
+  })
+}
+export function Button({
+  children,
+  style,
+  ...props
+}: Omit<ViewProps, 'children'> & { children: string }): ReactElement {
+  const theme = useTheme()
+  return createElement('sx-button', {
+    ...props,
+    text: children,
+    style: {
+      height: 46,
+      radius: theme.radius,
+      background: props.disabled ? theme.muted : theme.accent,
+      color: theme.onAccent,
+      fontSize: 15,
+      weight: 'bold',
+      textAlign: 'center',
+      ...style,
+    },
+  })
+}
+export function Checkbox({
+  checked,
+  onChange,
+  label,
+  style,
+  disabled,
+  children,
+}: {
+  checked: boolean
+  onChange: (value: boolean) => void
+  label: string
+  style?: Style
+  disabled?: boolean
+  children?: ReactNode
+}): ReactElement {
+  const theme = useTheme()
+  return createElement(
+    'sx-checkbox',
+    { label, checked, disabled, onPress: () => onChange(!checked), style: { ...style } },
+    <Row style={{ height: style?.height, minHeight: style?.height ?? 44, gap: 12 }}>
+      <View
+        style={{
+          width: 20,
+          height: 20,
+          radius: 10,
+          background: checked ? theme.accent : theme.surface,
+          transitionMs: 140,
+          borderWidth: checked ? 0 : 1,
+          borderColor: theme.muted,
+          align: 'center',
+          justify: 'center',
+        }}
+      >
+        {checked && <View style={{ width: 8, height: 8, radius: 4, background: theme.onAccent }} />}
+      </View>
+      {children ?? (
+        <Text label="" style={{ flex: 1, color: checked ? theme.muted : theme.foreground }}>
+          {label}
+        </Text>
+      )}
+    </Row>,
+  )
+}
+
+const Slot = memo(function Slot({
+  index,
+  rowHeight,
+  renderRow,
+}: {
+  index: number
+  rowHeight: number
+  renderRow: (index: number) => ReactNode
+}) {
+  return createElement('sx-view', { style: { height: rowHeight } }, renderRow(index))
+})
+
+export type WindowListProps = (
+  | { count: number; rowHeight: number; layout?: never }
+  | { layout: RowLayout; count?: never; rowHeight?: never }
+) & {
+  renderRow: (index: number) => ReactNode
+  itemKey?: (index: number) => Key
+  /** Override the automatically measured distance from the document top to the first row. */
+  offset?: number
+  blockSize?: number
+  /** Rows buffered beyond either side of a whole scroll block. */
+  overscan?: number
+}
+
+/** Root scrolling is handled by the host. React only sees block crossings. */
+export function WindowList(props: WindowListProps) {
+  const { layout, renderRow, itemKey, offset, blockSize = 12 } = props
+  const count = layout ? layout.count : props.count!
+  const rowHeight = layout ? 0 : props.rowHeight!
+  const { viewport, getScroll, subscribeScroll } = useScreen()
+  if (
+    !Number.isSafeInteger(count) ||
+    count < 0 ||
+    (layout
+      ? props.count !== undefined || props.rowHeight !== undefined
+      : !Number.isFinite(rowHeight) || rowHeight <= 0) ||
+    !Number.isSafeInteger(blockSize) ||
+    blockSize <= 0 ||
+    !Number.isSafeInteger(props.overscan ?? 0) ||
+    (props.overscan ?? 0) < 0 ||
+    !Number.isFinite(offset ?? 0) ||
+    !Number.isFinite(count * rowHeight) ||
+    !Number.isFinite(blockSize * rowHeight)
+  )
+    throw new RangeError('Invalid window geometry')
+  const top = useRef(0)
+  const pitch = rowHeight * blockSize
+  const visible = layout ? 0 : Math.ceil(viewport.height / rowHeight)
+  // A window must fit the viewport anywhere inside a block. A separate
+  // guard on either side absorbs movement while the next commit is in flight.
+  // Mixed heights keep a full block since a row count says little about pixels.
+  const guard =
+    props.overscan ?? (layout ? blockSize : Math.min(blockSize, Math.max(4, Math.ceil(visible / 4))))
+  const limit = Math.max(0, count - visible)
+  const last = layout ? Math.max(0, Math.floor((count - 1) / blockSize)) : Math.ceil(limit / blockSize)
+  const boundary = (n: number) => (layout ? layout.offsetAt(n * blockSize) : n * pitch)
+  const block = useSyncExternalStore(
+    subscribeScroll,
+    () => {
+      const y = getScroll(),
+        origin = offset ?? top.current
+      if (last === 0) return 0
+      const current = layout
+        ? Math.floor(layout.indexAt(y - origin) / blockSize)
+        : Math.min(last, Math.floor(Math.max(0, y - origin) / pitch))
+      // Match the exported interval even when decimal division rounds just
+      // below an integer. The host compares the absolute thresholds.
+      if (current < last && y >= origin + boundary(current + 1)) return current + 1
+      if (current > 0 && y < origin + boundary(current)) return current - 1
+      return current
+    },
+    () => 0,
+  )
+  const first = Math.min(limit, block * blockSize)
+  const start = Math.max(0, first - guard)
+  const end = layout
+    ? block === last
+      ? count
+      : Math.min(count, layout.indexAt(boundary(block + 1) + viewport.height) + 1 + guard)
+    : Math.min(count, first + visible + blockSize + guard)
+  const before = layout ? layout.offsetAt(start) : start * rowHeight
+  const after = layout ? layout.offsetAt(end) : end * rowHeight
+  const rows = []
+  for (let index = start; index < end; index++)
+    rows.push(
+      <Slot
+        key={itemKey?.(index) ?? index}
+        rowHeight={layout ? layout.heightAt(index) : rowHeight}
+        index={index}
+        renderRow={renderRow}
+      />,
+    )
+  // Keep the entire list one layout child: a parent's gap must never change the row pitch.
+  return createElement(
+    'sx-view',
+    {
+      window: {
+        top,
+        offset,
+        rangeStart: block === 0 ? null : boundary(block),
+        rangeEnd: block === last ? null : boundary(block + 1),
+        // Before the first row and beyond the last row there are no unmounted
+        // items. Do not constrain the rest of the document in those directions.
+        earliest: start === 0 ? null : before,
+        latest: end === count ? null : after - viewport.height,
+      },
+      style: { height: layout ? layout.height : count * rowHeight },
+    },
+    <View style={{ height: before }} />,
+    <View>{rows}</View>,
+  )
+}

@@ -1,0 +1,23 @@
+{
+  "name": "sinex-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sinex dev",
+    "build": "sinex build web",
+    "sinex": "sinex"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sinex": "0.1.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "lucide-react": "^0.577.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@sinex/cli": "0.1.0"
+  }
+}

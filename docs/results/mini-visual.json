@@ -1,0 +1,5747 @@
+{
+  "wechat/studio-zh": {
+    "sha256": "2e691acb91732d97b62ac1415502b3d65f02ad35e3ec2b4a4f9ddc5f64fc3746",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.041,
+          0.011,
+          0.013,
+          -0.047
+        ],
+        "edge": 0.047,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.041,
+          -0.039,
+          -0.133,
+          0.049
+        ],
+        "edge": 0.133,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.164,
+          -0.073,
+          0.067,
+          0.044
+        ],
+        "edge": 0.164,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          0.002,
+          -0.072,
+          -0.003,
+          0.013
+        ],
+        "edge": 0.072,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0.069,
+          -0.031,
+          -0.024,
+          -0.096
+        ],
+        "edge": 0.096,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.151,
+          -0.048,
+          0.031,
+          0.129
+        ],
+        "edge": 0.151,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.68,
+          30.412,
+          52.577,
+          57.216
+        ],
+        "area": 458.603,
+        "offset": 0.784,
+        "coverage": 0.97
+      },
+      "title": {
+        "bounds": [
+          67.01,
+          33.505,
+          141.237,
+          55.155
+        ],
+        "area": 708.099,
+        "offset": 0.845,
+        "coverage": 0.944
+      },
+      "caption": {
+        "bounds": [
+          46.392,
+          111.856,
+          146.907,
+          124.742
+        ],
+        "area": 546.551,
+        "offset": 0.856,
+        "coverage": 0.911
+      },
+      "number": {
+        "bounds": [
+          50,
+          154.639,
+          82.99,
+          201.546
+        ],
+        "area": 878.946,
+        "offset": 0.639,
+        "coverage": 0.931
+      },
+      "heading": {
+        "bounds": [
+          42.268,
+          338.144,
+          113.402,
+          355.155
+        ],
+        "area": 436.284,
+        "offset": 0.856,
+        "coverage": 0.924
+      },
+      "checkbox": {
+        "bounds": [
+          74.227,
+          380.412,
+          180.412,
+          394.33
+        ],
+        "area": 519.184,
+        "offset": 0.67,
+        "coverage": 0.949
+      },
+      "footer": {
+        "bounds": [
+          -77.474,
+          666.495,
+          77.165,
+          676.804
+        ],
+        "area": 463.12,
+        "offset": 0.804,
+        "coverage": 0.939
+      }
+    },
+    "observations": {}
+  },
+  "douyin/studio-zh": {
+    "sha256": "7416c42942ba268dc9198311a14c58847b57531de87d8d35f063d4fc4f3678ff",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          -0.025,
+          0.051,
+          0.018,
+          0.003
+        ],
+        "edge": 0.051,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.021,
+          -0.017,
+          -0.139,
+          0.028
+        ],
+        "edge": 0.139,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.134,
+          0.002,
+          0.02,
+          0.022
+        ],
+        "edge": 0.134,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.073,
+          -0.023,
+          0.073,
+          -0.006
+        ],
+        "edge": 0.073,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.031,
+          0.065,
+          -0.118,
+          0.006
+        ],
+        "edge": 0.118,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.073,
+          -0.073,
+          0.073,
+          0.065
+        ],
+        "edge": 0.073,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 472,
+        "offset": 0.5,
+        "coverage": 0.998
+      },
+      "title": {
+        "bounds": [
+          67,
+          33,
+          141.5,
+          55
+        ],
+        "area": 770.25,
+        "offset": 1,
+        "coverage": 1.027
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          111.5,
+          147,
+          125.5
+        ],
+        "area": 617.5,
+        "offset": 1.5,
+        "coverage": 1.029
+      },
+      "number": {
+        "bounds": [
+          50,
+          153.5,
+          83,
+          201.5
+        ],
+        "area": 923.25,
+        "offset": 0.5,
+        "coverage": 0.978
+      },
+      "heading": {
+        "bounds": [
+          42.5,
+          338,
+          113.5,
+          355.5
+        ],
+        "area": 487,
+        "offset": 1,
+        "coverage": 1.032
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          380.5,
+          180,
+          394.5
+        ],
+        "area": 572.5,
+        "offset": 0.5,
+        "coverage": 1.047
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          666.5,
+          77.5,
+          676.5
+        ],
+        "area": 521.25,
+        "offset": 0.5,
+        "coverage": 1.057
+      }
+    },
+    "observations": {}
+  },
+  "chromium-zh": {
+    "sha256": "d624024ecace7fbe3ba7a3cce22c864f876638e4718c63d89c10178cb08b99b0",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0.333,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0.333,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          58
+        ],
+        "area": 473,
+        "offset": 0,
+        "coverage": 1
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "area": 750,
+        "offset": 0,
+        "coverage": 1
+      },
+      "caption": {
+        "bounds": [
+          46,
+          111,
+          147,
+          124
+        ],
+        "area": 600,
+        "offset": 0,
+        "coverage": 1
+      },
+      "number": {
+        "bounds": [
+          50,
+          154,
+          83,
+          201
+        ],
+        "area": 944,
+        "offset": 0,
+        "coverage": 1
+      },
+      "heading": {
+        "bounds": [
+          43,
+          339,
+          113,
+          356
+        ],
+        "area": 472,
+        "offset": 0,
+        "coverage": 1
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          381,
+          180,
+          395
+        ],
+        "area": 547,
+        "offset": 0,
+        "coverage": 1
+      },
+      "footer": {
+        "bounds": [
+          -77,
+          666,
+          77,
+          676
+        ],
+        "area": 493,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "ios-zh": {
+    "sha256": "adad61b1a815202c33ed209d929699a24c90fff8e72b1d5726f9cc69fa5c135b",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.006,
+          0,
+          -0.006,
+          0
+        ],
+        "edge": 0.006,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.667,
+          30.667,
+          52.667,
+          57.333
+        ],
+        "area": 451.556,
+        "offset": 0.667,
+        "coverage": 0.955
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          55.333
+        ],
+        "area": 659.444,
+        "offset": 0.667,
+        "coverage": 0.879
+      },
+      "caption": {
+        "bounds": [
+          46.667,
+          111.333,
+          146.667,
+          124.667
+        ],
+        "area": 466.889,
+        "offset": 0.667,
+        "coverage": 0.778
+      },
+      "number": {
+        "bounds": [
+          50.333,
+          155,
+          82.667,
+          201.667
+        ],
+        "area": 830.333,
+        "offset": 1,
+        "coverage": 0.88
+      },
+      "heading": {
+        "bounds": [
+          42.667,
+          338.667,
+          113.333,
+          355.667
+        ],
+        "area": 381.667,
+        "offset": 0.333,
+        "coverage": 0.809
+      },
+      "checkbox": {
+        "bounds": [
+          74.333,
+          381.333,
+          180,
+          395.333
+        ],
+        "area": 478.333,
+        "offset": 0.333,
+        "coverage": 0.874
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          666.667,
+          77.333,
+          676.667
+        ],
+        "area": 438.444,
+        "offset": 0.667,
+        "coverage": 0.889
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.976,
+        "contrast": 1485
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android-zh": {
+    "sha256": "10355796c04b577f0b3acd95e345206895538cbd8fe363f7a202ac4366c8989e",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.108,
+          0.19,
+          -0.108,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0.095,
+          -0.095,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.095,
+          -0.095,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0.095,
+          -0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.095,
+          0.19,
+          -0.19,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0.095,
+          0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.857,
+          30.857,
+          52.571,
+          57.524
+        ],
+        "area": 452.063,
+        "offset": 0.571,
+        "coverage": 0.956
+      },
+      "title": {
+        "bounds": [
+          67.048,
+          34.286,
+          140.952,
+          55.619
+        ],
+        "area": 667.138,
+        "offset": 0.381,
+        "coverage": 0.89
+      },
+      "caption": {
+        "bounds": [
+          46.476,
+          111.619,
+          146.667,
+          124.571
+        ],
+        "area": 460.045,
+        "offset": 0.619,
+        "coverage": 0.767
+      },
+      "number": {
+        "bounds": [
+          50.286,
+          155.048,
+          82.667,
+          201.905
+        ],
+        "area": 838.966,
+        "offset": 1.048,
+        "coverage": 0.889
+      },
+      "heading": {
+        "bounds": [
+          42.667,
+          338.667,
+          113.524,
+          355.429
+        ],
+        "area": 399.238,
+        "offset": 0.571,
+        "coverage": 0.846
+      },
+      "checkbox": {
+        "bounds": [
+          74.286,
+          381.333,
+          180.19,
+          395.429
+        ],
+        "area": 504.599,
+        "offset": 0.429,
+        "coverage": 0.922
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          667.048,
+          77.333,
+          676.952
+        ],
+        "area": 456.127,
+        "offset": 1.048,
+        "coverage": 0.925
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/studio-first": {
+    "sha256": "1f0e4fadaf66a5449ef72f7e5b4696a264ceac07075a7f2b7b6affc3bd7cf9a6",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          -0.015,
+          0.016,
+          0.014,
+          -0.013
+        ],
+        "edge": 0.016,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.009,
+          0.005,
+          -0.151,
+          -0.013
+        ],
+        "edge": 0.151,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.181,
+          -0.02,
+          0.121,
+          -0.009
+        ],
+        "edge": 0.181,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          0.002,
+          -0.012,
+          -0.01,
+          -0.024
+        ],
+        "edge": 0.024,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0.069,
+          0.039,
+          -0.007,
+          -0.024
+        ],
+        "edge": 0.069,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.019,
+          -0.113,
+          0.037,
+          0.129
+        ],
+        "edge": 0.129,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.68,
+          30.412,
+          52.577,
+          57.732
+        ],
+        "area": 471.092,
+        "offset": 0.588,
+        "coverage": 0.996
+      },
+      "title": {
+        "bounds": [
+          67.01,
+          33.505,
+          141.237,
+          54.639
+        ],
+        "area": 744.234,
+        "offset": 1.361,
+        "coverage": 0.992
+      },
+      "caption": {
+        "bounds": [
+          46.392,
+          112.887,
+          175.258,
+          123.711
+        ],
+        "area": 688.968,
+        "offset": 0.887,
+        "coverage": 0.954
+      },
+      "number": {
+        "bounds": [
+          50,
+          154.124,
+          82.99,
+          201.546
+        ],
+        "area": 903.39,
+        "offset": 0.546,
+        "coverage": 0.957
+      },
+      "heading": {
+        "bounds": [
+          41.753,
+          340.206,
+          157.216,
+          358.247
+        ],
+        "area": 734.935,
+        "offset": 0.794,
+        "coverage": 0.999
+      },
+      "checkbox": {
+        "bounds": [
+          74.227,
+          382.474,
+          252.062,
+          397.423
+        ],
+        "area": 710.224,
+        "offset": 0.577,
+        "coverage": 1.026
+      },
+      "footer": {
+        "bounds": [
+          -77.474,
+          667.01,
+          77.165,
+          676.804
+        ],
+        "area": 495.27,
+        "offset": 1.01,
+        "coverage": 1.005
+      }
+    },
+    "observations": {}
+  },
+  "douyin/studio-first": {
+    "sha256": "c5aaa74b6092c8faacc86b0fb08b4c0208d341f385a31fc43af2d6e84c55d61f",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          -0.025,
+          0.051,
+          0.018,
+          0.003
+        ],
+        "edge": 0.051,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.021,
+          -0.017,
+          -0.139,
+          0.028
+        ],
+        "edge": 0.139,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.134,
+          0.002,
+          0.02,
+          0.022
+        ],
+        "edge": 0.134,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.073,
+          -0.023,
+          0.073,
+          -0.006
+        ],
+        "edge": 0.073,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.031,
+          0.065,
+          -0.118,
+          0.006
+        ],
+        "edge": 0.118,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.073,
+          -0.073,
+          0.073,
+          0.065
+        ],
+        "edge": 0.073,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 472,
+        "offset": 0.5,
+        "coverage": 0.998
+      },
+      "title": {
+        "bounds": [
+          67,
+          33,
+          141.5,
+          55
+        ],
+        "area": 770.25,
+        "offset": 1,
+        "coverage": 1.027
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          113,
+          175.5,
+          124
+        ],
+        "area": 734,
+        "offset": 1,
+        "coverage": 1.017
+      },
+      "number": {
+        "bounds": [
+          50,
+          153.5,
+          83,
+          201.5
+        ],
+        "area": 923.25,
+        "offset": 0.5,
+        "coverage": 0.978
+      },
+      "heading": {
+        "bounds": [
+          42,
+          340,
+          157.5,
+          358.5
+        ],
+        "area": 787.75,
+        "offset": 1,
+        "coverage": 1.07
+      },
+      "checkbox": {
+        "bounds": [
+          74.5,
+          382,
+          252,
+          397
+        ],
+        "area": 710.5,
+        "offset": 1,
+        "coverage": 1.027
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          666.5,
+          77.5,
+          676.5
+        ],
+        "area": 521.25,
+        "offset": 0.5,
+        "coverage": 1.057
+      }
+    },
+    "observations": {}
+  },
+  "chromium": {
+    "sha256": "07ccf4c4358e620a1e731b52270d69b012bbd88599b506deb0a08893fab1fbb2",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0.333,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0.333,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          31,
+          52,
+          58
+        ],
+        "area": 473,
+        "offset": 0,
+        "coverage": 1
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "area": 750,
+        "offset": 0,
+        "coverage": 1
+      },
+      "caption": {
+        "bounds": [
+          46,
+          112,
+          175,
+          123
+        ],
+        "area": 722,
+        "offset": 0,
+        "coverage": 1
+      },
+      "number": {
+        "bounds": [
+          50,
+          154,
+          83,
+          201
+        ],
+        "area": 944,
+        "offset": 0,
+        "coverage": 1
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          359
+        ],
+        "area": 736,
+        "offset": 0,
+        "coverage": 1
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          383,
+          252,
+          398
+        ],
+        "area": 692,
+        "offset": 0,
+        "coverage": 1
+      },
+      "footer": {
+        "bounds": [
+          -77,
+          666,
+          77,
+          676
+        ],
+        "area": 493,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "ios": {
+    "sha256": "409ca00958dcceff0fd9f8ed0077d1e25caa4f7539b3623dc860e78eee21b951",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.006,
+          0,
+          -0.006,
+          0
+        ],
+        "edge": 0.006,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.667,
+          30.667,
+          52.667,
+          57.333
+        ],
+        "area": 451.556,
+        "offset": 0.667,
+        "coverage": 0.955
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          55.333
+        ],
+        "area": 659.444,
+        "offset": 0.667,
+        "coverage": 0.879
+      },
+      "caption": {
+        "bounds": [
+          46.333,
+          113,
+          175.333,
+          123.667
+        ],
+        "area": 589.667,
+        "offset": 1,
+        "coverage": 0.817
+      },
+      "number": {
+        "bounds": [
+          50.333,
+          155,
+          82.667,
+          201.667
+        ],
+        "area": 830.333,
+        "offset": 1,
+        "coverage": 0.88
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          358.333
+        ],
+        "area": 654,
+        "offset": 0.667,
+        "coverage": 0.889
+      },
+      "checkbox": {
+        "bounds": [
+          74.333,
+          383,
+          252,
+          397.667
+        ],
+        "area": 604.556,
+        "offset": 0.333,
+        "coverage": 0.874
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          666.667,
+          77.333,
+          676.667
+        ],
+        "area": 438.444,
+        "offset": 0.667,
+        "coverage": 0.889
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.975,
+        "contrast": 1726
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android": {
+    "sha256": "788ac03041f1abb627490de7deecdad0c98953f64729bcf5601b86d7c4acdd2e",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.108,
+          0.19,
+          -0.108,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0.095,
+          -0.095,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.095,
+          -0.095,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0.095,
+          -0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.095,
+          0.19,
+          -0.19,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0.095,
+          0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.857,
+          30.857,
+          52.571,
+          57.524
+        ],
+        "area": 452.063,
+        "offset": 0.571,
+        "coverage": 0.956
+      },
+      "title": {
+        "bounds": [
+          67.048,
+          34.286,
+          140.952,
+          55.619
+        ],
+        "area": 667.138,
+        "offset": 0.381,
+        "coverage": 0.89
+      },
+      "caption": {
+        "bounds": [
+          46.476,
+          113.143,
+          175.238,
+          123.81
+        ],
+        "area": 602.413,
+        "offset": 1.143,
+        "coverage": 0.834
+      },
+      "number": {
+        "bounds": [
+          50.286,
+          155.048,
+          82.667,
+          201.905
+        ],
+        "area": 838.966,
+        "offset": 1.048,
+        "coverage": 0.889
+      },
+      "heading": {
+        "bounds": [
+          41.905,
+          340.952,
+          157.333,
+          358.476
+        ],
+        "area": 670.186,
+        "offset": 0.524,
+        "coverage": 0.911
+      },
+      "checkbox": {
+        "bounds": [
+          74.286,
+          382.857,
+          251.81,
+          397.714
+        ],
+        "area": 633.615,
+        "offset": 0.286,
+        "coverage": 0.916
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          667.048,
+          77.333,
+          676.952
+        ],
+        "area": 456.127,
+        "offset": 1.048,
+        "coverage": 0.925
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/studio-dark": {
+    "sha256": "70dda489e7574568527040dd8e5b29bbe53521e0079730414d97475e3e163545",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.021,
+          -0.002,
+          0.017,
+          -0.044
+        ],
+        "edge": 0.044,
+        "channel": 2
+      },
+      "increment": {
+        "offsets": [
+          -0.037,
+          -0.035,
+          -0.135,
+          0.05
+        ],
+        "edge": 0.135,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.174,
+          -0.024,
+          -0.022,
+          0.03
+        ],
+        "edge": 0.174,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          0.013,
+          -0.007,
+          -0.021,
+          -0.004
+        ],
+        "edge": 0.021,
+        "channel": 1
+      },
+      "newTask": {
+        "offsets": [
+          -0.029,
+          -0.027,
+          0.002,
+          0.009
+        ],
+        "edge": 0.029,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          0.013,
+          -0.022,
+          -0.021,
+          -0.054
+        ],
+        "edge": 0.054,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.68,
+          30.412,
+          52.577,
+          57.732
+        ],
+        "area": 478.265,
+        "offset": 0.577,
+        "coverage": 0.966
+      },
+      "title": {
+        "bounds": [
+          67.01,
+          33.505,
+          141.237,
+          55.155
+        ],
+        "area": 741.046,
+        "offset": 0.845,
+        "coverage": 0.906
+      },
+      "caption": {
+        "bounds": [
+          46.392,
+          113.402,
+          175.258,
+          124.227
+        ],
+        "area": 653.364,
+        "offset": 1.402,
+        "coverage": 0.932
+      },
+      "number": {
+        "bounds": [
+          49.485,
+          155.67,
+          65.979,
+          200.515
+        ],
+        "area": 444.787,
+        "offset": 1.67,
+        "coverage": 0.908
+      },
+      "heading": {
+        "bounds": [
+          42.268,
+          340.206,
+          157.216,
+          358.247
+        ],
+        "area": 742.109,
+        "offset": 0.794,
+        "coverage": 0.955
+      },
+      "checkbox": {
+        "bounds": [
+          74.227,
+          381.959,
+          252.062,
+          396.907
+        ],
+        "area": 723.509,
+        "offset": 1.093,
+        "coverage": 0.895
+      },
+      "footer": {
+        "bounds": [
+          -77.474,
+          666.495,
+          77.165,
+          676.804
+        ],
+        "area": 527.155,
+        "offset": 0.804,
+        "coverage": 0.87
+      }
+    },
+    "observations": {
+      "bottomGap": 0
+    }
+  },
+  "douyin/studio-dark": {
+    "sha256": "e5faa95f2a448c0fd848b260f34997e573e561bcd3f14bd76bad8d4856e739a5",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          -0.03,
+          0.047,
+          0.017,
+          0.006
+        ],
+        "edge": 0.047,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.022,
+          -0.01,
+          -0.14,
+          0.029
+        ],
+        "edge": 0.14,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.141,
+          0.004,
+          0.004,
+          0.019
+        ],
+        "edge": 0.141,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.038,
+          -0.014,
+          0.024,
+          -0.038
+        ],
+        "edge": 0.038,
+        "channel": 1
+      },
+      "newTask": {
+        "offsets": [
+          -0.032,
+          0.052,
+          -0.014,
+          0.038
+        ],
+        "edge": 0.052,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          -0.038,
+          -0.024,
+          0.024,
+          0.051
+        ],
+        "edge": 0.051,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 474,
+        "offset": 0.5,
+        "coverage": 0.958
+      },
+      "title": {
+        "bounds": [
+          66.5,
+          33,
+          141.5,
+          55
+        ],
+        "area": 817.75,
+        "offset": 1,
+        "coverage": 1
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          113.5,
+          175.5,
+          124
+        ],
+        "area": 705,
+        "offset": 1.5,
+        "coverage": 1.006
+      },
+      "number": {
+        "bounds": [
+          49.5,
+          155,
+          66,
+          200.5
+        ],
+        "area": 462.5,
+        "offset": 1,
+        "coverage": 0.944
+      },
+      "heading": {
+        "bounds": [
+          42,
+          340,
+          157.5,
+          358.5
+        ],
+        "area": 839,
+        "offset": 1,
+        "coverage": 1.08
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          382,
+          252,
+          397
+        ],
+        "area": 798.25,
+        "offset": 1,
+        "coverage": 0.988
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          666.5,
+          77.5,
+          676.5
+        ],
+        "area": 644.25,
+        "offset": 0.5,
+        "coverage": 1.063
+      }
+    },
+    "observations": {
+      "bottomGap": 0
+    }
+  },
+  "chromium-dark": {
+    "sha256": "1624f11cf85185380be2cffb2d3936a884987acf8c888d00f18be2939bb39ec2",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0.333,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0.333,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.333,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          23,
+          30,
+          52,
+          58
+        ],
+        "area": 495,
+        "offset": 0,
+        "coverage": 1
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          56
+        ],
+        "area": 818,
+        "offset": 0,
+        "coverage": 1
+      },
+      "caption": {
+        "bounds": [
+          46,
+          112,
+          175,
+          123
+        ],
+        "area": 701,
+        "offset": 0,
+        "coverage": 1
+      },
+      "number": {
+        "bounds": [
+          49,
+          154,
+          66,
+          200
+        ],
+        "area": 490,
+        "offset": 0,
+        "coverage": 1
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          359
+        ],
+        "area": 777,
+        "offset": 0,
+        "coverage": 1
+      },
+      "checkbox": {
+        "bounds": [
+          74,
+          383,
+          252,
+          398
+        ],
+        "area": 808,
+        "offset": 0,
+        "coverage": 1
+      },
+      "footer": {
+        "bounds": [
+          -77,
+          666,
+          77,
+          676
+        ],
+        "area": 606,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "ios-dark": {
+    "sha256": "a172dfda9d43a158502de6709fc10c233afd75c55b52ca72cbd5c5b311339a9e",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.006,
+          0,
+          -0.006,
+          0
+        ],
+        "edge": 0.006,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.667,
+          30.667,
+          52.667,
+          57.333
+        ],
+        "area": 456.556,
+        "offset": 0.667,
+        "coverage": 0.922
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          55.333
+        ],
+        "area": 659,
+        "offset": 0.667,
+        "coverage": 0.806
+      },
+      "caption": {
+        "bounds": [
+          46.333,
+          113,
+          175.333,
+          123.667
+        ],
+        "area": 583.111,
+        "offset": 1,
+        "coverage": 0.832
+      },
+      "number": {
+        "bounds": [
+          49.667,
+          156,
+          66,
+          200.667
+        ],
+        "area": 428.444,
+        "offset": 2,
+        "coverage": 0.874
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          358.333
+        ],
+        "area": 650.889,
+        "offset": 0.667,
+        "coverage": 0.838
+      },
+      "checkbox": {
+        "bounds": [
+          74.333,
+          383,
+          252,
+          397.667
+        ],
+        "area": 608.222,
+        "offset": 0.333,
+        "coverage": 0.753
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          666.667,
+          77.333,
+          676.667
+        ],
+        "area": 452.889,
+        "offset": 0.667,
+        "coverage": 0.747
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.975,
+        "contrast": 1673
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android-dark": {
+    "sha256": "75f3fd37555b8b7d74a8d09c77b0cc4f39406175f64ce7952206e9fd30dc389b",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.109,
+          0.19,
+          -0.109,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "increment": {
+        "offsets": [
+          0.095,
+          -0.095,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.095,
+          -0.095,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "tasks": {
+        "offsets": [
+          0.095,
+          -0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.095,
+          0.19,
+          -0.19,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "list": {
+        "offsets": [
+          0.095,
+          0.095,
+          -0.095,
+          0.19
+        ],
+        "edge": 0.19,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.857,
+          30.857,
+          52.952,
+          57.524
+        ],
+        "area": 456.853,
+        "offset": 0.952,
+        "coverage": 0.923
+      },
+      "title": {
+        "bounds": [
+          67.048,
+          34.286,
+          140.952,
+          55.619
+        ],
+        "area": 663.655,
+        "offset": 0.381,
+        "coverage": 0.811
+      },
+      "caption": {
+        "bounds": [
+          46.476,
+          113.143,
+          175.238,
+          123.81
+        ],
+        "area": 593.415,
+        "offset": 1.143,
+        "coverage": 0.847
+      },
+      "number": {
+        "bounds": [
+          49.524,
+          155.81,
+          65.905,
+          200.762
+        ],
+        "area": 431.02,
+        "offset": 1.81,
+        "coverage": 0.88
+      },
+      "heading": {
+        "bounds": [
+          41.905,
+          340.952,
+          157.333,
+          358.476
+        ],
+        "area": 665.832,
+        "offset": 0.524,
+        "coverage": 0.857
+      },
+      "checkbox": {
+        "bounds": [
+          74.286,
+          382.857,
+          251.81,
+          397.714
+        ],
+        "area": 636.807,
+        "offset": 0.286,
+        "coverage": 0.788
+      },
+      "footer": {
+        "bounds": [
+          -77.333,
+          667.048,
+          77.333,
+          676.952
+        ],
+        "area": 468.608,
+        "offset": 1.048,
+        "coverage": 0.773
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 935
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/studio-edit": {
+    "sha256": "6f17f8cbf07ef8c93f5760defb7f9ff9e0777e5a475dee89f2de4e003f3d460e",
+    "rectangles": {},
+    "ink": {
+      "entry": {
+        "bounds": [
+          55.155,
+          14.433,
+          92.784,
+          29.381
+        ],
+        "area": 164.47,
+        "offset": 1.619,
+        "coverage": 0.87
+      }
+    },
+    "observations": {
+      "addTop": 1180
+    }
+  },
+  "douyin/studio-edit": {
+    "sha256": "77c7e929ac533c2fbc8b13703a8059b4d098d7cf1e1a035a285f9348747022e9",
+    "rectangles": {},
+    "ink": {
+      "entry": {
+        "bounds": [
+          55,
+          15.5,
+          92.5,
+          31.5
+        ],
+        "area": 184.75,
+        "offset": 0.5,
+        "coverage": 0.978
+      }
+    },
+    "observations": {
+      "addTop": 1245
+    }
+  },
+  "chromium-edit": {
+    "sha256": "56bf735a0294fa643b597dcd0ac286d6c59f87f73755f0b9e5fd80686f339fb6",
+    "rectangles": {},
+    "ink": {
+      "entry": {
+        "bounds": [
+          55,
+          15,
+          93,
+          31
+        ],
+        "area": 189,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {
+      "addTop": 517
+    }
+  },
+  "ios-edit": {
+    "sha256": "9e28cdb1bac9684edd1148871b82c59c7749a3de106c05c1d5c52e96f735959a",
+    "rectangles": {},
+    "ink": {
+      "entry": {
+        "bounds": [
+          55,
+          16.333,
+          93,
+          32
+        ],
+        "area": 146.556,
+        "offset": 1.333,
+        "coverage": 0.775
+      }
+    },
+    "observations": {
+      "addTop": 1446,
+      "status": {
+        "fill": 0.975,
+        "contrast": 1726
+      }
+    }
+  },
+  "android-edit": {
+    "sha256": "c745a6d998ba9ad398722d6a6673a0cc2f1e9e87bb3e0f6f9f0752044d87ce5c",
+    "rectangles": {},
+    "ink": {
+      "entry": {
+        "bounds": [
+          54.857,
+          16.381,
+          92.952,
+          32.381
+        ],
+        "area": 149.914,
+        "offset": 1.381,
+        "coverage": 0.793
+      }
+    },
+    "observations": {
+      "addTop": 1395,
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      }
+    }
+  },
+  "wechat/studio-wrap": {
+    "sha256": "8c1c6fe3980b37c12dfebb3ef380b78532239c5f5ac02611ce582a6cb8f3aa3e",
+    "rectangles": {},
+    "ink": {
+      "line1": {
+        "bounds": [
+          74.742,
+          4.567,
+          342.784,
+          19.515
+        ],
+        "area": 1031.459,
+        "offset": 0.485,
+        "coverage": 0.928
+      },
+      "line2": {
+        "bounds": [
+          74.742,
+          4.701,
+          312.887,
+          16.557
+        ],
+        "area": 923.584,
+        "offset": 0.557,
+        "coverage": 0.935
+      },
+      "line3": {
+        "bounds": [
+          74.227,
+          4.835,
+          207.732,
+          16.691
+        ],
+        "area": 532.469,
+        "offset": 0.691,
+        "coverage": 0.933
+      }
+    },
+    "observations": {
+      "addTop": 1312
+    }
+  },
+  "douyin/studio-wrap": {
+    "sha256": "e32503a21915ee446569166150c86575ec08bf03cf0344796fc077b01a658cc0",
+    "rectangles": {},
+    "ink": {
+      "line1": {
+        "bounds": [
+          74.5,
+          4.5,
+          343,
+          19.5
+        ],
+        "area": 1198,
+        "offset": 0.5,
+        "coverage": 1.077
+      },
+      "line2": {
+        "bounds": [
+          74.5,
+          4.5,
+          313,
+          16
+        ],
+        "area": 1053.75,
+        "offset": 0.5,
+        "coverage": 1.067
+      },
+      "line3": {
+        "bounds": [
+          74,
+          4.5,
+          207.5,
+          16
+        ],
+        "area": 620.5,
+        "offset": 0.5,
+        "coverage": 1.087
+      }
+    },
+    "observations": {
+      "addTop": 1383
+    }
+  },
+  "chromium-wrap": {
+    "sha256": "cf2be2e51a2e549c6d4f09aada518eedd7934740491ee3818c4fa09a229d69b3",
+    "rectangles": {},
+    "ink": {
+      "line1": {
+        "bounds": [
+          75,
+          5,
+          343,
+          20
+        ],
+        "area": 1112,
+        "offset": 0,
+        "coverage": 1
+      },
+      "line2": {
+        "bounds": [
+          75,
+          5,
+          313,
+          16
+        ],
+        "area": 988,
+        "offset": 0,
+        "coverage": 1
+      },
+      "line3": {
+        "bounds": [
+          74,
+          5,
+          208,
+          16
+        ],
+        "area": 571,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {
+      "addTop": 585
+    }
+  },
+  "ios-wrap": {
+    "sha256": "0c044a3c3cbeeb68760d41cc6bf051bcb5dd2857163bf4c85efb0debbf9683a2",
+    "rectangles": {},
+    "ink": {
+      "line1": {
+        "bounds": [
+          75,
+          5,
+          342.667,
+          20
+        ],
+        "area": 948.889,
+        "offset": 0.333,
+        "coverage": 0.853
+      },
+      "line2": {
+        "bounds": [
+          75,
+          5,
+          312.667,
+          16.667
+        ],
+        "area": 834,
+        "offset": 0.667,
+        "coverage": 0.844
+      },
+      "line3": {
+        "bounds": [
+          74.333,
+          5,
+          207.667,
+          16.667
+        ],
+        "area": 484.778,
+        "offset": 0.667,
+        "coverage": 0.849
+      }
+    },
+    "observations": {
+      "addTop": 1941,
+      "status": {
+        "fill": 0.975,
+        "contrast": 1726
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android-wrap": {
+    "sha256": "463b823ef508164265ab8acdcf4a6c48a5e3b2da816931bcc0c3e114abd8cb1b",
+    "rectangles": {},
+    "ink": {
+      "line1": {
+        "bounds": [
+          75.048,
+          5.381,
+          342.857,
+          20.238
+        ],
+        "area": 981.478,
+        "offset": 0.381,
+        "coverage": 0.883
+      },
+      "line2": {
+        "bounds": [
+          75.048,
+          5.333,
+          312.762,
+          16.762
+        ],
+        "area": 881.197,
+        "offset": 0.762,
+        "coverage": 0.892
+      },
+      "line3": {
+        "bounds": [
+          74.286,
+          5.286,
+          207.619,
+          16.714
+        ],
+        "area": 501.841,
+        "offset": 0.714,
+        "coverage": 0.879
+      }
+    },
+    "observations": {
+      "addTop": 1678,
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/studio-bottom": {
+    "sha256": "709029808dcc7b6b97854a1f6c8a25d77092a97ca11e0961ad9dd46991130340",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "footerClearance": 60.825
+    }
+  },
+  "douyin/studio-bottom": {
+    "sha256": "8cd796f322498b6fb55b9b710b2a297964f23cb5e9c86e1811d73297ec18809e",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "footerClearance": 60.5
+    }
+  },
+  "wechat/studio-list": {
+    "sha256": "ba44711fe12f6520e62e8f1528dd3358d2ba575259311df4abae76003fedca7f",
+    "rectangles": {
+      "back": {
+        "offsets": [
+          0.042,
+          0.011,
+          0.018,
+          -0.042
+        ],
+        "edge": 0.042,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "record1": {
+        "bounds": [
+          36.598,
+          167.01,
+          95.876,
+          178.866
+        ],
+        "area": 322.564,
+        "offset": 0.99,
+        "coverage": 1.002
+      }
+    },
+    "observations": {
+      "rows": 11,
+      "pitch": [
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        51.546,
+        52.062,
+        52.062,
+        52.062,
+        52.062
+      ],
+      "firstTop": 147.938
+    }
+  },
+  "douyin/studio-list": {
+    "sha256": "a47f28759ba16c046d29d5ddeb8f29f01c355fc163f5b7b5cad023ec70bf29fb",
+    "rectangles": {
+      "back": {
+        "offsets": [
+          -0.025,
+          -0.048,
+          0.018,
+          0.026
+        ],
+        "edge": 0.048,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "record1": {
+        "bounds": [
+          36.5,
+          167,
+          96,
+          178.5
+        ],
+        "area": 344.25,
+        "offset": 1,
+        "coverage": 1.069
+      }
+    },
+    "observations": {
+      "rows": 10,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "firstTop": 148
+    }
+  },
+  "chromium-list": {
+    "sha256": "cd2d3d7764506c12e2e4ae36cb9eb4248a9a39b24fae0e8ceae4b7f4ec83a82b",
+    "rectangles": {
+      "back": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "record1": {
+        "bounds": [
+          37,
+          168,
+          96,
+          179
+        ],
+        "area": 322,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {
+      "rows": 12,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "firstTop": 148
+    }
+  },
+  "ios-list": {
+    "sha256": "7473e8f20c0f8677cac9fe2e7c02286b8002ba3f9dcb8b2a89a2ddd7424d6ec4",
+    "rectangles": {
+      "back": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "record1": {
+        "bounds": [
+          37,
+          168,
+          95.667,
+          179.333
+        ],
+        "area": 290,
+        "offset": 0.333,
+        "coverage": 0.901
+      }
+    },
+    "observations": {
+      "rows": 11,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "firstTop": 148,
+      "status": {
+        "fill": 0.976,
+        "contrast": 1485
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android-list": {
+    "sha256": "72d815490e58604765c29b74dd4a7c480830f3bcddf2fe9e0dd018bdc1630605",
+    "rectangles": {
+      "back": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          -0.095
+        ],
+        "edge": 0.19,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "record1": {
+        "bounds": [
+          36.952,
+          168,
+          95.619,
+          179.429
+        ],
+        "area": 294.893,
+        "offset": 0.429,
+        "coverage": 0.916
+      }
+    },
+    "observations": {
+      "rows": 13,
+      "pitch": [
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19
+      ],
+      "firstTop": 148.19,
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/studio-scroll": {
+    "sha256": "ac0912c1a4850bd7046a4ae6a9bdb75beeda9b3c62e88d49e7413725b0882db6",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "rows": 12,
+      "pitch": [
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        52.062,
+        51.546,
+        52.062,
+        52.062
+      ]
+    }
+  },
+  "douyin/studio-scroll": {
+    "sha256": "d9c02de3ce485d2558ead2612d96688beefb9744ef56df316b3ee3dde8358e58",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "rows": 12,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ]
+    }
+  },
+  "chromium-scroll": {
+    "sha256": "fb618d0666505d5235de56b3e47280a52d672ec0a46fc7e72007abb23b84d2e4",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "rows": 14,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ]
+    }
+  },
+  "ios-scroll": {
+    "sha256": "7d344b268c4212f0daf826b202fdfefab1cd7079fe398752d7f43b9905ee0faf",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "rows": 13,
+      "pitch": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "status": {
+        "fill": 0.976,
+        "contrast": 1485
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "android-scroll": {
+    "sha256": "9f575389b75e3f0b5cef582f4c36aa2df078b8fbd1e9d7126d0738596608372e",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "rows": 14,
+      "pitch": [
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19,
+        51.81,
+        52.19
+      ],
+      "status": {
+        "fill": 0.979,
+        "contrast": 694
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/stride-home": {
+    "sha256": "82df6b2f8ab3005a551f778d1a37262f9894b2423db61178df69b31df7929d34",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.072,
+          0.066,
+          -0.062,
+          -0.031
+        ],
+        "edge": 0.072,
+        "channel": 1
+      },
+      "week": {
+        "offsets": [
+          -0.029,
+          -0.015,
+          -0.013,
+          0.023
+        ],
+        "edge": 0.029,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          -0.057,
+          -0.051,
+          0.025,
+          -0.013
+        ],
+        "edge": 0.057,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.018,
+          0.104,
+          0.011,
+          -0.132
+        ],
+        "edge": 0.132,
+        "channel": 1
+      },
+      "bar0": {
+        "offsets": [
+          0.011,
+          -0.03,
+          0.123,
+          -0.019
+        ],
+        "edge": 0.123,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.009,
+          -0.031,
+          0.196,
+          -0.042
+        ],
+        "edge": 0.196,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.1,
+          -0.035,
+          0.21,
+          -0.019
+        ],
+        "edge": 0.21,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          0.166,
+          0.025,
+          -0.228,
+          -0.019
+        ],
+        "edge": 0.228,
+        "channel": 3
+      },
+      "bar4": {
+        "offsets": [
+          -0.226,
+          -0.025,
+          -0.142,
+          -0.019
+        ],
+        "edge": 0.226,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          -0.138,
+          -0.031,
+          -0.082,
+          -0.042
+        ],
+        "edge": 0.138,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.052,
+          -0.04,
+          0.054,
+          -0.019
+        ],
+        "edge": 0.054,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          13.918,
+          27.835,
+          159.794,
+          54.124
+        ],
+        "area": 1321.076,
+        "offset": 0.665,
+        "coverage": 1.037
+      },
+      "total": {
+        "bounds": [
+          35.052,
+          130.928,
+          174.742,
+          159.794
+        ],
+        "area": 1661.707,
+        "offset": 0.706,
+        "coverage": 1.035
+      },
+      "count": {
+        "bounds": [
+          14.948,
+          309.278,
+          114.948,
+          322.68
+        ],
+        "area": 614.305,
+        "offset": 0.278,
+        "coverage": 1.079
+      },
+      "place": {
+        "bounds": [
+          48.969,
+          413.918,
+          133.505,
+          425.773
+        ],
+        "area": 490.488,
+        "offset": 0.418,
+        "coverage": 1.095
+      }
+    },
+    "observations": {}
+  },
+  "douyin/stride-home": {
+    "sha256": "7edad5c748f7cb938e8fc8a71d92b175e7edc2a456332b684113f29d94c6f10d",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          -0.036,
+          -0.046,
+          -0.045,
+          -0.049
+        ],
+        "edge": 0.049,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.04,
+          0.002,
+          -0.042,
+          -0.014
+        ],
+        "edge": 0.042,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          0,
+          0.012,
+          0,
+          0.041
+        ],
+        "edge": 0.041,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.017,
+          0.134,
+          -0.029,
+          -0.091
+        ],
+        "edge": 0.134,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          -0.058,
+          -0.049,
+          0.106,
+          0.024
+        ],
+        "edge": 0.106,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.161,
+          0.045,
+          -0.198,
+          0.024
+        ],
+        "edge": 0.198,
+        "channel": 1
+      },
+      "bar2": {
+        "offsets": [
+          -0.21,
+          0.049,
+          -0.006,
+          0.024
+        ],
+        "edge": 0.21,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          -0.112,
+          0.01,
+          0.123,
+          0.024
+        ],
+        "edge": 0.123,
+        "channel": 1
+      },
+      "bar4": {
+        "offsets": [
+          0.005,
+          0.048,
+          0.223,
+          0.024
+        ],
+        "edge": 0.223,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          0.177,
+          0.045,
+          -0.161,
+          0.024
+        ],
+        "edge": 0.177,
+        "channel": 1
+      },
+      "bar6": {
+        "offsets": [
+          -0.109,
+          0.026,
+          0.053,
+          0.024
+        ],
+        "edge": 0.109,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          27.5,
+          159.5,
+          54
+        ],
+        "area": 1389,
+        "offset": 1,
+        "coverage": 1.09
+      },
+      "total": {
+        "bounds": [
+          35,
+          131,
+          175,
+          160.5
+        ],
+        "area": 1765.5,
+        "offset": 0.5,
+        "coverage": 1.1
+      },
+      "count": {
+        "bounds": [
+          15,
+          309,
+          115,
+          322.5
+        ],
+        "area": 637.75,
+        "offset": 0,
+        "coverage": 1.12
+      },
+      "place": {
+        "bounds": [
+          48.5,
+          414,
+          133.5,
+          425.5
+        ],
+        "area": 504.75,
+        "offset": 0.5,
+        "coverage": 1.127
+      }
+    },
+    "observations": {}
+  },
+  "stride/chromium-home": {
+    "sha256": "ccd5498bdd43d516b0c7d4e8f6695a66a4c953e684f4461df0ce15304e7f19b4",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.032,
+          0,
+          -0.032,
+          0
+        ],
+        "edge": 0.032,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.118,
+          0,
+          -0.118
+        ],
+        "edge": 0.118,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.429,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.143,
+          0,
+          -0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.286,
+          0,
+          0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.286,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.143,
+          0,
+          0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.429,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.5,
+          159.5,
+          54.5
+        ],
+        "area": 1274.5,
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "bounds": [
+          35.5,
+          131.5,
+          174.5,
+          160.5
+        ],
+        "area": 1605.25,
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "bounds": [
+          15,
+          309,
+          115,
+          322.5
+        ],
+        "area": 569.5,
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "bounds": [
+          49,
+          413.5,
+          133.5,
+          425.5
+        ],
+        "area": 448,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "stride/ios-home": {
+    "sha256": "1876ee5c5f0c864e1651c77dffdcb602639ba6a2625d62f3468efe387775c0ba",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.012,
+          0,
+          -0.012,
+          0
+        ],
+        "edge": 0.012,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.07,
+          0,
+          -0.073
+        ],
+        "edge": 0.073,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.143,
+          0,
+          0.048,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.048,
+          0,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.095,
+          0,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.095,
+          0,
+          -0.048,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.048,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.143,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.667,
+          159.667,
+          54.667
+        ],
+        "area": 1200.222,
+        "offset": 0.167,
+        "coverage": 0.942
+      },
+      "total": {
+        "bounds": [
+          35.333,
+          131.667,
+          174.333,
+          160.333
+        ],
+        "area": 1482.333,
+        "offset": 0.167,
+        "coverage": 0.923
+      },
+      "count": {
+        "bounds": [
+          15,
+          309.333,
+          115,
+          322.333
+        ],
+        "area": 542.111,
+        "offset": 0.333,
+        "coverage": 0.952
+      },
+      "place": {
+        "bounds": [
+          49,
+          414,
+          133.333,
+          425.667
+        ],
+        "area": 421.556,
+        "offset": 0.5,
+        "coverage": 0.941
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.976,
+        "contrast": 1487
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "stride/android-home": {
+    "sha256": "07d71c1f135650e71e7574cf3ed2fa9a1ee6a5a90ce31503580ff7277505664a",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.156,
+          0.048,
+          -0.109,
+          0.143
+        ],
+        "edge": 0.156,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0.19,
+          0.001,
+          -0.095,
+          -0.191
+        ],
+        "edge": 0.191,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          -0.095,
+          -0.143,
+          0.177,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          0.082,
+          -0.143,
+          -0.027,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          -0.122,
+          0.19,
+          0.15,
+          -0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          0.054,
+          0.095,
+          -0.054,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          -0.15,
+          0.048,
+          0.122,
+          -0.143
+        ],
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          0.027,
+          -0.143,
+          -0.082,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.177,
+          -0.143,
+          0.095,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14.095,
+          28.571,
+          159.619,
+          54.857
+        ],
+        "area": 1198.005,
+        "offset": 0.357,
+        "coverage": 0.94
+      },
+      "total": {
+        "bounds": [
+          35.429,
+          131.429,
+          174.476,
+          160.381
+        ],
+        "area": 1495.655,
+        "offset": 0.119,
+        "coverage": 0.932
+      },
+      "count": {
+        "bounds": [
+          14.857,
+          309.333,
+          115.048,
+          322.286
+        ],
+        "area": 554.086,
+        "offset": 0.333,
+        "coverage": 0.973
+      },
+      "place": {
+        "bounds": [
+          48.762,
+          414.095,
+          133.333,
+          425.524
+        ],
+        "area": 436.68,
+        "offset": 0.595,
+        "coverage": 0.975
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 712
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/stride-units": {
+    "sha256": "a8147f8d816c7979237667a7eaec265ff183933b99165bcc5f940a57182be1b4",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.012,
+          0.068,
+          -0.109,
+          0.03
+        ],
+        "edge": 0.109,
+        "channel": 1
+      },
+      "week": {
+        "offsets": [
+          -0.029,
+          -0.025,
+          -0.022,
+          0.045
+        ],
+        "edge": 0.045,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          -0.006,
+          -0.047,
+          -0.041,
+          -0.072
+        ],
+        "edge": 0.072,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.043,
+          0.081,
+          0.001,
+          -0.075
+        ],
+        "edge": 0.081,
+        "channel": 1
+      },
+      "bar0": {
+        "offsets": [
+          0.01,
+          -0.025,
+          0.139,
+          -0.027
+        ],
+        "edge": 0.139,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.032,
+          0.024,
+          0.186,
+          -0.023
+        ],
+        "edge": 0.186,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.086,
+          -0.04,
+          0.213,
+          -0.027
+        ],
+        "edge": 0.213,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          0.155,
+          0.044,
+          -0.239,
+          -0.027
+        ],
+        "edge": 0.239,
+        "channel": 1
+      },
+      "bar4": {
+        "offsets": [
+          -0.214,
+          -0.049,
+          -0.162,
+          -0.027
+        ],
+        "edge": 0.214,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          -0.109,
+          0.024,
+          -0.089,
+          -0.023
+        ],
+        "edge": 0.109,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.053,
+          -0.044,
+          0.068,
+          -0.027
+        ],
+        "edge": 0.068,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          13.918,
+          27.835,
+          159.794,
+          54.124
+        ],
+        "area": 1280.954,
+        "offset": 0.665,
+        "coverage": 1.005
+      },
+      "total": {
+        "bounds": [
+          35.567,
+          130.928,
+          163.918,
+          159.794
+        ],
+        "area": 1519.821,
+        "offset": 0.706,
+        "coverage": 1.006
+      },
+      "count": {
+        "bounds": [
+          14.948,
+          309.278,
+          114.948,
+          322.68
+        ],
+        "area": 576.576,
+        "offset": 0.278,
+        "coverage": 1.012
+      },
+      "place": {
+        "bounds": [
+          48.969,
+          413.918,
+          133.505,
+          425.773
+        ],
+        "area": 458.603,
+        "offset": 0.418,
+        "coverage": 1.024
+      }
+    },
+    "observations": {}
+  },
+  "douyin/stride-units": {
+    "sha256": "3aeec106d77f0a88854f396a8cc328102de48cbce638c9c2c4838e3fe276ecb1",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          -0.036,
+          -0.046,
+          -0.045,
+          -0.049
+        ],
+        "edge": 0.049,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.04,
+          0.002,
+          -0.042,
+          -0.014
+        ],
+        "edge": 0.042,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          0,
+          0.012,
+          0,
+          0.041
+        ],
+        "edge": 0.041,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.017,
+          0.134,
+          -0.029,
+          -0.091
+        ],
+        "edge": 0.134,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          -0.058,
+          -0.049,
+          0.106,
+          0.024
+        ],
+        "edge": 0.106,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.161,
+          0.045,
+          -0.198,
+          0.024
+        ],
+        "edge": 0.198,
+        "channel": 1
+      },
+      "bar2": {
+        "offsets": [
+          -0.21,
+          0.049,
+          -0.006,
+          0.024
+        ],
+        "edge": 0.21,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          -0.112,
+          0.01,
+          0.123,
+          0.024
+        ],
+        "edge": 0.123,
+        "channel": 1
+      },
+      "bar4": {
+        "offsets": [
+          0.005,
+          0.048,
+          0.223,
+          0.024
+        ],
+        "edge": 0.223,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          0.177,
+          0.045,
+          -0.161,
+          0.024
+        ],
+        "edge": 0.177,
+        "channel": 1
+      },
+      "bar6": {
+        "offsets": [
+          -0.109,
+          0.026,
+          0.053,
+          0.024
+        ],
+        "edge": 0.109,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          27.5,
+          159.5,
+          54
+        ],
+        "area": 1389,
+        "offset": 1,
+        "coverage": 1.09
+      },
+      "total": {
+        "bounds": [
+          35.5,
+          131,
+          164,
+          160.5
+        ],
+        "area": 1679.25,
+        "offset": 0.5,
+        "coverage": 1.111
+      },
+      "count": {
+        "bounds": [
+          15,
+          309,
+          115,
+          322.5
+        ],
+        "area": 637.75,
+        "offset": 0,
+        "coverage": 1.12
+      },
+      "place": {
+        "bounds": [
+          48.5,
+          414,
+          133.5,
+          425.5
+        ],
+        "area": 504.75,
+        "offset": 0.5,
+        "coverage": 1.127
+      }
+    },
+    "observations": {}
+  },
+  "stride/chromium-units": {
+    "sha256": "5b1c9521f228a6aa4a41f686e4f9a3de4069f8a08f7624a736b4abef9a37cc6b",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.032,
+          0,
+          -0.032,
+          0
+        ],
+        "edge": 0.032,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.118,
+          0,
+          -0.118
+        ],
+        "edge": 0.118,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.429,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.143,
+          0,
+          -0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.286,
+          0,
+          0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.286,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.143,
+          0,
+          0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.429,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.5,
+          159.5,
+          54.5
+        ],
+        "area": 1274.5,
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "bounds": [
+          35.5,
+          131.5,
+          164,
+          160.5
+        ],
+        "area": 1511,
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "bounds": [
+          15,
+          309,
+          115,
+          322.5
+        ],
+        "area": 569.5,
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "bounds": [
+          49,
+          413.5,
+          133.5,
+          425.5
+        ],
+        "area": 448,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "stride/ios-units": {
+    "sha256": "dd42ae793aafe4947fedd38d37ce82e1d46d310578a50059657f5f2552eb50bc",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.012,
+          0,
+          -0.012,
+          0
+        ],
+        "edge": 0.012,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.07,
+          0,
+          -0.073
+        ],
+        "edge": 0.073,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.143,
+          0,
+          0.048,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.048,
+          0,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.095,
+          0,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.095,
+          0,
+          -0.048,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.048,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.143,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.667,
+          159.667,
+          54.667
+        ],
+        "area": 1200.222,
+        "offset": 0.167,
+        "coverage": 0.942
+      },
+      "total": {
+        "bounds": [
+          35.667,
+          131.667,
+          164,
+          160.333
+        ],
+        "area": 1403.333,
+        "offset": 0.167,
+        "coverage": 0.929
+      },
+      "count": {
+        "bounds": [
+          15,
+          309.333,
+          115,
+          322.333
+        ],
+        "area": 542.111,
+        "offset": 0.333,
+        "coverage": 0.952
+      },
+      "place": {
+        "bounds": [
+          49,
+          414,
+          133.333,
+          425.667
+        ],
+        "area": 421.556,
+        "offset": 0.5,
+        "coverage": 0.941
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.976,
+        "contrast": 1487
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "stride/android-units": {
+    "sha256": "1bf0dbf82ae6914cf36fe9d2757fcf4ee77446ed2b3597cd23998254a4d0f5ec",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.156,
+          0.048,
+          -0.109,
+          0.143
+        ],
+        "edge": 0.156,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0.19,
+          0.001,
+          -0.095,
+          -0.191
+        ],
+        "edge": 0.191,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          -0.095,
+          -0.143,
+          0.177,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          0.082,
+          -0.143,
+          -0.027,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          -0.122,
+          0.19,
+          0.15,
+          -0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          0.054,
+          0.095,
+          -0.054,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          -0.15,
+          0.048,
+          0.122,
+          -0.143
+        ],
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          0.027,
+          -0.143,
+          -0.082,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.177,
+          -0.143,
+          0.095,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14.095,
+          28.571,
+          159.619,
+          54.857
+        ],
+        "area": 1198.005,
+        "offset": 0.357,
+        "coverage": 0.94
+      },
+      "total": {
+        "bounds": [
+          35.81,
+          131.429,
+          163.81,
+          160.381
+        ],
+        "area": 1402.195,
+        "offset": 0.31,
+        "coverage": 0.928
+      },
+      "count": {
+        "bounds": [
+          14.857,
+          309.333,
+          115.048,
+          322.286
+        ],
+        "area": 554.086,
+        "offset": 0.333,
+        "coverage": 0.973
+      },
+      "place": {
+        "bounds": [
+          48.762,
+          414.095,
+          133.333,
+          425.524
+        ],
+        "area": 436.68,
+        "offset": 0.595,
+        "coverage": 0.975
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 712
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  },
+  "wechat/stride-filter": {
+    "sha256": "0d7944683b47f8476954f34c8e4fa23554f21c1bcd51b9e9688e40c8902ee50b",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.012,
+          0.068,
+          -0.109,
+          0.03
+        ],
+        "edge": 0.109,
+        "channel": 1
+      },
+      "week": {
+        "offsets": [
+          -0.029,
+          -0.025,
+          -0.022,
+          0.045
+        ],
+        "edge": 0.045,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          -0.006,
+          -0.047,
+          -0.041,
+          -0.072
+        ],
+        "edge": 0.072,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.036,
+          0.083,
+          0.003,
+          -0.094
+        ],
+        "edge": 0.094,
+        "channel": 3
+      },
+      "bar0": {
+        "offsets": [
+          0.01,
+          -0.025,
+          0.139,
+          -0.027
+        ],
+        "edge": 0.139,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.032,
+          0.024,
+          0.186,
+          -0.023
+        ],
+        "edge": 0.186,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.086,
+          -0.04,
+          0.213,
+          -0.027
+        ],
+        "edge": 0.213,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          0.155,
+          0.044,
+          -0.239,
+          -0.027
+        ],
+        "edge": 0.239,
+        "channel": 1
+      },
+      "bar4": {
+        "offsets": [
+          -0.214,
+          -0.049,
+          -0.162,
+          -0.027
+        ],
+        "edge": 0.214,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          -0.109,
+          0.024,
+          -0.089,
+          -0.023
+        ],
+        "edge": 0.109,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.053,
+          -0.044,
+          0.068,
+          -0.027
+        ],
+        "edge": 0.068,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          13.918,
+          27.835,
+          159.794,
+          54.124
+        ],
+        "area": 1280.954,
+        "offset": 0.665,
+        "coverage": 1.005
+      },
+      "total": {
+        "bounds": [
+          35.567,
+          130.928,
+          163.918,
+          159.794
+        ],
+        "area": 1519.821,
+        "offset": 0.706,
+        "coverage": 1.006
+      },
+      "count": {
+        "bounds": [
+          14.433,
+          309.278,
+          114.948,
+          322.68
+        ],
+        "area": 585.078,
+        "offset": 0.278,
+        "coverage": 1.008
+      },
+      "place": {
+        "bounds": [
+          48.969,
+          413.918,
+          151.546,
+          428.866
+        ],
+        "area": 540.706,
+        "offset": 0.366,
+        "coverage": 0.992
+      }
+    },
+    "observations": {}
+  },
+  "douyin/stride-filter": {
+    "sha256": "0efaf953ace62f86843bb400f04711d51105be4f78028ef5ea7b02c5b621a12c",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          -0.036,
+          -0.046,
+          -0.045,
+          -0.049
+        ],
+        "edge": 0.049,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.04,
+          0.002,
+          -0.042,
+          -0.014
+        ],
+        "edge": 0.042,
+        "channel": 1
+      },
+      "first": {
+        "offsets": [
+          0,
+          0.012,
+          0,
+          0.041
+        ],
+        "edge": 0.041,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          -0.01,
+          0.135,
+          -0.025,
+          -0.092
+        ],
+        "edge": 0.135,
+        "channel": 1
+      },
+      "bar0": {
+        "offsets": [
+          -0.058,
+          -0.049,
+          0.106,
+          0.024
+        ],
+        "edge": 0.106,
+        "channel": 1
+      },
+      "bar1": {
+        "offsets": [
+          0.161,
+          0.045,
+          -0.198,
+          0.024
+        ],
+        "edge": 0.198,
+        "channel": 1
+      },
+      "bar2": {
+        "offsets": [
+          -0.21,
+          0.049,
+          -0.006,
+          0.024
+        ],
+        "edge": 0.21,
+        "channel": 1
+      },
+      "bar3": {
+        "offsets": [
+          -0.112,
+          0.01,
+          0.123,
+          0.024
+        ],
+        "edge": 0.123,
+        "channel": 1
+      },
+      "bar4": {
+        "offsets": [
+          0.005,
+          0.048,
+          0.223,
+          0.024
+        ],
+        "edge": 0.223,
+        "channel": 1
+      },
+      "bar5": {
+        "offsets": [
+          0.177,
+          0.045,
+          -0.161,
+          0.024
+        ],
+        "edge": 0.177,
+        "channel": 1
+      },
+      "bar6": {
+        "offsets": [
+          -0.109,
+          0.026,
+          0.053,
+          0.024
+        ],
+        "edge": 0.109,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          27.5,
+          159.5,
+          54
+        ],
+        "area": 1389,
+        "offset": 1,
+        "coverage": 1.09
+      },
+      "total": {
+        "bounds": [
+          35.5,
+          131,
+          164,
+          160.5
+        ],
+        "area": 1679.25,
+        "offset": 0.5,
+        "coverage": 1.111
+      },
+      "count": {
+        "bounds": [
+          14.5,
+          309,
+          115,
+          322.5
+        ],
+        "area": 639.25,
+        "offset": 0,
+        "coverage": 1.102
+      },
+      "place": {
+        "bounds": [
+          48.5,
+          414,
+          152,
+          429
+        ],
+        "area": 614,
+        "offset": 0.5,
+        "coverage": 1.126
+      }
+    },
+    "observations": {}
+  },
+  "stride/chromium-filter": {
+    "sha256": "1fcf6cc13ea8d49384239ba4869b7981b7ca713682cdf421380146055a5f5c59",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.032,
+          0,
+          -0.032,
+          0
+        ],
+        "edge": 0.032,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.115,
+          0,
+          -0.115
+        ],
+        "edge": 0.115,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.429,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.143,
+          0,
+          -0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.286,
+          0,
+          0.286,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.286,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.143,
+          0,
+          0.429,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.429,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.5,
+          159.5,
+          54.5
+        ],
+        "area": 1274.5,
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "bounds": [
+          35.5,
+          131.5,
+          164,
+          160.5
+        ],
+        "area": 1511,
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "bounds": [
+          14.5,
+          309,
+          115,
+          322.5
+        ],
+        "area": 580.25,
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "bounds": [
+          49,
+          414,
+          151.5,
+          428.5
+        ],
+        "area": 545.25,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "stride/ios-filter": {
+    "sha256": "7290b3a4c3368f15ee3f5fa9038d438f8c0851279f7549b44f85538c66ac66ce",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.012,
+          0,
+          -0.012,
+          0
+        ],
+        "edge": 0.012,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0,
+          0.072,
+          0,
+          -0.072
+        ],
+        "edge": 0.072,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          0,
+          0,
+          -0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          -0.143,
+          0,
+          0.048,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          0.048,
+          0,
+          -0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          -0.095,
+          0,
+          0.095,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          0.095,
+          0,
+          -0.048,
+          0
+        ],
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          -0.048,
+          0,
+          0.143,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          0.143,
+          0,
+          0,
+          0
+        ],
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14,
+          28.667,
+          159.667,
+          54.667
+        ],
+        "area": 1200.222,
+        "offset": 0.167,
+        "coverage": 0.942
+      },
+      "total": {
+        "bounds": [
+          35.667,
+          131.667,
+          164,
+          160.333
+        ],
+        "area": 1403.333,
+        "offset": 0.167,
+        "coverage": 0.929
+      },
+      "count": {
+        "bounds": [
+          14.667,
+          309.333,
+          114.667,
+          322.333
+        ],
+        "area": 551.889,
+        "offset": 0.333,
+        "coverage": 0.951
+      },
+      "place": {
+        "bounds": [
+          49,
+          414.333,
+          151.667,
+          429
+        ],
+        "area": 514,
+        "offset": 0.5,
+        "coverage": 0.943
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.976,
+        "contrast": 1487
+      }
+    }
+  },
+  "stride/android-filter": {
+    "sha256": "352539338f356ea869bd05066fe30dce936d017b4e8160c6382243136116611e",
+    "rectangles": {
+      "units": {
+        "offsets": [
+          0.156,
+          0.048,
+          -0.109,
+          0.143
+        ],
+        "edge": 0.156,
+        "channel": 0
+      },
+      "week": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "offsets": [
+          0.095,
+          0.19,
+          -0.095,
+          0
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "offsets": [
+          0.19,
+          0.002,
+          -0.095,
+          -0.191
+        ],
+        "edge": 0.191,
+        "channel": 0
+      },
+      "bar0": {
+        "offsets": [
+          -0.095,
+          -0.143,
+          0.177,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "offsets": [
+          0.082,
+          -0.143,
+          -0.027,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "offsets": [
+          -0.122,
+          0.19,
+          0.15,
+          -0.143
+        ],
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "offsets": [
+          0.054,
+          0.095,
+          -0.054,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "offsets": [
+          -0.15,
+          0.048,
+          0.122,
+          -0.143
+        ],
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "offsets": [
+          0.027,
+          -0.143,
+          -0.082,
+          -0.143
+        ],
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "offsets": [
+          -0.177,
+          -0.143,
+          0.095,
+          -0.143
+        ],
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          14.095,
+          28.571,
+          159.619,
+          54.857
+        ],
+        "area": 1198.005,
+        "offset": 0.357,
+        "coverage": 0.94
+      },
+      "total": {
+        "bounds": [
+          35.81,
+          131.429,
+          163.81,
+          160.381
+        ],
+        "area": 1402.195,
+        "offset": 0.31,
+        "coverage": 0.928
+      },
+      "count": {
+        "bounds": [
+          14.857,
+          309.333,
+          115.048,
+          322.286
+        ],
+        "area": 573.678,
+        "offset": 0.357,
+        "coverage": 0.989
+      },
+      "place": {
+        "bounds": [
+          48.762,
+          414.095,
+          151.619,
+          428.952
+        ],
+        "area": 531.156,
+        "offset": 0.452,
+        "coverage": 0.974
+      }
+    },
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 718
+      }
+    }
+  },
+  "wechat/palette-home": {
+    "sha256": "81bc5633ce175347a08977c633b6216a281a8e8d601e2439d07f928eb6a052b0",
+    "rectangles": {
+      "swatch1": {
+        "offsets": [
+          0.038,
+          0.03,
+          0.037,
+          0.037
+        ],
+        "edge": 0.038,
+        "channel": 1
+      },
+      "swatch2": {
+        "offsets": [
+          0.036,
+          -0.035,
+          0.038,
+          0.008
+        ],
+        "edge": 0.038,
+        "channel": 1
+      },
+      "swatch3": {
+        "offsets": [
+          0.04,
+          -0.028,
+          0.034,
+          -0.009
+        ],
+        "edge": 0.04,
+        "channel": 1
+      },
+      "swatch4": {
+        "offsets": [
+          0.025,
+          -0.039,
+          0.027,
+          -0.027
+        ],
+        "edge": 0.039,
+        "channel": 2
+      },
+      "swatch5": {
+        "offsets": [
+          0.041,
+          0.051,
+          0.024,
+          -0.059
+        ],
+        "edge": 0.059,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          21.134,
+          27.32,
+          82.99,
+          57.216
+        ],
+        "area": 792.858,
+        "offset": 0,
+        "coverage": 1
+      },
+      "name": {
+        "bounds": [
+          39.175,
+          163.402,
+          76.804,
+          181.959
+        ],
+        "area": 373.047,
+        "offset": 0,
+        "coverage": 1
+      },
+      "label": {
+        "bounds": [
+          38.66,
+          253.608,
+          98.969,
+          264.948
+        ],
+        "area": 244.181,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {}
+  },
+  "douyin/palette-home": {
+    "sha256": "aa0d7e023631f5b14c55ca856a28acb5adc14848aee8f74e9956627ee730051c",
+    "rectangles": {
+      "swatch1": {
+        "offsets": [
+          0.044,
+          -0.03,
+          -0.049,
+          -0.032
+        ],
+        "edge": 0.049,
+        "channel": 0
+      },
+      "swatch2": {
+        "offsets": [
+          0.058,
+          -0.019,
+          -0.051,
+          -0.058
+        ],
+        "edge": 0.058,
+        "channel": 1
+      },
+      "swatch3": {
+        "offsets": [
+          0.044,
+          0.013,
+          -0.05,
+          -0.054
+        ],
+        "edge": 0.054,
+        "channel": 1
+      },
+      "swatch4": {
+        "offsets": [
+          0.053,
+          0.05,
+          -0.058,
+          -0.035
+        ],
+        "edge": 0.058,
+        "channel": 1
+      },
+      "swatch5": {
+        "offsets": [
+          0.032,
+          0.045,
+          -0.049,
+          -0.003
+        ],
+        "edge": 0.049,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "title": {
+        "bounds": [
+          21,
+          27,
+          83,
+          57.5
+        ],
+        "area": 855.25,
+        "offset": 0.32,
+        "coverage": 1.079
+      },
+      "name": {
+        "bounds": [
+          39,
+          163,
+          77,
+          182
+        ],
+        "area": 418.25,
+        "offset": 0.402,
+        "coverage": 1.121
+      },
+      "label": {
+        "bounds": [
+          38.5,
+          253.5,
+          99,
+          264.5
+        ],
+        "area": 293.5,
+        "offset": 0.448,
+        "coverage": 1.202
+      }
+    },
+    "observations": {}
+  },
+  "wechat/palette-detail": {
+    "sha256": "acacc458740b289a1efde61a9fb1cd6d84b78161bd4edfb0d00e87af57d9a919",
+    "rectangles": {
+      "next": {
+        "offsets": [
+          0.024,
+          -0.043,
+          -0.011,
+          0.048
+        ],
+        "edge": 0.048,
+        "channel": 3
+      }
+    },
+    "ink": {
+      "index": {
+        "bounds": [
+          24.742,
+          28.866,
+          64.948,
+          40.722
+        ],
+        "area": 151.451,
+        "offset": 0,
+        "coverage": 1
+      },
+      "copy": {
+        "bounds": [
+          163.402,
+          15.711,
+          218.557,
+          28.598
+        ],
+        "area": 399.352,
+        "offset": 0,
+        "coverage": 1
+      }
+    },
+    "observations": {
+      "bottomGap": 0,
+      "lastButtonClearance": 58.247
+    }
+  },
+  "douyin/palette-detail": {
+    "sha256": "966cdd43e4eba444943eb72363565d49b4eae766d3b68088a5afe2b342ac151e",
+    "rectangles": {
+      "next": {
+        "offsets": [
+          -0.02,
+          0.038,
+          0.027,
+          -0.043
+        ],
+        "edge": 0.043,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "index": {
+        "bounds": [
+          24.5,
+          28.5,
+          65,
+          40.5
+        ],
+        "area": 170.75,
+        "offset": 0.366,
+        "coverage": 1.127
+      },
+      "copy": {
+        "bounds": [
+          163,
+          15.5,
+          218.5,
+          29.5
+        ],
+        "area": 463.25,
+        "offset": 0.902,
+        "coverage": 1.16
+      }
+    },
+    "observations": {
+      "bottomGap": 0,
+      "lastButtonClearance": 63
+    }
+  },
+  "wechat/before-wrap": {
+    "sha256": "7f727f18474f65fc228ec5daf10fbfbbfe69fa9f3edae3cdae8ad492a6381403",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "footerClearance": 7.732
+    }
+  },
+  "douyin/before-dark": {
+    "sha256": "4f30af4311fb4b54c61a6c028f42edbfbd97e2ece06cf101e23da80ff1fe0f27",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "bottomGap": 6
+    }
+  },
+  "douyin/before-detail": {
+    "sha256": "5b94fb6f6fa7bbf311380e49aaafe0bc4d8fae47308afec854d3f9eab31da7c2",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "bottomGap": 2.5
+    }
+  },
+  "before/ios-dark": {
+    "sha256": "71c733507b2b43fa5bde435f60e31e663f9521de9afbaeef5c465cde82af2d7d",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "status": {
+        "fill": 0.974,
+        "contrast": 1952
+      },
+      "navigation": {
+        "fill": 1,
+        "contrast": 0
+      }
+    }
+  },
+  "before/android-dark": {
+    "sha256": "f37d6419d4ee8997204abafd90cbb30143d0fcf8b8f79c5a2ac9e77258d86175",
+    "rectangles": {},
+    "ink": {},
+    "observations": {
+      "status": {
+        "fill": 0.979,
+        "contrast": 746
+      },
+      "navigation": {
+        "fill": 0.958,
+        "contrast": 2590
+      }
+    }
+  }
+}

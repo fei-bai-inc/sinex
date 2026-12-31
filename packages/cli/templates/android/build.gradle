@@ -1,0 +1,16 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.13.0' }
+}
+apply plugin: 'com.android.application'
+android {
+    namespace 'dev.sinex'
+    compileSdk 36
+    defaultConfig {
+        applicationId sinexId
+        minSdk 28
+        targetSdk 36
+        versionCode sinexBuild.toInteger()
+        versionName sinexVersion
+    }
+}

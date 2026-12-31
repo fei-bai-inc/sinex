@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "started": "2026-12-30T08:06:02.651Z",
+  "apks": {
+    "sinex": {
+      "bytes": 7612753,
+      "sha256": "c03e5ca65c7a3456f6ac6808a987f2e625a42acb2149e74abc4268929aa50b89"
+    },
+    "flutter": {
+      "bytes": 14334609,
+      "sha256": "fac6a9be9694fc0e8a2eadf0077c9ac18f43a832490cbc10d6f04dfd2d41ff60"
+    },
+    "nativeview": {
+      "bytes": 106195,
+      "sha256": "d3d59b91c888fdc94cb95ba20f5a9fb0c6c2c48d6b4fd28c5a5f93e9025b5c79"
+    },
+    "reactnative": {
+      "bytes": 15925996,
+      "sha256": "a66495e7426e74da1d61738e9535db69ddb600b92fbf5fade1a5f8c89b181ad9"
+    }
+  },
+  "model": "sdk_gphone64_arm64",
+  "sdk": 36,
+  "density": 2.625,
+  "insetsTop": 142,
+  "frames": {
+    "sinex": [
+      {
+        "file": "sinex-01.png",
+        "before": 829,
+        "after": 2467,
+        "done": false,
+        "sha256": "5b7c478a7e205c1f28a2ed86aabd11a3197ab0a18e31c54c4af53dbea8c4c47f"
+      },
+      {
+        "file": "sinex-02.png",
+        "before": 2686,
+        "after": 3113,
+        "done": false,
+        "sha256": "57f3838add112eceda7bbc5ca9bf1450291e9e70a02017c7c9615e954bea838a"
+      },
+      {
+        "file": "sinex-03.png",
+        "before": 3338,
+        "after": 3811,
+        "done": false,
+        "sha256": "ef33608d380292c89b80bd84261560f1bf0f68174c869a0335a7599c24b496f1"
+      },
+      {
+        "file": "sinex-04.png",
+        "before": 4059,
+        "after": 4361,
+        "done": false,
+        "sha256": "2ab90082cb87183465ae7af4ff7705b1cc710ab13690276b4ad1fd73691829e8"
+      },
+      {
+        "file": "sinex-05.png",
+        "before": 4576,
+        "after": 5012,
+        "done": false,
+        "sha256": "6f18e28d31750d0de14c55463ce503e107ecee269c56113a1df2337ed9b20249"
+      },
+      {
+        "file": "sinex-06.png",
+        "before": 5284,
+        "after": 5760,
+        "done": false,
+        "sha256": "3e71fb10f1689e699958469265b709a2cd28447c051e97f99b23a079585d3d2c"
+      },
+      {
+        "file": "sinex-07.png",
+        "before": 6109,
+        "after": 7053,
+        "done": false,
+        "sha256": "d0dbcd4f71e2866e330727234773db6fb63ed37474cf95c31f66d84b4eea166f"
+      },
+      {
+        "file": "sinex-08.png",
+        "before": 9781,
+        "after": 10863,
+        "done": false,
+        "sha256": "0544f64904e7019962bb53bee112296be19e25e9a371604764116af0339ae8fb"
+      },
+      {
+        "file": "sinex-09.png",
+        "before": 12913,
+        "after": 13661,
+        "done": true,
+        "sha256": "e0e79394480a65a9d80b3dab7fc9b5c5af79f3d644709055471f41b613a4ccf7"
+      }
+    ],
+    "flutter": [
+      {
+        "file": "flutter-01.png",
+        "before": 603,
+        "after": 866,
+        "done": false,
+        "sha256": "9cafa88a35db267e232e902edd000fc1435156d75840216454cb751c355a99bf"
+      },
+      {
+        "file": "flutter-02.png",
+        "before": 1002,
+        "after": 1287,
+        "done": false,
+        "sha256": "3fd8484c7f6c19e8714b887f6cdc3b1275da3e45fe530d76f92e739d37272f31"
+      },
+      {
+        "file": "flutter-03.png",
+        "before": 1403,
+        "after": 1633,
+        "done": false,
+        "sha256": "dbdc9b57f9ff94ebd5446de45ca2899c265e12fd49a3bdefd36363e2b92d18f0"
+      },
+      {
+        "file": "flutter-04.png",
+        "before": 1756,
+        "after": 1981,
+        "done": false,
+        "sha256": "b70455dbcb763eb08652ec449c447bfdf3250e18dccf131f2ffc20b0a5735b18"
+      },
+      {
+        "file": "flutter-05.png",
+        "before": 2134,
+        "after": 2361,
+        "done": false,
+        "sha256": "80792de792ebdf06b140f00ecc0bbc88522f856399880e39a42656451a1d4a7b"
+      },
+      {
+        "file": "flutter-06.png",
+        "before": 2472,
+        "after": 2661,
+        "done": false,
+        "sha256": "84caef0e6a20f2f917c08dead682768c390b83bdaa8beb7c7acf3e65262ba60d"
+      },
+      {
+        "file": "flutter-07.png",
+        "before": 2791,
+        "after": 3094,
+        "done": false,
+        "sha256": "f4cb2d274b054c1bd325ef8e89284c8ec95397674f4c27d6578c5bc8a7797ce7"
+      },
+      {
+        "file": "flutter-08.png",
+        "before": 3203,
+        "after": 3378,
+        "done": false,
+        "sha256": "a5fe23a045a7328f82a4a223d118f4e91aa55fceeb3de563b1fa30b810cae84e"
+      },
+      {
+        "file": "flutter-09.png",
+        "before": 3530,
+        "after": 3831,
+        "done": false,
+        "sha256": "582a96b43355ebfa44f954e54dd40b02fd82647f103f777c3228044e167222f0"
+      },
+      {
+        "file": "flutter-10.png",
+        "before": 4061,
+        "after": 4409,
+        "done": false,
+        "sha256": "a4f73dba529c103247029472443ee4b81aa6b6fd368cd9dcc643197bc313493c"
+      },
+      {
+        "file": "flutter-11.png",
+        "before": 4655,
+        "after": 4951,
+        "done": false,
+        "sha256": "1ca85b863c13af8351156983f0b32ab0f22e4ac1c238cd84c3158974ff87d001"
+      },
+      {
+        "file": "flutter-12.png",
+        "before": 5135,
+        "after": 5429,
+        "done": false,
+        "sha256": "ee1a8a962d1542008a3ca6dda243c056a12707c458b69c217bf11780a060d698"
+      },
+      {
+        "file": "flutter-13.png",
+        "before": 6048,
+        "after": 6349,
+        "done": true,
+        "sha256": "7214fc06097e1d4ee27a0b2175b885e0bb686144f4bbb0939c9fbd9e84901845"
+      }
+    ],
+    "nativeview": [
+      {
+        "file": "nativeview-01.png",
+        "before": 610,
+        "after": 999,
+        "done": false,
+        "sha256": "8a2484014a17dca4d151bf5a1f7f967a4c1cbfbbc882d290f1ec98d54964949f"
+      },
+      {
+        "file": "nativeview-02.png",
+        "before": 1229,
+        "after": 1584,
+        "done": false,
+        "sha256": "fbfeb8fc6bcae4ae72ba915e99b2320c3c9548e1e909138886e7b6aa4fbeb755"
+      },
+      {
+        "file": "nativeview-03.png",
+        "before": 1740,
+        "after": 2045,
+        "done": false,
+        "sha256": "510f842c2c1600b88bd87395fd551401e4618c5f6e16089afc8923a0caf9279c"
+      },
+      {
+        "file": "nativeview-04.png",
+        "before": 2192,
+        "after": 2494,
+        "done": false,
+        "sha256": "3d1c36880e2af67d249c749338279786253ccf6095c3dcdab42e6b71284f87a8"
+      },
+      {
+        "file": "nativeview-05.png",
+        "before": 2698,
+        "after": 3153,
+        "done": false,
+        "sha256": "1ae7f2b75d560d772557f8a11410f88f821543bd68cbd5a30319ea3cdc46dd9f"
+      },
+      {
+        "file": "nativeview-06.png",
+        "before": 3320,
+        "after": 3730,
+        "done": false,
+        "sha256": "dcc91174ffff3a46450e60d9dde9c13636020864eb082f9df13c02f9e4a89314"
+      },
+      {
+        "file": "nativeview-07.png",
+        "before": 4070,
+        "after": 4611,
+        "done": false,
+        "sha256": "0a998e702f197d50b5ccd8971eaefe41a1756d7f0759d5b0f1934e5b8e9f0c63"
+      },
+      {
+        "file": "nativeview-08.png",
+        "before": 4736,
+        "after": 4974,
+        "done": false,
+        "sha256": "551a7ede43fc11480e9153f975102a329f365967dc844ef3895d52a0cdd71795"
+      },
+      {
+        "file": "nativeview-09.png",
+        "before": 5108,
+        "after": 5645,
+        "done": false,
+        "sha256": "589438e7531e0f5cdba602a73d6219b1dfc3cc5fa1b400930a8c5ec0b98ce61f"
+      },
+      {
+        "file": "nativeview-10.png",
+        "before": 6035,
+        "after": 6465,
+        "done": false,
+        "sha256": "a7011796755e712c90cac7f90885cefae7437c35f21e2b3cda664f65d5f22251"
+      },
+      {
+        "file": "nativeview-11.png",
+        "before": 7047,
+        "after": 7265,
+        "done": true,
+        "sha256": "e56be12640ea0e16457f66b91270e8cfeddc8973406e6c914a5196ce9598e8f7"
+      }
+    ],
+    "reactnative": [
+      {
+        "file": "reactnative-01.png",
+        "before": 621,
+        "after": 1323,
+        "done": false,
+        "sha256": "372233801a407bf6df513ec83a4d0afc4473926048af18c83b8d8812411fa8f2"
+      },
+      {
+        "file": "reactnative-02.png",
+        "before": 1633,
+        "after": 2014,
+        "done": false,
+        "sha256": "214b751f3061142b71917ae0860404563007ab59ee4aba329a831a8bf0f968a4"
+      },
+      {
+        "file": "reactnative-03.png",
+        "before": 2261,
+        "after": 2877,
+        "done": false,
+        "sha256": "b5f2a41bdad168dc826af6630305f6f31a23bebca8d4cb9d59d66500626bdf26"
+      },
+      {
+        "file": "reactnative-04.png",
+        "before": 3084,
+        "after": 3525,
+        "done": false,
+        "sha256": "bee31b4f2f2341330a2314194d0320f4e9ef5326969e0a24f78de901536b8ffa"
+      },
+      {
+        "file": "reactnative-05.png",
+        "before": 3765,
+        "after": 4071,
+        "done": false,
+        "sha256": "5e603ac32e9583873406a3ec6779388bf1a06790f6579c418227e97c117b1080"
+      },
+      {
+        "file": "reactnative-06.png",
+        "before": 4217,
+        "after": 4466,
+        "done": false,
+        "sha256": "148fd3f34933662a152d50e0da89a46aef109b7c2f323e262768d9c89da74a9a"
+      },
+      {
+        "file": "reactnative-07.png",
+        "before": 4685,
+        "after": 5032,
+        "done": false,
+        "sha256": "9e0b1fedd4d60cd63f723de4f1b5bf0c608a41fc4cb83e09a08ddb1e0f222f57"
+      },
+      {
+        "file": "reactnative-08.png",
+        "before": 5195,
+        "after": 5428,
+        "done": false,
+        "sha256": "7d7064c14dcb7c80dd7a7166776a4cfd959716540fb074ca67297ef0f91b87ca"
+      },
+      {
+        "file": "reactnative-09.png",
+        "before": 5591,
+        "after": 5860,
+        "done": false,
+        "sha256": "88117ab0cd6ee7bc240c1fc7926294246a291274e5e35b3c05c8772ab0b7f083"
+      },
+      {
+        "file": "reactnative-10.png",
+        "before": 6118,
+        "after": 6342,
+        "done": false,
+        "sha256": "7eef851dfce641ba27e6b4f6e2d87c4eac6e3b6a41878d4ec991e315a0fdef37"
+      },
+      {
+        "file": "reactnative-11.png",
+        "before": 6882,
+        "after": 7084,
+        "done": true,
+        "sha256": "7eef851dfce641ba27e6b4f6e2d87c4eac6e3b6a41878d4ec991e315a0fdef37"
+      }
+    ]
+  },
+  "finished": "2026-12-30T08:06:54.973Z"
+}

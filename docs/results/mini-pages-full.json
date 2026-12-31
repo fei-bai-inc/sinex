@@ -1,0 +1,32 @@
+{
+  "sharedBytes": 179079,
+  "fontSheetBytes": 1370076,
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "entryBytes": 73
+    },
+    {
+      "path": "pages/color/index",
+      "entryBytes": 73
+    }
+  ],
+  "calls": [
+    [
+      "push",
+      "/pages/color/index?id=2"
+    ],
+    [
+      "copy",
+      "#204F46"
+    ],
+    [
+      "replace",
+      "/pages/color/index?id=3"
+    ],
+    [
+      "back",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@sinex/cli",
+  "version": "0.1.0",
+  "description": "Build one React application for web, iOS, Android and desktop",
+  "type": "module",
+  "sideEffects": [
+    "./bin.mjs"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "templates",
+    "bin.mjs",
+    "native/Cargo.toml",
+    "native/Cargo.lock",
+    "native/src",
+    "native/build.rs"
+  ],
+  "bin": {
+    "sinex": "bin.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "sinex": "0.1.0"
+  },
+  "dependencies": {
+    "@expo-google-fonts/manrope": "^0.4.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "core-js-pure": "3.52.0",
+    "esbuild": "^0.27.7",
+    "subset-font": "2.10.0",
+    "vite": "^8.1.0"
+  }
+}

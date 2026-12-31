@@ -1,0 +1,244 @@
+{
+  "sharedBytes": 179079,
+  "fontSheetBytes": 87776,
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "entryBytes": 73
+    },
+    {
+      "path": "pages/color/index",
+      "entryBytes": 73
+    }
+  ],
+  "calls": [
+    [
+      "push",
+      "/pages/color/index?id=2"
+    ],
+    [
+      "copy",
+      "#204F46"
+    ],
+    [
+      "replace",
+      "/pages/color/index?id=3"
+    ],
+    [
+      "back",
+      1
+    ]
+  ],
+  "fontParity": [
+    {
+      "engine": "chromium",
+      "file": "mini-colors",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "mini-colors",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "mini-dark",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "mini-dark",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "mini-color-detail",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "mini-color-detail",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "mini-copied",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "mini-copied",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-0",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-0",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-1",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-1",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-3",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-3",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-4",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-4",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-5",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-5",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-6",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-6",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-7",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-7",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-8",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-8",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-9",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-9",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-10",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-10",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "chromium",
+      "file": "color-11",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    },
+    {
+      "engine": "webkit",
+      "file": "color-11",
+      "pixels": 1316640,
+      "different": 0,
+      "max": 0
+    }
+  ]
+}

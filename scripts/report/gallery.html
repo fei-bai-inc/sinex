@@ -1,0 +1,131 @@
+<section id="hosts" aria-labelledby="galleryTitle">
+  <div class="lead">
+    <div>
+      <h2 id="galleryTitle">小程序与原生、Web 对照</h2>
+      <p>微信和抖音开发者工具的模拟器截图，与浏览器和原生模拟器对照。点击图片查看完整画面。</p>
+    </div>
+    <div class="buttons" role="group" aria-label="截图显示范围" id="hostMode">
+      <button data-key="aligned">对齐内容</button>
+      <button data-key="original">完整截图</button>
+    </div>
+  </div>
+  <div class="galleryControls">
+    <div class="buttons" role="group" aria-label="示例应用" id="hostApps">
+      <button data-key="studio">Studio</button>
+      <button data-key="stride">运动记录</button>
+      <button data-key="palette">色谱</button>
+    </div>
+    <div id="hostStates" role="group" aria-label="截图状态"></div>
+  </div>
+  <p class="scenario" id="hostNote" aria-live="polite"></p>
+  <div id="plate">
+    <div id="hostShots"></div>
+    <p class="plateCaption" id="plateCaption"></p>
+  </div>
+  <details id="sameWidth">
+    <summary>直接对照同尺寸屏幕 · 微信与抖音、微信与 iOS</summary>
+    <div id="widthPlate">
+      <div class="toolbar">
+        <h4>同尺寸屏幕 · 中文首页</h4>
+        <div id="widthMode" class="buttons" role="group" aria-label="同尺寸截图范围">
+          <button data-key="aligned">对齐内容</button>
+          <button data-key="original">完整截图</button>
+        </div>
+      </div>
+      <div id="widthShots"></div>
+      <p>
+        每组直接比较 6 个矩形和 7
+        处文字与图标，单位为逻辑像素。两端导航高度可以不同。微信两张补充截图单独统计，点击图片可查看原图。
+      </p>
+    </div>
+  </details>
+  <details id="hostWipe">
+    <summary>拖动分隔线对照两张截图</summary>
+    <div class="wipeLayout">
+      <div class="wipeControls">
+        <label>左图<select id="wipeLeft" aria-label="左图平台"></select></label>
+        <label>右图<select id="wipeRight" aria-label="右图平台"></select></label>
+        <p>
+          拖动竖线或用方向键切换左右两侧的可见区域。这里按应用左上角对齐，保留设备间的宽度差，灰色区域超出较窄的屏幕。
+        </p>
+        <p id="wipeInfo"></p>
+      </div>
+      <div id="wipe" style="--cut: 50%">
+        <div><img id="wipeB" alt="" /></div>
+        <div class="reveal"><img id="wipeA" alt="" /></div>
+        <span aria-hidden="true">↔</span>
+        <input id="cut" type="range" min="0" max="100" value="50" aria-label="左图可见范围" />
+      </div>
+    </div>
+  </details>
+  <details id="hostPixels">
+    <summary>查看与同尺寸 Web 的逐像素差异</summary>
+    <div id="pixelPlate">
+      <div class="toolbar">
+        <h4 id="pixelTitle"></h4>
+        <div class="buttons" id="pixelSource" role="group" aria-label="像素差异来源">
+          <button data-key="wechat">微信</button>
+          <button data-key="douyin">抖音</button>
+        </div>
+      </div>
+      <div id="pixelShots"></div>
+      <p id="pixelCounts" aria-live="polite"></p>
+      <p class="pixelKey"><i></i>单通道差 17–64　<i></i>单通道差 65–255</p>
+      <p>
+        按应用左上角比较共同可见区域，未对两张原图进行缩放或平移校准。每个像素取 sRGB
+        三个通道中最大的绝对差。文字抗锯齿、截图压缩、键盘焦点和控件位置都会影响结果。
+      </p>
+    </div>
+  </details>
+  <details id="hostDetails">
+    <summary>查看当前状态的量测数据</summary>
+    <div id="hostMetrics" class="tablebox"></div>
+  </details>
+  <details id="desktopCheck">
+    <summary>补充对照 · 微信、抖音和 macOS 原生窗口</summary>
+    <div id="desktopPlate">
+      <div class="toolbar">
+        <h4 id="desktopTitle"></h4>
+        <div class="buttons" id="desktopStates" role="group" aria-label="桌面端补充截图">
+          <button data-key="zh">中文</button>
+          <button data-key="first">英文</button>
+          <button data-key="dark">深色</button>
+          <button data-key="resize">窗口变化</button>
+        </div>
+      </div>
+      <div id="desktopShots"></div>
+      <p id="desktopNote" aria-live="polite"></p>
+      <p>
+        macOS 窄窗测试版把初始内容区设为 390 × 719，应用脚本、资源和字体与默认版相同。675 与 960
+        点的窗口来自默认版。点击可查看带标题栏的 JPEG 原图。五张桌面截图单独统计。
+      </p>
+    </div>
+  </details>
+  <div id="fixes">
+    <h3>小程序修复前后</h3>
+    <p>下列局部直接取自模拟器截图。点击查看包含导航栏和屏幕底部的完整画面。</p>
+    <div id="fixCards"></div>
+  </div>
+  <div id="nativeBars">
+    <h3>原生端修复前后 · 深色模式</h3>
+    <p>同一画面的顶部和底部。点击任一局部可查看完整的模拟器截图。</p>
+    <div id="barShots"></div>
+    <p>
+      原生端将铺满视口的不透明根背景延伸到系统栏，时钟和图标改用浅色。正文、手势命中范围和滚动内容仍受安全区约束。
+    </p>
+  </div>
+  <div id="sampling">
+    <h3>怎样判断一致性</h3>
+    <p id="hostSummary"></p>
+    <p id="hostReplay"></p>
+    <p>
+      先扣除各端的状态栏和导航栏高度，按设备比例换算逻辑像素。矩形边缘与响应式布局规格比较，填色取内部 3
+      × 3 像素的 sRGB 通道误差中位数。文字和图标以 Chromium
+      为参照，色谱只有两个小程序端，使用微信为参照。列表比较行距，滚动位置由各宿主决定。
+    </p>
+    <p>
+      微信源自开发者工具 97% 缩放下的窗口截图，经历 JPEG 压缩，只裁去工具界面。抖音源自开发者工具导出的
+      PNG。两者的导航样式、状态栏、文字抗锯齿和输入法会有差别。支付宝、百度、快手及实体设备未取得宿主截图。另有浏览器内的编译模板测试，单独统计。
+    </p>
+  </div>
+</section>

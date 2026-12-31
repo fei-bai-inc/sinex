@@ -1,0 +1,382 @@
+[
+  {
+    "platform": "wechat",
+    "sharedCssBytes": 76911,
+    "native": {
+      "total": 84780,
+      "script": 354,
+      "style": 77343,
+      "markup": 2593,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 346,
+          "sha256": "561bbdff1657a55bd86fc73724b6c8e9ad42d7317242ab02965099e809cf2e27"
+        },
+        "pages/home/index.wxml": {
+          "size": 2593,
+          "sha256": "fdd0cd104c6fe92a196650b9ae31a47cc24f06e13a8c0102fc8cbd3be8b17499"
+        },
+        "pages/home/index.wxss": {
+          "size": 77343,
+          "sha256": "0b5042fe55efb97698dbd0759c2076982925df565d1737cd618bf1bcb42ca8a0"
+        }
+      }
+    },
+    "sinex": {
+      "total": 256652,
+      "script": 173378,
+      "style": 77301,
+      "markup": 1483,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 173370,
+          "sha256": "ec3d3ba55d8c88b360f4b0018676217490edc0c23a5d2b88b95d7132b058fb73"
+        },
+        "pages/home/index.wxml": {
+          "size": 1483,
+          "sha256": "024e5a84192e3100f8e60d714b1e0692d68a4344c33269d1a4c38657c702f238"
+        },
+        "pages/home/index.wxss": {
+          "size": 77301,
+          "sha256": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+        }
+      }
+    }
+  },
+  {
+    "platform": "douyin",
+    "sharedCssBytes": 76911,
+    "native": {
+      "total": 84780,
+      "script": 354,
+      "style": 77343,
+      "markup": 2593,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 346,
+          "sha256": "561bbdff1657a55bd86fc73724b6c8e9ad42d7317242ab02965099e809cf2e27"
+        },
+        "pages/home/index.ttml": {
+          "size": 2593,
+          "sha256": "fdd0cd104c6fe92a196650b9ae31a47cc24f06e13a8c0102fc8cbd3be8b17499"
+        },
+        "pages/home/index.ttss": {
+          "size": 77343,
+          "sha256": "0b5042fe55efb97698dbd0759c2076982925df565d1737cd618bf1bcb42ca8a0"
+        }
+      }
+    },
+    "sinex": {
+      "total": 256652,
+      "script": 173378,
+      "style": 77301,
+      "markup": 1483,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 173370,
+          "sha256": "a2880101574b5684b8edc2659bf174658189532b7eec57070aae6eb1780b68ed"
+        },
+        "pages/home/index.ttml": {
+          "size": 1483,
+          "sha256": "316744ab1376051ae0e78a9f5452f7fc20d83b823752f4ca480836619ef2b441"
+        },
+        "pages/home/index.ttss": {
+          "size": 77301,
+          "sha256": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+        }
+      }
+    }
+  },
+  {
+    "platform": "alipay",
+    "sharedCssBytes": 76911,
+    "native": {
+      "total": 84766,
+      "script": 354,
+      "style": 77343,
+      "markup": 2589,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 90,
+          "sha256": "63bd79d7c9cd9f7907955ec392ceaf664b729e1f475ab5e78972c568f2364d5f"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 346,
+          "sha256": "561bbdff1657a55bd86fc73724b6c8e9ad42d7317242ab02965099e809cf2e27"
+        },
+        "pages/home/index.axml": {
+          "size": 2589,
+          "sha256": "0e908d562f49cd07ae3defd195ddd105b583d3c97192b8c908e42fdd7857ec0f"
+        },
+        "pages/home/index.acss": {
+          "size": 77343,
+          "sha256": "0b5042fe55efb97698dbd0759c2076982925df565d1737cd618bf1bcb42ca8a0"
+        }
+      }
+    },
+    "sinex": {
+      "total": 256627,
+      "script": 173376,
+      "style": 77301,
+      "markup": 1470,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 90,
+          "sha256": "63bd79d7c9cd9f7907955ec392ceaf664b729e1f475ab5e78972c568f2364d5f"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 173368,
+          "sha256": "03f8fc6f35ae37dfe74be69748dacc304468a8665f2e9af8dd005400246ab409"
+        },
+        "pages/home/index.axml": {
+          "size": 1470,
+          "sha256": "b905b64f0b31175405236f01a0f88c9e5978527c05babc247c0556196031ac46"
+        },
+        "pages/home/index.acss": {
+          "size": 77301,
+          "sha256": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+        }
+      }
+    }
+  },
+  {
+    "platform": "baidu",
+    "sharedCssBytes": 76911,
+    "native": {
+      "total": 84780,
+      "script": 354,
+      "style": 77343,
+      "markup": 2593,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 346,
+          "sha256": "561bbdff1657a55bd86fc73724b6c8e9ad42d7317242ab02965099e809cf2e27"
+        },
+        "pages/home/index.swan": {
+          "size": 2593,
+          "sha256": "fdd0cd104c6fe92a196650b9ae31a47cc24f06e13a8c0102fc8cbd3be8b17499"
+        },
+        "pages/home/index.css": {
+          "size": 77343,
+          "sha256": "0b5042fe55efb97698dbd0759c2076982925df565d1737cd618bf1bcb42ca8a0"
+        }
+      }
+    },
+    "sinex": {
+      "total": 256636,
+      "script": 173379,
+      "style": 77301,
+      "markup": 1466,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 173371,
+          "sha256": "606d1c51b0c1bc64c73db8e24a5e17ab23d5148d61a8b63c875fb2ef45268f9e"
+        },
+        "pages/home/index.swan": {
+          "size": 1466,
+          "sha256": "302263b4e7fa70c0582cbf8da27b91fa240299a9126fb2fcb62311fbfdcd64d6"
+        },
+        "pages/home/index.css": {
+          "size": 77301,
+          "sha256": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+        }
+      }
+    }
+  },
+  {
+    "platform": "kuaishou",
+    "sharedCssBytes": 76911,
+    "native": {
+      "total": 84780,
+      "script": 354,
+      "style": 77343,
+      "markup": 2593,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 346,
+          "sha256": "561bbdff1657a55bd86fc73724b6c8e9ad42d7317242ab02965099e809cf2e27"
+        },
+        "pages/home/index.ksml": {
+          "size": 2593,
+          "sha256": "fdd0cd104c6fe92a196650b9ae31a47cc24f06e13a8c0102fc8cbd3be8b17499"
+        },
+        "pages/home/index.css": {
+          "size": 77343,
+          "sha256": "0b5042fe55efb97698dbd0759c2076982925df565d1737cd618bf1bcb42ca8a0"
+        }
+      }
+    },
+    "sinex": {
+      "total": 256639,
+      "script": 173380,
+      "style": 77301,
+      "markup": 1468,
+      "files": {
+        "app.js": {
+          "size": 8,
+          "sha256": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043"
+        },
+        "app.json": {
+          "size": 100,
+          "sha256": "39b90f6762dec3dbf0328ca5605df60240049857613fe7f43d2baad127e8619d"
+        },
+        "Manrope-OFL.txt": {
+          "size": 4387,
+          "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+        },
+        "pages/home/index.json": {
+          "size": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "pages/home/index.js": {
+          "size": 173372,
+          "sha256": "f9a6e03e35dae043e6b026df223fdba7acc6d49e7b23d6ad3f281b3a530815b1"
+        },
+        "pages/home/index.ksml": {
+          "size": 1468,
+          "sha256": "9d3df6790ac1adcb7f4c383f59b718b6465138e27d1fbde5b8d1be701e8e81e4"
+        },
+        "pages/home/index.css": {
+          "size": 77301,
+          "sha256": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+        }
+      }
+    }
+  }
+]

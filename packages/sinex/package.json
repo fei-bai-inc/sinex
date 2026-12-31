@@ -1,0 +1,93 @@
+{
+  "name": "sinex",
+  "version": "0.1.0",
+  "description": "Cross-platform application runtime and UI for standard React",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "styles.css",
+    "Manrope-OFL.txt",
+    "dist/portable/*.js",
+    "dist/portable/*.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation.d.ts",
+      "import": "./dist/navigation.js"
+    },
+    "./styles.css": "./styles.css",
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native.d.ts",
+      "default": "./dist/react-native.js"
+    },
+    "./renderer": {
+      "types": "./dist/renderer.d.ts",
+      "import": "./dist/renderer.js"
+    },
+    "./binary": {
+      "types": "./dist/binary.d.ts",
+      "import": "./dist/binary.js"
+    },
+    "./mini": {
+      "types": "./dist/mini.d.ts",
+      "import": "./dist/mini.js"
+    },
+    "./mini-repeat": {
+      "types": "./dist/mini-repeat.d.ts",
+      "import": "./dist/mini-repeat.js"
+    },
+    "./mini-schema": {
+      "types": "./dist/mini-schema.d.ts",
+      "import": "./dist/mini-schema.js"
+    },
+    "./mini-testing": {
+      "types": "./dist/mini-testing.d.ts",
+      "import": "./dist/mini-testing.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    },
+    "./canvas": {
+      "types": "./dist/canvas.d.ts",
+      "import": "./dist/canvas.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "react-reconciler": "0.34.0",
+    "unicode-segmenter": "0.17.3"
+  },
+  "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

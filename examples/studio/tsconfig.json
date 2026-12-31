@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client"]
+  },
+  "references": [{ "path": "../../packages/sinex" }, { "path": "../../packages/cli" }],
+  "include": ["src", "targets", "sinex.config.ts"]
+}

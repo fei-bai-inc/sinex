@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "started": "2026-12-30T08:07:43.768Z",
+  "apks": {
+    "sinex": {
+      "bytes": 7612753,
+      "sha256": "c03e5ca65c7a3456f6ac6808a987f2e625a42acb2149e74abc4268929aa50b89"
+    },
+    "flutter": {
+      "bytes": 14334609,
+      "sha256": "fac6a9be9694fc0e8a2eadf0077c9ac18f43a832490cbc10d6f04dfd2d41ff60"
+    },
+    "nativeview": {
+      "bytes": 106195,
+      "sha256": "d3d59b91c888fdc94cb95ba20f5a9fb0c6c2c48d6b4fd28c5a5f93e9025b5c79"
+    },
+    "reactnative": {
+      "bytes": 15925996,
+      "sha256": "a66495e7426e74da1d61738e9535db69ddb600b92fbf5fade1a5f8c89b181ad9"
+    }
+  },
+  "model": "sdk_gphone64_arm64",
+  "sdk": 36,
+  "density": 2.625,
+  "insetsTop": 142,
+  "frames": {
+    "reactnative": [
+      {
+        "file": "reactnative-01.png",
+        "before": 610,
+        "after": 863,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-02.png",
+        "before": 987,
+        "after": 1250,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-03.png",
+        "before": 1368,
+        "after": 1576,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-04.png",
+        "before": 1746,
+        "after": 1947,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-05.png",
+        "before": 2233,
+        "after": 2438,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-06.png",
+        "before": 2548,
+        "after": 2786,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-07.png",
+        "before": 2893,
+        "after": 3089,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-08.png",
+        "before": 3212,
+        "after": 3415,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-09.png",
+        "before": 3545,
+        "after": 3753,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-10.png",
+        "before": 3861,
+        "after": 4060,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-11.png",
+        "before": 4179,
+        "after": 4368,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-12.png",
+        "before": 4497,
+        "after": 4706,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-13.png",
+        "before": 4864,
+        "after": 5099,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-14.png",
+        "before": 5253,
+        "after": 5529,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-15.png",
+        "before": 5674,
+        "after": 5980,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-16.png",
+        "before": 6117,
+        "after": 6309,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-17.png",
+        "before": 6441,
+        "after": 6611,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-18.png",
+        "before": 6754,
+        "after": 6916,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-19.png",
+        "before": 7097,
+        "after": 7260,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-20.png",
+        "before": 7421,
+        "after": 7632,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-21.png",
+        "before": 7814,
+        "after": 8017,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-22.png",
+        "before": 8170,
+        "after": 8352,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-23.png",
+        "before": 8493,
+        "after": 8688,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-24.png",
+        "before": 8850,
+        "after": 9051,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-25.png",
+        "before": 9206,
+        "after": 9414,
+        "done": false,
+        "sha256": "84c6376d35cc6068bc23502b829b97ef0a2123184e6d7e659f73ebd27e06d067"
+      },
+      {
+        "file": "reactnative-26.png",
+        "before": 9577,
+        "after": 9794,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-27.png",
+        "before": 9949,
+        "after": 10153,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-28.png",
+        "before": 10312,
+        "after": 10529,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-29.png",
+        "before": 10686,
+        "after": 10896,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-30.png",
+        "before": 11046,
+        "after": 11259,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-31.png",
+        "before": 11420,
+        "after": 11627,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-32.png",
+        "before": 11774,
+        "after": 11979,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-33.png",
+        "before": 12129,
+        "after": 12335,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-34.png",
+        "before": 12481,
+        "after": 12678,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-35.png",
+        "before": 12826,
+        "after": 13045,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-36.png",
+        "before": 13207,
+        "after": 13462,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-37.png",
+        "before": 13692,
+        "after": 13979,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-38.png",
+        "before": 14206,
+        "after": 14506,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-39.png",
+        "before": 14708,
+        "after": 15012,
+        "done": false,
+        "sha256": "10f1d34eb6d6a46e2dde43142ecce9233999459487cf24be7e71b974c1024db9"
+      },
+      {
+        "file": "reactnative-40.png",
+        "before": 15192,
+        "after": 15433,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-41.png",
+        "before": 15625,
+        "after": 15904,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-42.png",
+        "before": 16082,
+        "after": 16298,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-43.png",
+        "before": 16470,
+        "after": 16685,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-44.png",
+        "before": 16882,
+        "after": 17204,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-45.png",
+        "before": 17449,
+        "after": 17812,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-46.png",
+        "before": 18017,
+        "after": 18300,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-47.png",
+        "before": 18570,
+        "after": 18882,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-48.png",
+        "before": 19078,
+        "after": 19310,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-49.png",
+        "before": 19492,
+        "after": 19689,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-50.png",
+        "before": 19858,
+        "after": 20073,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-51.png",
+        "before": 20239,
+        "after": 20776,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-52.png",
+        "before": 21060,
+        "after": 21409,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-53.png",
+        "before": 21581,
+        "after": 21771,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-54.png",
+        "before": 21914,
+        "after": 22091,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-55.png",
+        "before": 22224,
+        "after": 22399,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-56.png",
+        "before": 22562,
+        "after": 22725,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-57.png",
+        "before": 22868,
+        "after": 23058,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-58.png",
+        "before": 23195,
+        "after": 23372,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-59.png",
+        "before": 23507,
+        "after": 23687,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      },
+      {
+        "file": "reactnative-60.png",
+        "before": 23824,
+        "after": 24039,
+        "done": false,
+        "sha256": "b8206efa5d2c6a826f9373a2bb42f23175607f6ca4ce2901006e0070c003dd8e"
+      }
+    ]
+  }
+}

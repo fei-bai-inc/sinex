@@ -1,0 +1,450 @@
+[
+  {
+    "target": "wechat",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "wechat",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "douyin",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "alipay",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "baidu",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "kuaishou",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "chromium",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0.0003749999999911324
+  },
+  {
+    "target": "chromium",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0.0003750000000053433
+  },
+  {
+    "target": "chromium",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0.0003750000000053433
+  },
+  {
+    "target": "webkit",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "webkit",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0
+  },
+  {
+    "target": "chromium-dev",
+    "state": "home",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium-dev",
+    "state": "units",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium-dev",
+    "state": "filter",
+    "width": 390,
+    "nodes": 170,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium-dev",
+    "state": "empty",
+    "width": 390,
+    "nodes": 31,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium-dev",
+    "state": "reset",
+    "width": 390,
+    "nodes": 210,
+    "maxCSSDelta": 0.00037500000001955414
+  },
+  {
+    "target": "chromium-dev",
+    "state": "tablet",
+    "width": 768,
+    "nodes": 210,
+    "maxCSSDelta": 0.0003749999999911324
+  },
+  {
+    "target": "chromium-dev",
+    "state": "small",
+    "width": 320,
+    "nodes": 210,
+    "maxCSSDelta": 0.0003750000000053433
+  },
+  {
+    "target": "chromium-dev",
+    "state": "end",
+    "width": 320,
+    "nodes": 150,
+    "maxCSSDelta": 0.0003750000000053433
+  }
+]

@@ -1,0 +1,121 @@
+name: Verify Sinex
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  react:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm test
+      - run: npm run test:pack
+      - run: npm run test:pack -- --react-native
+      - run: npm run sinex -- verify
+      - run: npm run sinex -- probe
+      - run: npm run restyle -- verify
+      - run: npm run mini -- verify
+      - run: npm run bench:mini
+      - name: Build mini-programs and example plugins
+        run: |
+          for target in wechat alipay douyin baidu kuaishou snapshot panel; do
+            npm run sinex -- build "$target"
+          done
+          for target in wechat alipay douyin baidu kuaishou; do
+            npm run mini -- build "$target"
+          done
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:mini:scenes
+      - run: npm run test:mini:visual
+      - run: npm run test:mini:pixels
+      - run: npm run test:report
+      - run: npm run test:dev
+      - run: npm run test:restyle
+      - run: npm run test:restyle:parity -- --web
+      - run: npm run package:local
+      - run: npm run test:distribution
+      - run: npm run test:network -- --web-only
+      - run: npm run test:e2e
+      - run: npm run test:parity -- --web
+      - run: npm run test:parity -- --canvas
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers
+      - run: rustup component add rustfmt clippy
+      - run: npm ci
+      - run: npm run test:rust
+      - run: npm run bench -- --headless
+      - run: npm run bench:restyle -- --no-build
+      - name: Verify retained meshes, row coverage and large jumps under Xvfb
+        if: runner.os == 'Linux'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          xvfb-run -a -s "-screen 0 1200x900x24" npm run bench -- --no-build --compare
+          xvfb-run -a -s "-screen 0 1200x900x24" npm run bench -- --no-build --jumps
+      - run: npm run test:network -- --native-only
+      - if: runner.os == 'macOS'
+        run: npm run test:pack -- --native
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.14.3'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+      - run: rustup target add aarch64-linux-android
+      - run: npm ci
+      - run: npm run sinex -- build android --release
+      - run: npm run test:network -- --build=android
+
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: command -v xcodegen || brew install xcodegen
+      - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - run: npm ci
+      - run: npm run sinex -- build ios
+      - run: npm run sinex -- build ios --release
+      - run: npm run test:network -- --build=ios

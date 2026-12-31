@@ -1,0 +1,12 @@
+node_modules
+dist
+.sinex
+test-results
+playwright-report
+docs/results
+package-lock.json
+*.pbxproj
+
+target
+Cargo.lock
+packages/sinex/src/portable/metrics.ts

@@ -1,0 +1,20 @@
+dependencyResolutionManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex('androidx[.].*')
+                includeGroupByRegex('com[.]android.*')
+                includeGroup('com.google.android.material')
+                includeGroup('com.google.testing.platform')
+                includeGroup('com.google.prefab')
+            }
+        }
+        mavenCentral { content { excludeGroup('io.flutter') } }
+        maven {
+            url 'https://storage.googleapis.com/download.flutter.io'
+            content { includeGroup 'io.flutter' }
+        }
+    }
+}
+rootProject.name = 'Peers'
+include ':sinex', ':nativeview', ':flutter', ':reactnative'

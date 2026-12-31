@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Sinex · 性能与界面对照</title>
+    <style>
+      /* THEME */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container bar">
+        <a href="#scroll" class="brand"><img src="__MARK__" width="32" height="32" alt="" />Sinex</a>
+        <nav aria-label="报告章节">
+          <a href="#scroll">原生滚动</a><a href="#system">系统呈现</a><a href="#parity">界面对照</a
+          ><a href="#hosts">小程序截图</a><a href="#web">浏览器</a>
+        </nav>
+        <span class="date" id="when"></span>
+      </div>
+    </header>
+    <main class="container">
+      <section id="scroll">
+        <div class="lead">
+          <div>
+            <h1>十万行列表的帧间隔</h1>
+            <p>预热 30 帧后记录 300 次提交。切换设备或轮次，拖动图中的竖线查看每一帧。</p>
+          </div>
+          <div class="buttons" id="devices" role="group" aria-label="设备">
+            <button data-key="macos">macOS</button><button data-key="ios">iOS</button
+            ><button data-key="android">Android</button>
+          </div>
+          <label
+            >测试环境<select aria-label="帧间隔测试环境" id="session">
+              <option value="solo">12 月 29 日 · 内联投影</option>
+              <option value="uniform">缓冲区基线</option>
+              <option value="active">基线 · 多模拟器</option>
+            </select></label
+          >
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <div id="workloads" role="group" class="tabs" aria-label="滚动方式">
+              <button data-key="scroll">连续滚动</button>
+              <button data-key="jumps">大幅跳转</button>
+            </div>
+            <label
+              >采样轮次
+              <select id="round" aria-label="采样轮次"></select
+            ></label>
+          </div>
+          <div class="kpis" id="numbers"></div>
+          <div class="reading">
+            <span class="frame" id="frame"></span>
+            <span class="legend"><i></i>网格复用 <strong id="current"></strong></span>
+            <span class="legend" id="control"><i></i>逐帧重绘 <strong id="controlTime"></strong></span>
+            <span class="legend" id="jump"><i></i>跳转帧</span>
+          </div>
+          <div class="plot" id="plot">
+            <svg id="chart" role="img" aria-label="相邻两次原生提交之间的耗时，单位毫秒"></svg>
+            <input type="range" min="1" max="300" value="1" aria-label="选取帧" id="position" />
+          </div>
+          <div id="traceSummary"></div>
+          <div class="smallprint" id="setup"></div>
+        </div>
+        <p class="method">
+          主图记录相邻两次 present 返回的墙钟间隔，包含等待垂直同步的时间。命令耗时从取得纹理后算到 GPU
+          队列提交返回。两项都不等于输入延迟或屏幕呈现延迟。iOS 和 Android 使用模拟器。 12 月 29
+          日的样本在支持的设备上内联投影参数，采集时间早于系统栏配色修复。基线通过缓冲区更新投影，保留了分开运行和多个模拟器同时在线时的两批数据。三个批次的系统负载并未严格控制。
+        </p>
+      </section>
+      <section id="projection">
+        <div class="lead">
+          <div>
+            <h2>滚动位移如何交给 GPU</h2>
+            <p>两种方法都复用网格，改变的是 16 字节投影参数的提交方式。移动端每轮交替运行两种构建。</p>
+          </div>
+          <label>投影测试轮次<select aria-label="投影测试轮次" id="projectionRound"></select></label>
+        </div>
+        <div class="tablebox" id="projectionTable"></div>
+        <p id="offscreen"></p>
+        <p class="method">
+          每轮每种方式记录 300
+          次提交，命令均值包含绘制编码和队列提交。离屏测试使用同一块纹理，在计时之外等待 GPU
+          空闲。各组均未测量触摸到屏幕显示的延迟。
+        </p>
+      </section>
+      <section id="shaping">
+        <h2>原生文字排版</h2>
+        <p>每轮排版 5,000 条不同的短标签。切换轮次，检查复用字体解析结果、排版方案和缓冲区的影响。</p>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>文案</th>
+                <th>每次重新准备</th>
+                <th>复用排版准备</th>
+                <th>平均用时下降</th>
+              </tr>
+            </thead>
+            <tbody id="shapeTable"></tbody>
+          </table>
+        </div>
+        <div class="buttons" id="shapeRounds" role="group" aria-label="排版采样轮次"></div>
+        <p class="method" id="shapeNote"></p>
+      </section>
+      <section id="system">
+        <div class="lead">
+          <h2>Android 系统实际呈现</h2>
+          <label
+            >测试环境<select aria-label="系统呈现测试环境" id="systemSession">
+              <option value="solo">12 月 29 日 · 内联投影</option>
+              <option value="uniform">缓冲区基线</option>
+              <option value="active">基线 · 多模拟器</option>
+            </select></label
+          >
+        </div>
+        <p id="systemDescription"></p>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>实现</th>
+                <th>中位数</th>
+                <th>P95</th>
+                <th>P99</th>
+                <th>最长</th>
+                <th>超过 25 ms</th>
+                <th>滚动后 PSS 中位数</th>
+              </tr>
+            </thead>
+            <tbody id="systemTable"></tbody>
+          </table>
+        </div>
+        <details id="memory">
+          <summary>查看滚动后的内存分项</summary>
+          <div class="tablebox" id="memoryTable"></div>
+          <p class="method">
+            按 dumpsys meminfo 的 App Summary 逐项取中位数，单位
+            MiB。各项中位数之和可能与总量中位数不同。模拟器的 Graphics
+            读数为零，无法据此估计实际显存占用。
+          </p>
+        </details>
+        <div id="pair" class="pair"></div>
+        <p class="method">
+          两组最后 15 张完整卡片的上下边缘逐一比对。图中为 12 月 29 日的结束状态。PSS
+          是进程分摊共享内存后的单次读数，无法代表峰值、显存或功耗。模拟器的系统调度与真机不同。
+        </p>
+      </section>
+      <!-- GALLERY -->
+      <section id="parity">
+        <div class="lead">
+          <div>
+            <h2>同一份 React 界面</h2>
+            <p>选择渲染器与界面状态，点击截图查看原图。保留了各设备的状态栏和输入法。</p>
+          </div>
+          <div class="buttons" role="group" aria-label="界面状态" id="states">
+            <button data-key="-zh">中文</button><button data-key="">英文</button
+            ><button data-key="-edit">输入</button><button data-key="-wrap">换行</button>
+          </div>
+        </div>
+        <div class="buttons" role="group" aria-label="渲染器对照" id="renderers">
+          <button data-key="dom">原生与 DOM</button>
+          <button data-key="canvas">原生与画布</button>
+          <button data-key="web">DOM 与画布</button>
+        </div>
+        <div class="captures" id="screens"></div>
+        <p class="method" id="parityNote"></p>
+      </section>
+      <section id="stride">
+        <div class="lead">
+          <div>
+            <h2>复用 React Native 组件</h2>
+            <p>训练日志用 Shopify Restyle 生成组件，通过 Sinex 的可选适配包绘制。</p>
+          </div>
+          <div class="buttons" role="group" aria-label="训练日志状态" id="strideStates">
+            <button data-key="home">公里</button>
+            <button data-key="units">英里</button>
+            <button data-key="filter">筛选</button>
+          </div>
+        </div>
+        <div class="captures" id="strideScreens"></div>
+        <p id="strideParity" class="method"></p>
+        <div class="lead">
+          <h3>切换单位时，哪些组件需要更新？</h3>
+          <label>更新测试轮次<select id="strideRound" aria-label="更新测试轮次"></select></label>
+        </div>
+        <div class="tablebox" id="strideTable"></div>
+        <p class="method" id="strideMethod"></p>
+      </section>
+      <section id="mini">
+        <h2>小程序的增量更新</h2>
+        <p>用微信本地 WCC 和 WCSC 编译模板与样式，在模拟 Page 环境记录每次 setData 的 JSON 字节数。</p>
+        <div class="miniLayout">
+          <div>
+            <div class="tablebox">
+              <table>
+                <thead>
+                  <tr>
+                    <th>操作</th>
+                    <th>早期版本</th>
+                    <th>当前样本</th>
+                  </tr>
+                </thead>
+                <tbody id="miniTable"></tbody>
+              </table>
+            </div>
+            <p id="miniNote"></p>
+            <p id="miniPageNote"></p>
+          </div>
+          <div class="pair" id="palette"></div>
+        </div>
+        <p class="method">
+          本节配图来自微信编译后的节点树在浏览器中的投影。<a class="inlineLink" href="#hosts"
+            >查看微信与抖音开发者工具的模拟器截图</a
+          >。尚未测量真机。传输量不含宿主额外序列化成本，不能从字节数直接推算延迟。
+        </p>
+      </section>
+      <section id="transport">
+        <div class="lead">
+          <div>
+            <h2>小程序等待回调时</h2>
+            <p>
+              模拟视图端每收到一组操作，才开始确认已发送的补丁。切换每组操作数，查看积压和单次发送量。
+            </p>
+          </div>
+          <div class="buttons" id="burst" role="group" aria-label="每组操作数">
+            <button data-key="1">1 次</button><button data-key="2">2 次</button
+            ><button data-key="4">4 次</button><button data-key="8">8 次</button>
+          </div>
+        </div>
+        <div class="tablebox" id="transportTable"></div>
+        <p class="method" id="transportNote"></p>
+        <details id="deviceProbe">
+          <summary>比较自己的小程序测试结果</summary>
+          <p>
+            运行 <code>sinex probe wechat</code>，把
+            <code>dist/_probe/wechat</code> 导入开发者工具，打开测试页并点 Run
+            test。其他小程序可换用对应的目标名。
+          </p>
+          <label for="probeInput">从本机控制台复制 SINEX_PROBE 整行记录。每行一条，最多 32 条。</label>
+          <textarea
+            id="probeInput"
+            placeholder="SINEX_PROBE {…}"
+            rows="3"
+            spellcheck="false"
+            autocomplete="off"
+            maxlength="131072"
+          ></textarea>
+          <div class="lead">
+            <div>
+              <button id="readProbe" type="button">在本机比较</button>
+              <button id="clearProbe" type="button">清空</button>
+            </div>
+            <label
+              >统计量<select id="probeMetric" aria-label="小程序统计量">
+                <option value="p50">P50</option>
+                <option value="p95" selected>P95</option>
+                <option value="p99">P99</option>
+                <option value="max">最大值</option>
+              </select></label
+            >
+          </div>
+          <p id="probeStatus" role="status"></p>
+          <div id="probeTable" class="tablebox" hidden></div>
+          <p class="method">
+            数据仅在当前页面内处理，无需联网。总耗时逐次计算到 setData
+            回调，不代表画面已经显示。Date.now
+            的精度可能不足以测量短操作。平台、设备和时钟不同的结果请分开解读。
+          </p>
+        </details>
+      </section>
+      <section id="web">
+        <h2>浏览器局部更新</h2>
+        <p>
+          两条路径各保留 1,000 个静态兄弟节点，执行 25,000 次同步计数。表中的 P95 取自 50 批均值，每批
+          500 次操作，单位为微秒。
+        </p>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>浏览器</th>
+                <th>操作</th>
+                <th>sinex/web 中位数</th>
+                <th>React DOM 中位数</th>
+                <th>sinex/web P95</th>
+                <th>React DOM P95</th>
+              </tr>
+            </thead>
+            <tbody id="webTable"></tbody>
+          </table>
+        </div>
+        <p class="method">
+          合成点击采用生产构建。React DOM 基线用 flushSync
+          同步提交。每次都校验计数，读取布局的用例还会同步调用
+          getBoundingClientRect。未计入真实手势、动画和像素显示。
+        </p>
+      </section>
+    </main>
+    <footer class="container">
+      Sinex 0.1.0 · 本地实验记录。所有测量仅对应报告中的设备、工作负载与构建配置。
+    </footer>
+    <!-- VIEWER -->
+    <script type="application/json" id="samples">
+      "__SAMPLES__"
+    </script>
+    <script>
+      /* CONTROLS */
+    </script>
+  </body>
+</html>

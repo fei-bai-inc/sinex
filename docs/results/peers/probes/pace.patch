@@ -1,0 +1,180 @@
+--- a/packages/cli/native/src/lib.rs
++++ b/packages/cli/native/src/lib.rs
+@@ -2,6 +2,8 @@
+ mod access;
+ #[cfg(target_os = "android")]
+ mod android;
++#[cfg(target_os = "android")]
++mod pace;
+ mod editor;
+ #[cfg(any(target_os = "android", target_os = "ios", test))]
+ mod field_peers;
+@@ -158,6 +160,16 @@
+             w.request_redraw()
+         }
+     }
++    // Use the display clock only for the next frame in a continuous sequence.
++    // Input, the first scene, resize and individual commits still draw immediately.
++    fn animation_frame(&self) {
++        #[cfg(target_os = "android")]
++        if let Some(window) = &self.window {
++            pace::request(window);
++        }
++        #[cfg(not(target_os = "android"))]
++        self.redraw();
++    }
+     fn hit(&self) -> Option<u32> {
+         if !self.scene.covers(self.offset) {
+             return None;
+@@ -192,6 +204,8 @@
+         }
+     }
+     fn down(&mut self) {
++        #[cfg(target_os = "android")]
++        pace::cancel();
+         self.velocity = 0.;
+         self.origin = Some(self.pointer);
+         self.last_sample = Instant::now();
+@@ -241,11 +255,10 @@
+             || !cfg!(target_os = "android")
+             || option_env!("SINEX_BENCH_IMMEDIATE_RELEASE").is_some()
+         {
+-            self.redraw();
+-        } else {
+-            #[cfg(target_os = "android")]
+-            self.release_frame.arm(Instant::now());
++            return self.redraw();
+         }
++        #[cfg(target_os = "android")]
++        self.release_frame.arm(Instant::now());
+     }
+     fn move_to(&mut self, p: Pos2) {
+         let delta = self.pointer.y - p.y;
+@@ -263,6 +276,9 @@
+         }
+     }
+     fn scroll(&mut self, delta: f32) {
++        self.scroll_by(delta, false);
++    }
++    fn scroll_by(&mut self, delta: f32, continuous: bool) {
+         let max = (self.scene.content - self.safe.height()).max(0.);
+         let next = (self.offset + delta).clamp(0., max);
+         if self.offset == next {
+@@ -271,7 +287,11 @@
+         }
+         self.offset = next;
+         self.notify_scroll(false);
+-        self.redraw()
++        if continuous {
++            self.animation_frame();
++        } else {
++            self.redraw();
++        }
+     }
+     fn notify_scroll(&mut self, committed: bool) {
+         // The worker owns list geometry. Sending only on range exits avoids a
+@@ -343,13 +363,13 @@
+             }
+         }
+         if self.scene.tick(Instant::now()) {
+-            self.redraw()
++            self.animation_frame()
+         }
+         if self.origin.is_none() && self.velocity.abs() > 8. {
+             let dt = self.last_sample.elapsed().as_secs_f32().clamp(0.001, 0.05);
+             self.last_sample = Instant::now();
+             let decay = (-5.5 * dt).exp();
+-            self.scroll(self.velocity * (1. - decay) / 5.5);
++            self.scroll_by(self.velocity * (1. - decay) / 5.5, true);
+             self.velocity *= decay;
+         }
+         // A jump may cross the entire overscan window in one event. Leave
+@@ -434,7 +454,7 @@
+                             Step::Press(id) => {
+                                 let _ = self.tx.send(Input::Press(id));
+                             }
+-                            Step::Scroll(dy) => self.scroll(dy),
++                            Step::Scroll(dy) => self.scroll_by(dy, true),
+                             Step::Done => {
+                                 self.profile = None;
+                                 // UIApplication owns process lifetime. The test driver
+@@ -509,6 +529,8 @@
+         window.request_redraw()
+     }
+     fn suspended(&mut self, _: &ActiveEventLoop) {
++        #[cfg(target_os = "android")]
++        pace::cancel();
+         #[cfg(target_os = "android")]
+         self.release_frame.clear();
+         let _ = self.tx.send(Input::Pause);
+@@ -542,6 +564,11 @@
+                 // The user may have reversed direction while the commit was
+                 // in flight, or a layout change may have moved the list.
+                 self.notify_scroll(true);
++                // A prefetch commit should join the already scheduled frame.
++                #[cfg(target_os = "android")]
++                if pace::queued() {
++                    return;
++                }
+                 self.redraw()
+             }
+             Err(e) => {
+diff --git a/packages/cli/native/src/pace.rs b/packages/cli/native/src/pace.rs
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/native/src/pace.rs
+@@ -0,0 +1,54 @@
++// Local A/B using the same Android Looper as winit. No raw pointer owns a
++// Window; a pending request only holds a thread-local Weak until the callback.
++use std::cell::Cell;
++use std::ffi::{c_long, c_void};
++use std::sync::{Arc, Weak};
++use winit::window::Window;
++
++#[link(name = "android")]
++extern "C" {
++    fn AChoreographer_getInstance() -> *mut c_void;
++    fn AChoreographer_postFrameCallback(
++        choreographer: *mut c_void,
++        callback: extern "C" fn(c_long, *mut c_void),
++        data: *mut c_void,
++    );
++}
++
++thread_local! {
++    static PENDING: Cell<Option<Weak<Window>>> = const { Cell::new(None) };
++}
++
++extern "C" fn begin(_: c_long, _: *mut c_void) {
++    if let Some(w) = PENDING.take().and_then(|w| w.upgrade()) {
++        w.request_redraw();
++    }
++}
++
++pub fn queued() -> bool {
++    let pending = PENDING.take();
++    let result = pending.is_some();
++    PENDING.set(pending);
++    result
++}
++
++pub fn cancel() {
++    PENDING.take();
++}
++
++pub fn request(window: &Arc<Window>) {
++    if PENDING.replace(Some(Arc::downgrade(window))).is_some() {
++        return;
++    }
++    // SAFETY: the event thread is attached to the Android looper. API 24
++    // is below our minimum (28); the callback ignores its timestamp. No
++    // Rust state is passed through C and there is no allocation to release.
++    unsafe {
++        let choreographer = AChoreographer_getInstance();
++        if choreographer.is_null() {
++            begin(0, std::ptr::null_mut());
++        } else {
++            AChoreographer_postFrameCallback(choreographer, begin, std::ptr::null_mut());
++        }
++    }
++}

@@ -1,0 +1,17 @@
+{
+  "name": "sinex-mini-pages",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sinex": "sinex",
+    "build": "sinex build wechat"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "sinex": "0.1.0"
+  },
+  "devDependencies": {
+    "@sinex/cli": "0.1.0"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-29T21:03:47.815Z",
+  "platform": "macos",
+  "cpu": "Apple M2 Max",
+  "parity": {
+    "states": 18,
+    "nodes": 3003,
+    "row": {
+      "revision": 2,
+      "measured": 193,
+      "painted": 38,
+      "changed": 38,
+      "retained": 210,
+      "reordered": false
+    },
+    "label": {
+      "revision": 2,
+      "measured": 0,
+      "painted": 38,
+      "changed": 38,
+      "retained": 210,
+      "reordered": false
+    }
+  },
+  "rounds": [
+    {
+      "order": [
+        "row",
+        "label"
+      ],
+      "row": {
+        "initial_us": 33721,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10382,
+        "p95_us": 10931,
+        "p99_us": 11647,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "label": {
+        "initial_us": 32398,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1843,
+        "p95_us": 1894,
+        "p99_us": 1986,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    },
+    {
+      "order": [
+        "label",
+        "row"
+      ],
+      "label": {
+        "initial_us": 32960,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1838,
+        "p95_us": 1917,
+        "p99_us": 2202,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "row": {
+        "initial_us": 36097,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10958,
+        "p95_us": 12694,
+        "p99_us": 16900,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    },
+    {
+      "order": [
+        "row",
+        "label"
+      ],
+      "row": {
+        "initial_us": 70159,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10455,
+        "p95_us": 12573,
+        "p99_us": 15068,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "label": {
+        "initial_us": 31478,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1784,
+        "p95_us": 1831,
+        "p99_us": 1859,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    },
+    {
+      "order": [
+        "label",
+        "row"
+      ],
+      "label": {
+        "initial_us": 31941,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1783,
+        "p95_us": 1833,
+        "p99_us": 1893,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "row": {
+        "initial_us": 34136,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10528,
+        "p95_us": 12146,
+        "p99_us": 16412,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    },
+    {
+      "order": [
+        "row",
+        "label"
+      ],
+      "row": {
+        "initial_us": 35243,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10376,
+        "p95_us": 11773,
+        "p99_us": 13449,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "label": {
+        "initial_us": 31727,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1833,
+        "p95_us": 2017,
+        "p99_us": 2212,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    },
+    {
+      "order": [
+        "label",
+        "row"
+      ],
+      "label": {
+        "initial_us": 31518,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 1795,
+        "p95_us": 1867,
+        "p99_us": 2203,
+        "peak_nodes": 210,
+        "changed": 7600
+      },
+      "row": {
+        "initial_us": 34181,
+        "nodes": 210,
+        "presses": 200,
+        "p50_us": 10462,
+        "p95_us": 11472,
+        "p99_us": 17187,
+        "peak_nodes": 210,
+        "changed": 7600
+      }
+    }
+  ]
+}

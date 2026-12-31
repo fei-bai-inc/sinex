@@ -1,0 +1,139 @@
+{
+  "device": "Apple M2 Max",
+  "backend": "Metal",
+  "width": 640,
+  "height": 576,
+  "format": "RGBA8Unorm",
+  "before": "egui::Context",
+  "after": "Direct epaint tessellation (uniform reference)",
+  "files": [
+    {
+      "name": "1-0-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "1f27685b7d80fb4b4e418fba8eafe3ee20a6960e6c5168e32755fadbe023ff7d",
+      "after": "1f27685b7d80fb4b4e418fba8eafe3ee20a6960e6c5168e32755fadbe023ff7d"
+    },
+    {
+      "name": "1-0-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "fdab3a1d23694333e2a69cab4215744433b3fe2900803ef2532e35b2846e51a4",
+      "after": "fdab3a1d23694333e2a69cab4215744433b3fe2900803ef2532e35b2846e51a4"
+    },
+    {
+      "name": "1-5196000-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "1f27685b7d80fb4b4e418fba8eafe3ee20a6960e6c5168e32755fadbe023ff7d",
+      "after": "1f27685b7d80fb4b4e418fba8eafe3ee20a6960e6c5168e32755fadbe023ff7d"
+    },
+    {
+      "name": "1-5196000-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "fdab3a1d23694333e2a69cab4215744433b3fe2900803ef2532e35b2846e51a4",
+      "after": "fdab3a1d23694333e2a69cab4215744433b3fe2900803ef2532e35b2846e51a4"
+    },
+    {
+      "name": "2-0-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "5d7839340e273e7e3188c19c011f1a0637c780a84ddd998d20107a3d058e4cb7",
+      "after": "5d7839340e273e7e3188c19c011f1a0637c780a84ddd998d20107a3d058e4cb7"
+    },
+    {
+      "name": "2-0-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "c9eecdcc5a8daf665cc4d86e4291456e1358a1995ad727e570f4f87eceb31259",
+      "after": "c9eecdcc5a8daf665cc4d86e4291456e1358a1995ad727e570f4f87eceb31259"
+    },
+    {
+      "name": "2-5196000-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "09293b3c963f12f97d3ddab2d8a0f86475c5835f4e985401d81ea11dcece37df",
+      "after": "09293b3c963f12f97d3ddab2d8a0f86475c5835f4e985401d81ea11dcece37df"
+    },
+    {
+      "name": "2-5196000-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "a8373fa3d12265e1223281d33d0d8394d3d254df187728b34d3bca02dceafcac",
+      "after": "a8373fa3d12265e1223281d33d0d8394d3d254df187728b34d3bca02dceafcac"
+    },
+    {
+      "name": "2.625-0-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "3f4d3dbdd629ac5fd6e1183b48af0577ff5b846787691ec9bd71286e42e57c53",
+      "after": "3f4d3dbdd629ac5fd6e1183b48af0577ff5b846787691ec9bd71286e42e57c53"
+    },
+    {
+      "name": "2.625-0-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "4a2435756dd3e43f88ad2c774f20ed99e8fdc52c0153d43a6e65fd9d63f49d2a",
+      "after": "4a2435756dd3e43f88ad2c774f20ed99e8fdc52c0153d43a6e65fd9d63f49d2a"
+    },
+    {
+      "name": "2.625-5196000-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "c2cba8fe7ae63946a6b86791ae7d01704aeaecebe5ea9db51f89cbe297cc1bae",
+      "after": "c2cba8fe7ae63946a6b86791ae7d01704aeaecebe5ea9db51f89cbe297cc1bae"
+    },
+    {
+      "name": "2.625-5196000-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "43e6c81df41fac596d5492901dccbabc340a68cb217e33a03d3a710fe028e583",
+      "after": "43e6c81df41fac596d5492901dccbabc340a68cb217e33a03d3a710fe028e583"
+    },
+    {
+      "name": "3-0-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "464d4e7697440d62b4fe1a6949e7ba621300531c88419bdd59a60b8637bf68bf",
+      "after": "464d4e7697440d62b4fe1a6949e7ba621300531c88419bdd59a60b8637bf68bf"
+    },
+    {
+      "name": "3-0-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "869e60e99414dfa15f62f5e2211098a53543cd98978a10cec81fd0902ef11fdf",
+      "after": "869e60e99414dfa15f62f5e2211098a53543cd98978a10cec81fd0902ef11fdf"
+    },
+    {
+      "name": "3-5196000-1.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "0bcbaf12bda25b82edbb934f18ae977284330720a47c4457901524ede6517b67",
+      "after": "0bcbaf12bda25b82edbb934f18ae977284330720a47c4457901524ede6517b67"
+    },
+    {
+      "name": "3-5196000-12.rgba",
+      "bytes": 1474560,
+      "different": 0,
+      "max": 0,
+      "before": "97b895d6cc1bebea6eec95e6cb72fede168c527451052619733d64961eb3a703",
+      "after": "97b895d6cc1bebea6eec95e6cb72fede168c527451052619733d64961eb3a703"
+    }
+  ]
+}

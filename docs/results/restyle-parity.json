@@ -1,0 +1,842 @@
+{
+  "chromium-home": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "offset": 0,
+        "coverage": 1
+      }
+    }
+  },
+  "webkit-home": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.071,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.071,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 0.999
+      },
+      "total": {
+        "offset": 0.5,
+        "coverage": 0.982
+      },
+      "count": {
+        "offset": 0.5,
+        "coverage": 1.021
+      },
+      "place": {
+        "offset": 0.5,
+        "coverage": 0.983
+      }
+    }
+  },
+  "ios-home": {
+    "scale": 3,
+    "width": 1206,
+    "height": 2622,
+    "top": 186,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.333,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.167,
+        "coverage": 0.945
+      },
+      "total": {
+        "offset": 0.167,
+        "coverage": 0.916
+      },
+      "count": {
+        "offset": 0.333,
+        "coverage": 0.957
+      },
+      "place": {
+        "offset": 0.833,
+        "coverage": 0.943
+      }
+    }
+  },
+  "android-home": {
+    "scale": 2.625,
+    "width": 1080,
+    "height": 2424,
+    "top": 142,
+    "rectangles": {
+      "units": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.357,
+        "coverage": 0.943
+      },
+      "total": {
+        "offset": 0.119,
+        "coverage": 0.929
+      },
+      "count": {
+        "offset": 0.333,
+        "coverage": 0.977
+      },
+      "place": {
+        "offset": 0.595,
+        "coverage": 0.979
+      }
+    }
+  },
+  "chromium-units": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "offset": 0,
+        "coverage": 1
+      }
+    }
+  },
+  "webkit-units": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.071,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.071,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 0.999
+      },
+      "total": {
+        "offset": 0,
+        "coverage": 0.978
+      },
+      "count": {
+        "offset": 0.5,
+        "coverage": 1.021
+      },
+      "place": {
+        "offset": 0.5,
+        "coverage": 0.983
+      }
+    }
+  },
+  "ios-units": {
+    "scale": 3,
+    "width": 1206,
+    "height": 2622,
+    "top": 186,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.333,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.167,
+        "coverage": 0.945
+      },
+      "total": {
+        "offset": 0.167,
+        "coverage": 0.924
+      },
+      "count": {
+        "offset": 0.333,
+        "coverage": 0.957
+      },
+      "place": {
+        "offset": 0.833,
+        "coverage": 0.943
+      }
+    }
+  },
+  "android-units": {
+    "scale": 2.625,
+    "width": 1080,
+    "height": 2424,
+    "top": 142,
+    "rectangles": {
+      "units": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.357,
+        "coverage": 0.943
+      },
+      "total": {
+        "offset": 0.31,
+        "coverage": 0.925
+      },
+      "count": {
+        "offset": 0.333,
+        "coverage": 0.977
+      },
+      "place": {
+        "offset": 0.595,
+        "coverage": 0.979
+      }
+    }
+  },
+  "chromium-filter": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.286,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.429,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.429,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "total": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "count": {
+        "offset": 0,
+        "coverage": 1
+      },
+      "place": {
+        "offset": 0,
+        "coverage": 1
+      }
+    }
+  },
+  "webkit-filter": {
+    "scale": 2,
+    "width": 780,
+    "height": 1688,
+    "top": 0,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.5,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.071,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.214,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.071,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0,
+        "coverage": 0.999
+      },
+      "total": {
+        "offset": 0,
+        "coverage": 0.978
+      },
+      "count": {
+        "offset": 0.5,
+        "coverage": 1.022
+      },
+      "place": {
+        "offset": 0.5,
+        "coverage": 1.026
+      }
+    }
+  },
+  "ios-filter": {
+    "scale": 3,
+    "width": 1206,
+    "height": 2622,
+    "top": 186,
+    "rectangles": {
+      "units": {
+        "edge": 0,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.333,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.095,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.143,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.167,
+        "coverage": 0.945
+      },
+      "total": {
+        "offset": 0.167,
+        "coverage": 0.924
+      },
+      "count": {
+        "offset": 0.333,
+        "coverage": 0.96
+      },
+      "place": {
+        "offset": 0.5,
+        "coverage": 0.949
+      }
+    }
+  },
+  "android-filter": {
+    "scale": 2.625,
+    "width": 1080,
+    "height": 2424,
+    "top": 142,
+    "rectangles": {
+      "units": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "week": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "first": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "marker": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar0": {
+        "edge": 0.177,
+        "channel": 0
+      },
+      "bar1": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar2": {
+        "edge": 0.19,
+        "channel": 0
+      },
+      "bar3": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar4": {
+        "edge": 0.15,
+        "channel": 0
+      },
+      "bar5": {
+        "edge": 0.143,
+        "channel": 0
+      },
+      "bar6": {
+        "edge": 0.177,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "title": {
+        "offset": 0.357,
+        "coverage": 0.943
+      },
+      "total": {
+        "offset": 0.31,
+        "coverage": 0.925
+      },
+      "count": {
+        "offset": 0.357,
+        "coverage": 0.998
+      },
+      "place": {
+        "offset": 0.452,
+        "coverage": 0.972
+      }
+    }
+  }
+}

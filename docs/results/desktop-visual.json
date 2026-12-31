@@ -1,0 +1,635 @@
+{
+  "desktop/studio-zh": {
+    "sha256": "7a4d1afdbe1a84fcb35eb60ceea9ac67c42ffb7d574e853a4ca706ba3a784fb9",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.007,
+          0.001,
+          -0.005,
+          -0.002
+        ],
+        "edge": 0.007,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          0.002,
+          -0.002,
+          -0.169,
+          -0.001
+        ],
+        "edge": 0.169,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.16,
+          0.008,
+          0,
+          0.016
+        ],
+        "edge": 0.16,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.003,
+          0.025,
+          0.015,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0.003,
+          0.003,
+          -0.015,
+          -0.015
+        ],
+        "edge": 0.015,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.003,
+          0.025,
+          0.015,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.5,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 455,
+        "offset": 0.5,
+        "coverage": 0.962
+      },
+      "title": {
+        "bounds": [
+          67,
+          33.5,
+          141,
+          55
+        ],
+        "area": 681,
+        "offset": 1,
+        "coverage": 0.908
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          111.5,
+          146.5,
+          125
+        ],
+        "area": 511.25,
+        "offset": 1,
+        "coverage": 0.852
+      },
+      "number": {
+        "bounds": [
+          50,
+          154.5,
+          82.5,
+          201.5
+        ],
+        "area": 848.25,
+        "offset": 0.5,
+        "coverage": 0.899
+      },
+      "heading": {
+        "bounds": [
+          42.5,
+          338.5,
+          113.5,
+          355.5
+        ],
+        "area": 428.75,
+        "offset": 0.5,
+        "coverage": 0.908
+      },
+      "checkbox": {
+        "bounds": [
+          74.5,
+          381,
+          180,
+          395
+        ],
+        "area": 520,
+        "offset": 0.5,
+        "coverage": 0.951
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          667,
+          77.5,
+          677
+        ],
+        "area": 483.25,
+        "offset": 1,
+        "coverage": 0.98
+      }
+    },
+    "observations": {}
+  },
+  "desktop/studio-first": {
+    "sha256": "d141f656e083e6c09bd81dbb7449b7109ecf6a41783a17b56117bf13e930543b",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.007,
+          0.001,
+          -0.005,
+          -0.002
+        ],
+        "edge": 0.007,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          0.002,
+          -0.002,
+          -0.169,
+          -0.001
+        ],
+        "edge": 0.169,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.16,
+          0.008,
+          0,
+          0.016
+        ],
+        "edge": 0.16,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.003,
+          0.025,
+          0.015,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0.003,
+          0.003,
+          -0.015,
+          -0.015
+        ],
+        "edge": 0.015,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.003,
+          0.025,
+          0.015,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.5,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 455,
+        "offset": 0.5,
+        "coverage": 0.962
+      },
+      "title": {
+        "bounds": [
+          67,
+          33.5,
+          141,
+          55
+        ],
+        "area": 681,
+        "offset": 1,
+        "coverage": 0.908
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          113,
+          175.5,
+          124
+        ],
+        "area": 644.75,
+        "offset": 1,
+        "coverage": 0.893
+      },
+      "number": {
+        "bounds": [
+          50,
+          154.5,
+          82.5,
+          201.5
+        ],
+        "area": 848.25,
+        "offset": 0.5,
+        "coverage": 0.899
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          358.5
+        ],
+        "area": 700,
+        "offset": 0.5,
+        "coverage": 0.951
+      },
+      "checkbox": {
+        "bounds": [
+          74.5,
+          382.5,
+          252,
+          397.5
+        ],
+        "area": 672.25,
+        "offset": 0.5,
+        "coverage": 0.971
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          667,
+          77.5,
+          677
+        ],
+        "area": 483.25,
+        "offset": 1,
+        "coverage": 0.98
+      }
+    },
+    "observations": {}
+  },
+  "desktop/studio-dark": {
+    "sha256": "0af65177972d8a39dd99b60dc1e96141384e8736af601d5f2822a9fd91153e99",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.007,
+          -0.003,
+          -0.004,
+          0.001
+        ],
+        "edge": 0.007,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          0.002,
+          -0.001,
+          -0.168,
+          -0.001
+        ],
+        "edge": 0.168,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.173,
+          -0.004,
+          0.001,
+          0.006
+        ],
+        "edge": 0.173,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.003,
+          0.006,
+          -0.005,
+          -0.006
+        ],
+        "edge": 0.006,
+        "channel": 1
+      },
+      "newTask": {
+        "offsets": [
+          0.003,
+          -0.006,
+          0.008,
+          -0.014
+        ],
+        "edge": 0.014,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.003,
+          0.006,
+          -0.005,
+          -0.006
+        ],
+        "edge": 0.006,
+        "channel": 1
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.5,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 474,
+        "offset": 0.5,
+        "coverage": 0.958
+      },
+      "title": {
+        "bounds": [
+          67,
+          34,
+          141,
+          55
+        ],
+        "area": 680,
+        "offset": 1,
+        "coverage": 0.831
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          113,
+          175,
+          124
+        ],
+        "area": 628.25,
+        "offset": 1,
+        "coverage": 0.896
+      },
+      "number": {
+        "bounds": [
+          49.5,
+          155.5,
+          66,
+          200.5
+        ],
+        "area": 434,
+        "offset": 1.5,
+        "coverage": 0.886
+      },
+      "heading": {
+        "bounds": [
+          42,
+          341,
+          157,
+          358.5
+        ],
+        "area": 692,
+        "offset": 0.5,
+        "coverage": 0.891
+      },
+      "checkbox": {
+        "bounds": [
+          74.5,
+          382.5,
+          252,
+          397.5
+        ],
+        "area": 678.25,
+        "offset": 0.5,
+        "coverage": 0.839
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          667,
+          77.5,
+          677
+        ],
+        "area": 510.5,
+        "offset": 1,
+        "coverage": 0.842
+      }
+    },
+    "observations": {}
+  },
+  "desktop/studio-675": {
+    "sha256": "feaa5ab886291c6389bd90e34c3676567e2fe8e102f1e43e08fb16f34debe617",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.007,
+          0.001,
+          -0.004,
+          -0.002
+        ],
+        "edge": 0.007,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          0.002,
+          -0.002,
+          -0.168,
+          -0.001
+        ],
+        "edge": 0.168,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.16,
+          0.008,
+          -0.002,
+          0.016
+        ],
+        "edge": 0.16,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.003,
+          0.025,
+          -0.025,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          0.003,
+          0.003,
+          0.013,
+          -0.015
+        ],
+        "edge": 0.015,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.003,
+          0.025,
+          -0.025,
+          0.003
+        ],
+        "edge": 0.025,
+        "channel": 0
+      }
+    },
+    "ink": {
+      "mark": {
+        "bounds": [
+          22.5,
+          30.5,
+          52.5,
+          57.5
+        ],
+        "area": 455
+      },
+      "title": {
+        "bounds": [
+          67,
+          33.5,
+          141,
+          55
+        ],
+        "area": 681
+      },
+      "caption": {
+        "bounds": [
+          46.5,
+          111.5,
+          146.5,
+          125
+        ],
+        "area": 511.25
+      },
+      "number": {
+        "bounds": [
+          50,
+          154.5,
+          82.5,
+          201.5
+        ],
+        "area": 848.25
+      },
+      "heading": {
+        "bounds": [
+          42.5,
+          338.5,
+          113.5,
+          355.5
+        ],
+        "area": 428.75
+      },
+      "checkbox": {
+        "bounds": [
+          74.5,
+          381,
+          180,
+          395
+        ],
+        "area": 520
+      },
+      "footer": {
+        "bounds": [
+          -77.5,
+          667,
+          77.5,
+          677
+        ],
+        "area": 484
+      }
+    },
+    "observations": {}
+  },
+  "desktop/studio-960": {
+    "sha256": "8fe1bcc554730f0dd63a825dcc80f3a5c8e8e9d9099077acca296eea61dc00dd",
+    "rectangles": {
+      "counter": {
+        "offsets": [
+          0.005,
+          0.001,
+          -0.003,
+          -0.002
+        ],
+        "edge": 0.005,
+        "channel": 1
+      },
+      "increment": {
+        "offsets": [
+          -0.002,
+          -0.002,
+          -0.001,
+          -0.001
+        ],
+        "edge": 0.002,
+        "channel": 0
+      },
+      "reset": {
+        "offsets": [
+          -0.005,
+          0.008,
+          -0.015,
+          -0.01
+        ],
+        "edge": 0.015,
+        "channel": 1
+      },
+      "tasks": {
+        "offsets": [
+          -0.018,
+          -0.003,
+          0.015,
+          -0.025
+        ],
+        "edge": 0.025,
+        "channel": 0
+      },
+      "newTask": {
+        "offsets": [
+          -0.025,
+          -0.025,
+          -0.003,
+          0.025
+        ],
+        "edge": 0.025,
+        "channel": 1
+      },
+      "list": {
+        "offsets": [
+          -0.015,
+          -0.015,
+          0.015,
+          -0.025
+        ],
+        "edge": 0.025,
+        "channel": 0
+      }
+    },
+    "ink": {},
+    "observations": {}
+  }
+}

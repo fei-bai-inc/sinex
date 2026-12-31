@@ -1,0 +1,231 @@
+/* Scoped defaults. No global reset, external fonts or generated stylesheets. */
+@layer sinex {
+  .sx-root {
+    color-scheme: light;
+    --sx-accent: #174be6;
+    --sx-on-accent: white;
+    --sx-surface: #fff;
+    --sx-text: #151821;
+    --sx-muted: #555e6a;
+    --sx-line: #ccd2dc;
+    --sx-radius: 10px;
+    --sx-font: system-ui, sans-serif;
+    --sx-control-height: 44px;
+    background: var(--sx-surface);
+    color: var(--sx-text);
+    font: 400 16px/1.5 var(--sx-font);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .sx-root[data-sx-theme='dark'] {
+    color-scheme: dark;
+    --sx-accent: #a2bcff;
+    --sx-on-accent: #061435;
+    --sx-surface: #13151b;
+    --sx-text: #f3f6ff;
+    --sx-muted: #aeb8c9;
+    --sx-line: #434856;
+  }
+  @media (prefers-color-scheme: dark) {
+    .sx-root[data-sx-theme='system'] {
+      color-scheme: dark;
+      --sx-accent: #a2bcff;
+      --sx-on-accent: #061435;
+      --sx-surface: #13151b;
+      --sx-text: #f3f6ff;
+      --sx-muted: #aeb8c9;
+      --sx-line: #434856;
+    }
+  }
+  .sx-root,
+  .sx-root *,
+  .sx-root *::before,
+  .sx-root *::after {
+    box-sizing: border-box;
+  }
+  .sx-safe {
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .sx-stack {
+    display: flex;
+    min-width: 0;
+  }
+  .sx-scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+  }
+  .sx-button,
+  .sx-field input {
+    appearance: none;
+    border: 1px solid transparent;
+    min-height: var(--sx-control-height);
+    border-radius: var(--sx-radius);
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    margin: 0;
+  }
+  .sx-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.5em 1em;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      filter 0.16s,
+      transform 0.16s,
+      background-color 0.16s;
+  }
+  .sx-button[data-variant='primary'] {
+    background: var(--sx-accent);
+    color: var(--sx-on-accent);
+  }
+  .sx-button[data-variant='secondary'],
+  .sx-field input {
+    border-color: var(--sx-line);
+    background: var(--sx-surface);
+  }
+  @media (hover: hover) {
+    .sx-button:enabled:hover {
+      filter: brightness(0.94);
+    }
+    .sx-button[data-variant='ghost']:enabled:hover {
+      background: color-mix(in srgb, currentColor 7%, transparent);
+    }
+  }
+  .sx-button:enabled:active {
+    transform: scale(0.97);
+  }
+  .sx-button:disabled,
+  .sx-field input:disabled,
+  .sx-switch:has(input:disabled) {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .sx-root :focus-visible,
+  .sx-switch input:focus-visible + span {
+    outline: 2px solid var(--sx-accent);
+    outline-offset: 3px;
+  }
+  .sx-spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: sx-spin 0.7s linear infinite;
+  }
+  @keyframes sx-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .sx-field {
+    display: grid;
+    gap: 6px;
+  }
+  .sx-field label {
+    font-size: 0.875em;
+    font-weight: 600;
+  }
+  .sx-field input {
+    min-width: 0;
+    width: 100%;
+    padding: 0.5em 0.75em;
+    font-size: max(16px, 1em);
+  }
+  .sx-field input[aria-invalid='true'] {
+    border-color: #d73f4a;
+  }
+  .sx-field [role='alert'] {
+    color: #d73f4a;
+    font-size: 0.875em;
+  }
+  .sx-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    min-height: var(--sx-control-height);
+    cursor: pointer;
+  }
+  .sx-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    z-index: 1;
+  }
+  .sx-switch input + span {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 44px;
+    height: 26px;
+    padding: 3px;
+    background: var(--sx-muted);
+    border-radius: 22px;
+    transition: background-color 0.18s;
+  }
+  .sx-switch input + span::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: var(--sx-surface);
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .sx-switch input:checked + span {
+    background: var(--sx-accent);
+  }
+  .sx-switch input:checked + span::before {
+    transform: translateX(18px);
+    background: var(--sx-on-accent);
+  }
+  .sx-switch:dir(rtl) input:checked + span::before {
+    transform: translateX(-18px);
+  }
+  .sx-dialog {
+    max-width: min(92vw, 30rem);
+    padding: 24px;
+    background: var(--sx-surface);
+    color: inherit;
+    border: 1px solid var(--sx-line);
+    border-radius: calc(var(--sx-radius) * 1.5);
+  }
+  .sx-dialog::backdrop {
+    background: rgb(4 8 24/0.4);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-button,
+    .sx-spinner,
+    .sx-switch input + span,
+    .sx-switch input + span::before {
+      animation: none;
+      transition: none;
+    }
+    .sx-button:enabled:active {
+      transform: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .sx-switch input + span {
+      outline: 1px solid ButtonText;
+    }
+    .sx-switch input + span::before {
+      background: ButtonText;
+    }
+    .sx-switch input:checked + span::before {
+      background: Highlight;
+    }
+  }
+}

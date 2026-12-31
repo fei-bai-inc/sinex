@@ -1,0 +1,327 @@
+[
+  {
+    "target": "wechat",
+    "id": "studio-first",
+    "nodes": 27
+  },
+  {
+    "target": "wechat",
+    "id": "studio-zh",
+    "nodes": 27
+  },
+  {
+    "target": "wechat",
+    "id": "studio-dark",
+    "nodes": 28
+  },
+  {
+    "target": "wechat",
+    "id": "studio-edit",
+    "nodes": 27
+  },
+  {
+    "target": "wechat",
+    "id": "studio-wrap",
+    "nodes": 32
+  },
+  {
+    "target": "wechat",
+    "id": "studio-bottom",
+    "nodes": 32
+  },
+  {
+    "target": "wechat",
+    "id": "studio-list",
+    "nodes": 96
+  },
+  {
+    "target": "wechat",
+    "id": "studio-scroll",
+    "nodes": 108
+  },
+  {
+    "target": "douyin",
+    "id": "studio-first",
+    "nodes": 27
+  },
+  {
+    "target": "douyin",
+    "id": "studio-zh",
+    "nodes": 27
+  },
+  {
+    "target": "douyin",
+    "id": "studio-dark",
+    "nodes": 28
+  },
+  {
+    "target": "douyin",
+    "id": "studio-edit",
+    "nodes": 27
+  },
+  {
+    "target": "douyin",
+    "id": "studio-wrap",
+    "nodes": 32
+  },
+  {
+    "target": "douyin",
+    "id": "studio-bottom",
+    "nodes": 32
+  },
+  {
+    "target": "douyin",
+    "id": "studio-list",
+    "nodes": 96
+  },
+  {
+    "target": "douyin",
+    "id": "studio-scroll",
+    "nodes": 108
+  },
+  {
+    "target": "alipay",
+    "id": "studio-first",
+    "nodes": 27
+  },
+  {
+    "target": "alipay",
+    "id": "studio-zh",
+    "nodes": 27
+  },
+  {
+    "target": "alipay",
+    "id": "studio-dark",
+    "nodes": 28
+  },
+  {
+    "target": "alipay",
+    "id": "studio-edit",
+    "nodes": 27
+  },
+  {
+    "target": "alipay",
+    "id": "studio-wrap",
+    "nodes": 32
+  },
+  {
+    "target": "alipay",
+    "id": "studio-bottom",
+    "nodes": 32
+  },
+  {
+    "target": "alipay",
+    "id": "studio-list",
+    "nodes": 96
+  },
+  {
+    "target": "alipay",
+    "id": "studio-scroll",
+    "nodes": 108
+  },
+  {
+    "target": "baidu",
+    "id": "studio-first",
+    "nodes": 27
+  },
+  {
+    "target": "baidu",
+    "id": "studio-zh",
+    "nodes": 27
+  },
+  {
+    "target": "baidu",
+    "id": "studio-dark",
+    "nodes": 28
+  },
+  {
+    "target": "baidu",
+    "id": "studio-edit",
+    "nodes": 27
+  },
+  {
+    "target": "baidu",
+    "id": "studio-wrap",
+    "nodes": 32
+  },
+  {
+    "target": "baidu",
+    "id": "studio-bottom",
+    "nodes": 32
+  },
+  {
+    "target": "baidu",
+    "id": "studio-list",
+    "nodes": 96
+  },
+  {
+    "target": "baidu",
+    "id": "studio-scroll",
+    "nodes": 108
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-first",
+    "nodes": 27
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-zh",
+    "nodes": 27
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-dark",
+    "nodes": 28
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-edit",
+    "nodes": 27
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-wrap",
+    "nodes": 32
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-bottom",
+    "nodes": 32
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-list",
+    "nodes": 96
+  },
+  {
+    "target": "kuaishou",
+    "id": "studio-scroll",
+    "nodes": 108
+  },
+  {
+    "target": "wechat",
+    "id": "stride-home",
+    "nodes": 200
+  },
+  {
+    "target": "wechat",
+    "id": "stride-units",
+    "nodes": 200
+  },
+  {
+    "target": "wechat",
+    "id": "stride-filter",
+    "nodes": 170
+  },
+  {
+    "target": "douyin",
+    "id": "stride-home",
+    "nodes": 200
+  },
+  {
+    "target": "douyin",
+    "id": "stride-units",
+    "nodes": 200
+  },
+  {
+    "target": "douyin",
+    "id": "stride-filter",
+    "nodes": 170
+  },
+  {
+    "target": "alipay",
+    "id": "stride-home",
+    "nodes": 200
+  },
+  {
+    "target": "alipay",
+    "id": "stride-units",
+    "nodes": 200
+  },
+  {
+    "target": "alipay",
+    "id": "stride-filter",
+    "nodes": 170
+  },
+  {
+    "target": "baidu",
+    "id": "stride-home",
+    "nodes": 200
+  },
+  {
+    "target": "baidu",
+    "id": "stride-units",
+    "nodes": 200
+  },
+  {
+    "target": "baidu",
+    "id": "stride-filter",
+    "nodes": 170
+  },
+  {
+    "target": "kuaishou",
+    "id": "stride-home",
+    "nodes": 200
+  },
+  {
+    "target": "kuaishou",
+    "id": "stride-units",
+    "nodes": 200
+  },
+  {
+    "target": "kuaishou",
+    "id": "stride-filter",
+    "nodes": 170
+  },
+  {
+    "target": "wechat",
+    "id": "palette-home",
+    "nodes": 54
+  },
+  {
+    "target": "wechat",
+    "id": "palette-detail",
+    "nodes": 8
+  },
+  {
+    "target": "douyin",
+    "id": "palette-home",
+    "nodes": 54
+  },
+  {
+    "target": "douyin",
+    "id": "palette-detail",
+    "nodes": 8
+  },
+  {
+    "target": "alipay",
+    "id": "palette-home",
+    "nodes": 54
+  },
+  {
+    "target": "alipay",
+    "id": "palette-detail",
+    "nodes": 8
+  },
+  {
+    "target": "baidu",
+    "id": "palette-home",
+    "nodes": 54
+  },
+  {
+    "target": "baidu",
+    "id": "palette-detail",
+    "nodes": 8
+  },
+  {
+    "target": "kuaishou",
+    "id": "palette-home",
+    "nodes": 54
+  },
+  {
+    "target": "kuaishou",
+    "id": "palette-detail",
+    "nodes": 8
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true
+  },
+  "references": [{ "path": "../../packages/sinex" }, { "path": "../../packages/cli" }],
+  "include": ["src", "sinex.config.ts"]
+}

@@ -1,0 +1,914 @@
+[
+  {
+    "app": "studio",
+    "w": 320,
+    "h": 480,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "42acf135633de5633e757d87923d0a85a26239540bbfd366a4766c3cc55256d0",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 327,
+    "h": 255,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "6de73ef3c757862f4a721070fa674700f874b2291cc69295f753348c082e523f",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 346,
+    "h": 690,
+    "dpr": 3.125,
+    "inset": 22,
+    "nodes": 27,
+    "digest": "afbb9dc26ff360b7ec9091a6d3cf45c35a0c4cbfa855e669f7ace2e846f2059c",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 364,
+    "h": 708,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "29c822752769ed743aeb7233b53f2a2082c184c462b4f12a56f379ce181ec189",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 365,
+    "h": 720,
+    "dpr": 3.5,
+    "inset": 28,
+    "nodes": 27,
+    "digest": "1fe677e36942151ccbf1e511d966bacf30f28406842bbeb5e07e29c5e27fc6e7",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 379,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "e0a1702edb59cc92965ae2d103fe4b5122c95d4d27551f8f5bf2172356431856",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 380,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "10d49b64e8a0cdc2af016ecd3d5d1e12bc4c2e4792a588937d9fb54c299b4a23",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 390,
+    "h": 753,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 27,
+    "digest": "8b0fb156fba5e310a692c775371f7e33d6caa747f73143c83b51a4a7c02067aa",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 402,
+    "h": 776,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 27,
+    "digest": "954fa001e39d37f05382b6d79fba7641535082ec3d81845f6371f7de882f8d8a",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 412,
+    "h": 826,
+    "dpr": 2.625,
+    "inset": 24,
+    "nodes": 27,
+    "digest": "7e6d8b017c1df57b562b1823e951a6422acb050d55027035ab21770233e7e707",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 639,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "b1844b9ba6551dff0fc1b3114d2e7108736cf6f63b172dcb1d7f99b6c102209b",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 640,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "61a0d7e9f4509f23c66a765c6a1599d392e2d7cd98c64e31d72c8a2071bdcceb",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 717,
+    "h": 673,
+    "dpr": 3.125,
+    "inset": 20,
+    "nodes": 27,
+    "digest": "e2c83afc605cd8e67476502b2579bab93967b219e2f15281f8c96aa38e13fcfb",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 719,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 27,
+    "digest": "d6e39fde2067c40f6e2a1b02d198f5d5ff4a62155ac7cf6a9a61ce211aeee848",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 720,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 27,
+    "digest": "e1f65ea61db6a0925d4a197a8475b099c5112d9840b51e1f343922be17c120e8",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 744,
+    "h": 1020,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 27,
+    "digest": "f40a3d9ee6917b209f2f98303da1e5d0b84f2c09a6fe44161ecf8b2b657755cb",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 920,
+    "h": 620,
+    "dpr": 1,
+    "inset": 0,
+    "nodes": 27,
+    "digest": "e7852f98f6738e569819973ae82e97dfc3661a2488bda099f98ff27c116651a4",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 1032,
+    "h": 1260,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 27,
+    "digest": "25e6c9666a6bfff16304f806d124407d364c4b66707d9b7c337c9cdc1a72964f",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "studio",
+    "w": 844,
+    "h": 300,
+    "dpr": 3,
+    "inset": 21,
+    "nodes": 27,
+    "digest": "d4f6e51fa0ef4d03250b1a935b6cfec9213642c0c15555de9918bc930c5963ef",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 320,
+    "h": 480,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "5940c5e97499e01ed1d85ec0e751e70cb9fd3172e24bbb709f15c991163b37e8",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 327,
+    "h": 255,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "2c44ffa077cec46543058a407d235f7f93d41331b2190113d88572a099e07649",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 346,
+    "h": 690,
+    "dpr": 3.125,
+    "inset": 22,
+    "nodes": 170,
+    "digest": "b5674c439815968ab2327876bd5f8ca8f691fe47c0133d94efe4f278f8e21bfd",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 364,
+    "h": 708,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "8dd62abae45769d776fdc02ff70cc3ccde84e420fb84e9fdf66a97c773243df6",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 365,
+    "h": 720,
+    "dpr": 3.5,
+    "inset": 28,
+    "nodes": 170,
+    "digest": "3aaf8a25d730e4ed22bd79dfd911c7f58bd2dc6435cd0176480fa182ffef8928",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 379,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "b2958b18e460cc1ffbdd51a0eb89a5cf3e99d1d7e40b13998391109a4beaf7ba",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 380,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "eee471ce056d7cb100f55fe8fd50a5704ccd43360a3ace6470bb8bbe3abfe92c",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 390,
+    "h": 753,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 170,
+    "digest": "faf89a5f65c038430f2e3bc76ee1251f9bfc9c20a42337db99ee73db9a980311",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 402,
+    "h": 776,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 170,
+    "digest": "a1a5b9157c30acee81f002c3bc44271e6b6fdabe22e76b3da691cbce0f20fff4",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 412,
+    "h": 826,
+    "dpr": 2.625,
+    "inset": 24,
+    "nodes": 170,
+    "digest": "bed64b9d438cc235f1543493de26148950e927e00674c03797b816f4be095e30",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 639,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "55bf486477f98b9d4f6d1ccab7ff49b68f200174fe9dffd7da5ff986c2b89f64",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 640,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "b9f50c2b3adc662789a32d220b38d7eb1c3aca0c1bb2791ecc76d384ed997725",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 717,
+    "h": 673,
+    "dpr": 3.125,
+    "inset": 20,
+    "nodes": 170,
+    "digest": "f701783a26e013a7387a45c775aedd731d8f43c90e68f71ac841d9885e5ac181",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 719,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 170,
+    "digest": "2b903420f9874b85ce4a97099bae6755a55a140c3b369bd0c8d7c37663789378",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 720,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 170,
+    "digest": "dce10e4db6f73ef2fcc23373ec8792283e14a58ca7553998725e746dc9af2099",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 744,
+    "h": 1020,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 170,
+    "digest": "57f0d66b89e4f0af1afafe11741c90e57eab4894e6c7e3498b0fb096241dd9b4",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 920,
+    "h": 620,
+    "dpr": 1,
+    "inset": 0,
+    "nodes": 170,
+    "digest": "af56d6468b9ca12ce14f462707e9ee579e08f365d76f33496242b5bdfa5a3025",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 1032,
+    "h": 1260,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 170,
+    "digest": "00dc63118b1a10cfe5ad0057e5bca56f6752e7f41d492e93930e9313b6d0f28a",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "stride",
+    "w": 844,
+    "h": 300,
+    "dpr": 3,
+    "inset": 21,
+    "nodes": 170,
+    "digest": "e2df5f8f0495164d43ecfd5d21d9db451c5f6ac430bd8d08c20825030df353e7",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 320,
+    "h": 480,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "d7e0520a9e6d6bda527433e95afd7a7d6f34787856d7c3fe7f8b7c8f8b690aed",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 327,
+    "h": 255,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "1fecb6c1ff62ee4363b4a4596048d503d023ca27cc7dee3f3c0f8fba0c2b577f",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 346,
+    "h": 690,
+    "dpr": 3.125,
+    "inset": 22,
+    "nodes": 8,
+    "digest": "b3686fb82d03876624a81574fb54c741cd7cda3b462bbd28ee3683f7b227a494",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 364,
+    "h": 708,
+    "dpr": 3,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "83359248ea53a225fa9742e03004bc2208d9500d5d20749618744a4c4fe4eda0",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 365,
+    "h": 720,
+    "dpr": 3.5,
+    "inset": 28,
+    "nodes": 8,
+    "digest": "4c10b5dac987163f2e798040929ad0721364f6f4b900d26648ffe39993056efc",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 379,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "b3f102587fe9c28a42184dab240aedc4649dad855b685de2a1ee8280e9e2972d",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 380,
+    "h": 720,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "77c7c1ee64e5e6cc6389ead9cc3ac297952856858e0eb7d359bade80bcebf97c",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 390,
+    "h": 753,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 8,
+    "digest": "bbe1b29f5b562cc968de5d7c4f48c624e467ee2c6423c99fa7467112cf290ae0",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 402,
+    "h": 776,
+    "dpr": 3,
+    "inset": 34,
+    "nodes": 8,
+    "digest": "515779a3a5f83ff00c5b002e67c383deca25deff46bd6761199c819be0269bac",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 412,
+    "h": 826,
+    "dpr": 2.625,
+    "inset": 24,
+    "nodes": 8,
+    "digest": "8baf9470521d08bcecaec21ce56e2eb71b54be471aff019a6294d3a5170721b0",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 639,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "5167234184704dc0e25cd8ef8bf205479fad6d28e687026e9fe71dd4aabbb343",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 640,
+    "h": 694,
+    "dpr": 2,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "ec188c4bed565b5c5c3700eddc16c1c4e8289046a31e38b189a4febcb1ec5807",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 717,
+    "h": 673,
+    "dpr": 3.125,
+    "inset": 20,
+    "nodes": 8,
+    "digest": "e530543b7671b926b1e3f8ea4282edd6d93219cfa1d1b44e7e0a7f191524997d",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 719,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 8,
+    "digest": "ebcd9e1e756d61e6287d2db78cca56740c4d5cc45d18b4f955e73245d9b3cd0b",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 720,
+    "h": 650,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 8,
+    "digest": "1fda206ce16984c8e29fbc877c1a6572a7f7cf5506fda92a7b42cffc19000739",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 744,
+    "h": 1020,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 8,
+    "digest": "1b3dd67179808fa55ba479623b5ae04913a25a74709a605a31e30c1eb9be3df3",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 920,
+    "h": 620,
+    "dpr": 1,
+    "inset": 0,
+    "nodes": 8,
+    "digest": "3e7df25e9dc78e135a705475b68f5c029fc75fe039516deef6ed04a87b94addb",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 1032,
+    "h": 1260,
+    "dpr": 2,
+    "inset": 20,
+    "nodes": 8,
+    "digest": "b85ffb657060c4f4a3d80a5214fc41128b6ffad14ff55a3ebcc76c00162948e8",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  },
+  {
+    "app": "palette",
+    "w": 844,
+    "h": 300,
+    "dpr": 3,
+    "inset": 21,
+    "nodes": 8,
+    "digest": "e619464e9b5477d652ee6156de810b8304137abdd8ec6a84f18e614f31ddf907",
+    "targets": [
+      "wechat",
+      "douyin",
+      "alipay",
+      "baidu",
+      "kuaishou"
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+[package]
+name = "sinex-host"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "sinex"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "sinex-host"
+path = "src/main.rs"
+
+[features]
+http = ["dep:ureq"]
+zh-hans = []
+
+[dependencies]
+ureq = { version = "3.5.2", default-features = false, features = ["rustls","gzip"], optional = true }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+epaint = { version = "0.31.1", default-features = false, features = ["bytemuck"] }
+bytemuck = "1.25"
+ab_glyph = "0.2.33"
+epaint_default_fonts = "0.31.1"
+rustybuzz = "0.20.1"
+unicode-bidi = "0.3.18"
+unicode-segmentation = "1.12"
+pollster = "0.4"
+png = "0.18.1"
+rquickjs = { version = "0.15", features = ["array-buffer"] }
+wgpu = "24.0.5"
+winit = {version="0.30.13", default-features=false,features=["rwh_06","x11","wayland","wayland-dlopen","android-native-activity"]}
+
+[target.'cfg(any(target_os="ios",target_os="android"))'.dependencies]
+rquickjs = { version = "0.15", features = ["bindgen"] }
+
+[target.'cfg(target_os="android")'.dependencies]
+jni-sys = "0.3.1"
+jni = "0.22.5"
+
+[profile.release]
+lto = "thin"
+codegen-units = 8
+strip = "symbols"
+panic = "abort"

@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": [
+    "../playwright.config.ts",
+    "../examples/restyle/src/env.d.ts",
+    "../packages/cli/templates/device-probe.tsx",
+    "**/*.ts",
+    "**/*.tsx"
+  ]
+}

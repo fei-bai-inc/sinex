@@ -1,0 +1,80 @@
+{
+  "studio/wechat": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "0223073df25e7c81eab16c2bb9117acf5a288f92f14a372f1798c6e7fa3ac086",
+    "fallback-license.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "project.config.json": "1291280b161deec9b62e10e517fd5ecf515a7f6c30238799284cc26831ae78f5",
+    "sinex-assets/mark.png": "153b2b48359a365c4f0b5d235c176543c52dd7c10c9dbdd05f5762186e8e87a2",
+    "pages/home/index.js": "7db870221d4dd2f9394050dde173aa6b8410e00ebadc666e33d35d6a1ae2fb16",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.wxml": "024e5a84192e3100f8e60d714b1e0692d68a4344c33269d1a4c38657c702f238",
+    "pages/home/index.wxss": "5acea10c94f53e4e2069e9c51ebeb646ff396a394dec181ee3244b6fb3e8064c"
+  },
+  "restyle/wechat": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "7c6b79607b54c7adea3148d047d6bfa67c27fd4b2d9a906813d08c63e10a33fd",
+    "project.config.json": "1291280b161deec9b62e10e517fd5ecf515a7f6c30238799284cc26831ae78f5",
+    "pages/home/index.js": "7fcd73e66b7622d62b33c150608268d7283cea0de683b7769a6a72df66be5e58",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.wxml": "024e5a84192e3100f8e60d714b1e0692d68a4344c33269d1a4c38657c702f238",
+    "pages/home/index.wxss": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+  },
+  "mini-pages/wechat": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "d90691532ab2765e9c1de552e0ae8f382445d6d18d653aaaeb343f9129781fd0",
+    "app.wxss": "f394fe3bca5b0d1367c342f22c76719801b86991940ccdbdcb712a1903645414",
+    "fallback-license.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "project.config.json": "1291280b161deec9b62e10e517fd5ecf515a7f6c30238799284cc26831ae78f5",
+    "sinex-pages.js": "463e032bbbc3645bcb83bf2faa05af4714f299aa5b6818d2c6a0433b85ea30cc",
+    "pages/color/index.js": "bcab3b0958d2f8d968e8b15ae631f2be81532e17c08903aaeaf3c03dfe2d9d53",
+    "pages/color/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/color/index.wxml": "024e5a84192e3100f8e60d714b1e0692d68a4344c33269d1a4c38657c702f238",
+    "pages/color/index.wxss": "8c5a2c026f1d5e655fb34c055159db90cb77f01b88e299726375ef1f741f2427",
+    "pages/home/index.js": "bd6ad5363dada2ad0ad137651933df315aadee70d5df954531e6e21fccef766a",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.wxml": "024e5a84192e3100f8e60d714b1e0692d68a4344c33269d1a4c38657c702f238",
+    "pages/home/index.wxss": "8c5a2c026f1d5e655fb34c055159db90cb77f01b88e299726375ef1f741f2427"
+  },
+  "studio/douyin": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "0223073df25e7c81eab16c2bb9117acf5a288f92f14a372f1798c6e7fa3ac086",
+    "fallback-license.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "project.config.json": "16ea3e43517e22231319339fadfb84b47e649d8e250ddf416bd643f3d90edf75",
+    "sinex-assets/mark.png": "153b2b48359a365c4f0b5d235c176543c52dd7c10c9dbdd05f5762186e8e87a2",
+    "pages/home/index.js": "c01f76fcb52b0845648a759e7fab221ccdd7c36923e65e18979292cec0e08511",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.ttml": "316744ab1376051ae0e78a9f5452f7fc20d83b823752f4ca480836619ef2b441",
+    "pages/home/index.ttss": "5acea10c94f53e4e2069e9c51ebeb646ff396a394dec181ee3244b6fb3e8064c"
+  },
+  "restyle/douyin": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "7c6b79607b54c7adea3148d047d6bfa67c27fd4b2d9a906813d08c63e10a33fd",
+    "project.config.json": "16ea3e43517e22231319339fadfb84b47e649d8e250ddf416bd643f3d90edf75",
+    "pages/home/index.js": "1f44cd2f395a557ed10b8c5d8c2779ea5465c336cb4c288ce59f7f2be4d7d315",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.ttml": "316744ab1376051ae0e78a9f5452f7fc20d83b823752f4ca480836619ef2b441",
+    "pages/home/index.ttss": "6f2a4c66698a4f7bed8078fa9e16762beb44536eff5fbf738b9955053e9060de"
+  },
+  "mini-pages/douyin": {
+    "Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "app.js": "d814a0466bd6df377180ec1f110be48b59761ea41cbc5aba0b27dea0034e0043",
+    "app.json": "d90691532ab2765e9c1de552e0ae8f382445d6d18d653aaaeb343f9129781fd0",
+    "app.ttss": "f394fe3bca5b0d1367c342f22c76719801b86991940ccdbdcb712a1903645414",
+    "fallback-license.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "project.config.json": "16ea3e43517e22231319339fadfb84b47e649d8e250ddf416bd643f3d90edf75",
+    "sinex-pages.js": "aeebc708f8ced48730c3e06b9a034f4698701ed9b2ecf674c8b1789a6c8dca4e",
+    "pages/color/index.js": "bcab3b0958d2f8d968e8b15ae631f2be81532e17c08903aaeaf3c03dfe2d9d53",
+    "pages/color/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/color/index.ttml": "316744ab1376051ae0e78a9f5452f7fc20d83b823752f4ca480836619ef2b441",
+    "pages/color/index.ttss": "8c5a2c026f1d5e655fb34c055159db90cb77f01b88e299726375ef1f741f2427",
+    "pages/home/index.js": "bd6ad5363dada2ad0ad137651933df315aadee70d5df954531e6e21fccef766a",
+    "pages/home/index.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pages/home/index.ttml": "316744ab1376051ae0e78a9f5452f7fc20d83b823752f4ca480836619ef2b441",
+    "pages/home/index.ttss": "8c5a2c026f1d5e655fb34c055159db90cb77f01b88e299726375ef1f741f2427"
+  }
+}

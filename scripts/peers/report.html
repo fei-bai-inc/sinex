@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sinex · 性能对照</title>
+    <style>
+      /* PEER_STYLE */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a href="#top" class="brand"><img src="__MARK__" width="31" height="31" alt="" />Sinex</a>
+        <nav aria-label="报告章节">
+          <a href="#android">长列表</a>
+          <a href="#touch">点击</a>
+          <a href="#mini">小程序</a>
+          <a href="#evidence">截图</a>
+          <a href="#method">方法</a>
+        </nav>
+        <span id="date"></span>
+      </div>
+    </header>
+    <main class="wrap" id="top">
+      <section id="android">
+        <div class="kicker" id="environment"></div>
+        <h1>同一份十万行列表，四种实现</h1>
+        <p id="lead"></p>
+        <p class="hint">表格可以左右滑动，查看慢帧、CPU、内存和包体。</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Android 发布包对比">
+          <table id="main"></table>
+        </div>
+        <p id="limits" class="note"></p>
+        <div class="against">
+          <label
+            >Sinex 对比
+            <select id="reference" aria-label="选择滚动参考实现"></select
+          ></label>
+          <p id="delta" aria-live="polite"></p>
+        </div>
+        <details id="scroll-repeat">
+          <summary>换个时段，复测结果稳定吗？</summary>
+          <p>
+            从复测包解压出同一组 APK。在同一模拟器上重新预热，交替运行 4
+            轮。表中只列第二批，保留所有卡顿，未混入上面 12 轮。
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Android 滚动独立复测">
+            <table id="repeat-table"></table>
+          </div>
+          <p class="note" id="scroll-repeat-result"></p>
+          <button class="download" id="raw-scroll-repeat">下载滚动复测样本 ↓</button>
+        </details>
+        <div class="toolbar">
+          <div>
+            <h2>每轮结果</h2>
+            <p class="note" id="spread-help"></p>
+          </div>
+          <label
+            >指标
+            <select id="field" aria-label="选择比较指标"></select
+          ></label>
+        </div>
+        <div id="spread" class="plot"></div>
+        <div class="toolbar">
+          <h3 id="trace-title">呈现间隔</h3>
+          <div class="controls">
+            <select id="app" aria-label="选择实现"></select>
+            <select id="round" aria-label="选择轮次"></select>
+          </div>
+        </div>
+        <div class="trace">
+          <div id="trace-data" class="key"></div>
+          <svg viewBox="0 0 1000 168" id="trace" role="img" aria-label="这一轮的系统实际呈现间隔"></svg>
+          <input type="range" min="1" value="1" id="cursor" aria-label="选择呈现间隔" />
+          <output id="readout" for="cursor"></output>
+        </div>
+        <p class="note">
+          虚线为 1.5
+          个刷新周期。图中灰色部分位于统计窗口外，超出纵轴的尖峰以顶端三角标出。拖动滑块可查看原始数值。
+        </p>
+        <details id="scroll-tails">
+          <summary>查看长尾、进程 CPU 与采集延迟</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Android 补充指标">
+            <table id="more"></table>
+          </div>
+          <p class="note" id="busy-note"></p>
+        </details>
+        <details id="sensitivity">
+          <summary>单轮卡顿对 P99 影响多大？</summary>
+          <p>
+            依次拿掉同一轮的四份记录，重算剩余 11 轮的 P95 中位数和全部帧间隔的 P99。 范围列展示 12
+            次重算的最小值和最大值。主表保留所有轮次。
+          </p>
+          <div class="toolbar">
+            <label>暂不计入<select id="omit" aria-label="暂不计入的轮次"></select></label>
+            <p id="omit-info" class="note" aria-live="polite"></p>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="逐轮重算滚动结果">
+            <table id="sensitivity-table"></table>
+          </div>
+          <p class="note">
+            慢帧数为所选轮次与全部轮次的计数。范围反映这批数据对单轮波动的敏感程度，无法预测其他设备的表现。
+          </p>
+          <button class="download" id="raw-sensitivity">下载全部逐轮重算结果 ↓</button>
+        </details>
+        <button class="download" id="raw-android">下载 Android 原始数据 ↓</button>
+        <details id="pacing">
+          <summary>试着降低滚动 CPU，流畅度会怎样？</summary>
+          <p>
+            另做 8 轮配对实验，交替安装原版和实验版。实验版跟随 Android 的 Choreographer
+            请求下一帧，将预取更新合并到待画帧。APK 内只有原生库不同。
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Sinex 滚动调度实验">
+            <table id="pace"></table>
+          </div>
+          <p class="note">
+            进程 CPU 时间接近减半，P95 和全部帧合并后的 P99
+            都更高。实验版最差一轮受到主机高负载影响，不能归因于单一改动。默认实现保持不变。这组未额外预热，独立于四方横评。
+          </p>
+          <button class="download" id="raw-pace">下载两版样本和包内文件摘要 ↓</button>
+        </details>
+      </section>
+
+      <section id="touch">
+        <div class="kicker">Android 模拟器 · 独立的四个网格应用</div>
+        <h2>按下按钮，数字多久更新？</h2>
+        <p>
+          从发出抬手事件开始，到下次按下前目标图层最后一次呈现为止。首帧可能只改变按钮的按压效果，末帧可能包含一次额外重绘。两者都不能精确定位数字第一次出现在屏幕上的时刻。
+        </p>
+        <div class="toolbar">
+          <div class="group" id="touch-loads" role="group" aria-label="点击后更新的格子数"></div>
+          <span class="note" id="touch-count"></span>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Android 点击时间">
+          <table id="touch-table"></table>
+        </div>
+        <p class="note">
+          表中时间单位为
+          ms。多帧表示抬手后到下次按下前出现了多个呈现时间戳。最后一次点击以末次读取为界。每次都检查 24
+          个格子的填色和字形轮廓，计时终点取自系统图层。
+        </p>
+        <p class="note" id="peak-note"></p>
+        <div id="release" hidden>
+          <h3 class="mini-heading">Sinex 抬手后会画几帧？</h3>
+          <p id="release-note"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Sinex 两种重绘方式对照">
+            <table id="release-table"></table>
+          </div>
+          <p class="note">
+            旧版和新版各有四轮先运行。两个 APK 中只有 libsinex.so 的内容不同，第一轮结束时整屏 PNG
+            相同。新版在 React 提交到达时立即绘制，若工作线程没有及时提交，则在约 4 ms 后请求重绘。
+          </p>
+          <details>
+            <summary>展开优化前的第一批四组数据</summary>
+            <p class="note">
+              第一批是独立运行的 8 轮，并未计入上表。比较重绘策略时应优先使用上面的同轮对照。
+            </p>
+            <div class="scroll" tabindex="0" role="region" aria-label="优化前全部数据">
+              <table id="touch-prior"></table>
+            </div>
+            <button class="download" id="raw-prior">下载第一批原始数据 ↓</button>
+          </details>
+        </div>
+        <div id="repeat" hidden>
+          <h3 class="mini-heading">相同安装包，再测四轮</h3>
+          <p id="repeat-note"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="点击独立复测">
+            <table id="touch-repeat"></table>
+          </div>
+          <p id="repeat-pixels" class="note"></p>
+          <button class="download" id="raw-repeat">下载复测原始数据 ↓</button>
+        </div>
+        <div class="toolbar">
+          <h3>逐次点击的呈现时间</h3>
+          <div class="controls">
+            <select id="tap-batch" aria-label="点击测试批次"></select>
+            <select id="tap-app" aria-label="点击测试实现"></select>
+          </div>
+        </div>
+        <div class="trace">
+          <div id="tap-info" class="key"></div>
+          <svg
+            viewBox="0 0 1024 136"
+            id="tap-plot"
+            role="img"
+            aria-label="每次抬手后到末帧的时间"
+          ></svg>
+          <input type="range" min="1" value="1" id="tap-cursor" aria-label="选择一次点击" />
+          <output id="tap-value" for="tap-cursor"></output>
+        </div>
+        <p class="note">
+          每列代表一次点击，按轮次从左到右排列。深色到首帧，浅色延伸到末帧。虚线为 50 ms，超过 100 ms
+          的记录在顶端标出。 默认选中耗时最长的一次。点击序号包含每轮最初的 4
+          次预热，图表和分位数只统计预热之后的数据。
+        </p>
+        <details id="touch-details">
+          <summary>每轮的末帧中位数、主机 CPU 占用</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="分轮点击延迟">
+            <table id="touch-rounds"></table>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="主机总负载">
+            <table id="touch-load"></table>
+          </div>
+          <p class="note">
+            主机 CPU 占用包括模拟器与其他进程，按整轮的计数器差值计算。长列表表格里的 CPU
+            时间只计算受测应用进程，单位是秒。
+          </p>
+        </details>
+        <button class="download" id="raw-touch">下载点击原始数据 ↓</button>
+      </section>
+      <section id="mini">
+        <div class="kicker">小程序开发者工具 · 原生模板对照</div>
+        <h2>更新一个数字和一整屏数字，要等多久？</h2>
+        <p>
+          同一页里切换手写原生模板和 Sinex。每次只发一份增量，等宿主回调后核对全部 24
+          个数字。时间从开始更新算到 setData 回调，不能换算成屏幕帧率。
+        </p>
+        <div class="toolbar">
+          <div class="group" id="hosts" role="group" aria-label="小程序宿主"></div>
+          <div class="group" id="loads" role="group" aria-label="更新数量"></div>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="小程序更新对照">
+          <table id="micro"></table>
+        </div>
+        <div class="legend"><span>提交前</span><span>进入 setData 到回调</span><b>平均耗时分解</b></div>
+        <div id="bars"></div>
+        <p id="mini-note" class="note"></p>
+        <p class="note">
+          「仅模板」用手写 JS 直接填 Sinex
+          的数据槽，保留相同的生成模板。这一组帮助判断差距来自哪一段，同组均值可相加，分位数不能直接相加。
+        </p>
+        <details id="mini-by-round">
+          <summary>查看每轮的小程序数据</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="小程序各轮中位数">
+            <table id="mini-runs"></table>
+          </div>
+        </details>
+        <button class="download" id="raw-mini">下载本宿主原始数据 ↓</button>
+        <div id="mini-window">
+          <div class="toolbar">
+            <h3 id="window-heading"></h3>
+            <div class="group" id="window-loads" role="group" aria-label="列表移动距离"></div>
+          </div>
+          <p id="window-lead"></p>
+          <h3>相同的行共用一个模板</h3>
+          <p id="template-benefit"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="手写原生、默认模板和共享行模板">
+            <table id="template-table"></table>
+          </div>
+          <p class="note">
+            每个单元格来自同一批次同一页的轮换实验。保留相同的 React 列表，每行卡片和两列文字复用样式。
+            交互控件、独立标签和不匹配的布局会回到通用模板。这个选项需要开发者显式启用。
+          </p>
+          <p class="note" id="template-load"></p>
+          <details id="template-pairs">
+            <summary>每轮都比默认模板快吗？</summary>
+            <p id="template-paired-result"></p>
+            <div class="scroll" tabindex="0" role="region" aria-label="两批逐轮对照">
+              <table id="template-rounds"></table>
+            </div>
+            <p class="note">
+              每格是当轮 50 次更新的 P95，单位为
+              ms。仅比较同一批同一轮里的三个实现。轮换运行可以分散时段影响，仍无法排除短时负载变化。
+            </p>
+          </details>
+          <button class="download" id="raw-templates">下载行模板两批数据和主机负载 ↓</button>
+          <h3>直接绑定整个可见数组</h3>
+          <p class="note">
+            以下是更早的两次独立实验。请在同一列中比较，主机繁忙程度会影响跨批次的结果。
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="虚拟列表窗口变化">
+            <table id="window-table"></table>
+          </div>
+          <p class="note">
+            固定显示 8 行，保留 28 行。原生用手写循环缓冲区。Sinex 复用 Android 测试的 React
+            组件，分别用默认 indexed 与可选 rows 模板。每种情况每批 300 次。表中耗时单位为
+            ms，末列为补丁的中位字节数。
+          </p>
+          <p class="note">
+            程序将裁剪窗口移动到指定位置。每次等待回调后校验所有记录与编号。这里测更新开始到 setData
+            回调，未测手势、合成或实际帧率。
+          </p>
+          <button class="download" id="raw-windows">下载两批列表样本 ↓</button>
+        </div>
+        <details id="paired-mini">
+          <summary>直接绑定节点数组，能缩短回调时间吗？</summary>
+          <p id="paired-lead"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="两次同页轮换的对照结果">
+            <table id="paired-result"></table>
+          </div>
+          <p class="note">
+            每批在同一页内轮换三种实现，每项 600 次。两种 Sinex 都实际执行 React 和布局。rows
+            保留图片、输入和点击，顺序变化时重发可见数组。默认 indexed
+            复用槽位，更适合虚拟列表。以上两批均独立于主表。
+          </p>
+          <button id="raw-paired" class="download">下载两批同页样本 ↓</button>
+          <h3>换成真实页面，单次更新要发多少字节？</h3>
+          <div class="scroll" tabindex="0" role="region" aria-label="两种模板的本地回放数据量">
+            <table id="payloads"></table>
+          </div>
+          <p class="note">
+            在本机回放 Studio 和 Stride 的操作，取每次 setData 补丁序列化后的 UTF-8
+            字节数。数据量能说明结构变化的代价，无法直接推算耗时或网络流量。
+          </p>
+          <button class="download" id="raw-transfers">下载五种方言的操作记录 ↓</button>
+        </details>
+        <details id="size-details">
+          <summary>拆成独立项目后，各要加载多少代码？</summary>
+          <p class="note" id="size-note"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="独立小程序构建文件体积">
+            <table id="size-table"></table>
+          </div>
+          <p class="note">
+            统计导入开发者工具前的文件，单位为 KiB。两个独立页面都显示 24 个数字，用两个按钮更新 1 格或
+            24 格，包含相同的内嵌字体和字体许可。均不含计时、自动点击和结果回传代码。 已排除 IDE
+            项目配置。平台编译、压缩和下载可能改变体积，此处没有测量启动时间。
+          </p>
+          <button id="raw-size" class="download">下载逐文件字节数与摘要 ↓</button>
+        </details>
+        <details id="we-experiment">
+          <summary>微信的额外对照实验</summary>
+          <p>
+            六次独立复测分别改变循环、字段、页面数据和文本绑定方式。每次都重新测了手写原生，未混入上表。下表按原生、Sinex
+            和仅模板的顺序列出 P95。
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="微信补充实验">
+            <table id="experiments"></table>
+          </div>
+          <p class="note">
+            最后一行只支持固定顺序的只读文本，不能用于交互页面。缩短字段后，Sinex
+            的增量与原生一样小，回调延迟仍然更高。不同实验发生在不同时间，不能直接把差值归因于编译方式。
+          </p>
+          <button id="raw-experiments" class="download">下载补充样本 ↓</button>
+        </details>
+      </section>
+
+      <section id="evidence">
+        <div class="kicker">终点截图 · 第一轮</div>
+        <h2>核对画面和滚动位置</h2>
+        <p id="geometry"></p>
+        <div class="shots" id="shots"></div>
+        <h3 class="mini-heading">滚动中途能看见正确的行吗？</h3>
+        <p id="motion-overview"></p>
+        <div class="toolbar">
+          <output id="motion-position" for="motion-step"></output>
+          <div id="motion-mode" class="group" role="group" aria-label="抽帧顺序"></div>
+        </div>
+        <input type="range" id="motion-step" min="1" max="328" value="165" aria-label="目标滚动步数" />
+        <p class="note">
+          拖动查看每个应用最接近目标步数的原图。采样并不同步，图下注明实际位置。抽帧会影响运行速度，这两个批次独立于计时实验。
+        </p>
+        <div class="shots" id="motion-shots"></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="途中截图的内容核验">
+          <table id="motion-stats"></table>
+        </div>
+        <p class="note">
+          每一步移动 32 dp。根据第一张完整卡片的序号和纵坐标反推步数，逐行检查卡片位置、标题和右侧
+          ID。排除系统栏、与裁剪边界相接的卡片和到达终点后的重复截图。抽样无法排除两次截图之间的空白或丢帧。
+        </p>
+        <details id="motion-interrupted">
+          <summary>另一次反向检查停在了首屏</summary>
+          <p id="motion-interrupted-text"></p>
+          <div class="shots pair" id="motion-stalled"></div>
+        </details>
+        <button class="download" id="raw-motion">下载两批逐图检查记录和未完成记录 ↓</button>
+        <h3 class="mini-heading">Android 点击测试 · 第一轮结束后</h3>
+        <p>
+          每种应用已执行 36 次点击。首格共改变 36 次，其他 23 格各改变 18 次。点击可查看未裁切原图。
+        </p>
+        <div class="shots" id="grid-shots"></div>
+        <h3 class="mini-heading">抖音开发者工具 · 计时结束后</h3>
+        <p id="mini-geometry"></p>
+        <div class="shots pair" id="mini-shots"></div>
+        <h3 class="mini-heading">微信行模板与手写原生 · 第 70,297 至 70,304 行</h3>
+        <p class="note" id="wechat-template-diff"></p>
+        <div class="shots pair" id="wechat-template-shots"></div>
+        <h3 class="mini-heading">抖音行模板与手写原生 · 同一位置</h3>
+        <p class="note" id="douyin-template-diff"></p>
+        <div class="shots pair" id="douyin-template-shots"></div>
+        <h3 class="mini-heading">抖音十万行列表 · 从第 70,297 行开始</h3>
+        <p id="deep-diff" class="note"></p>
+        <div class="shots pair" id="deep-shots"></div>
+        <details id="first-list">
+          <summary>查看抖音首屏列表和原生对照</summary>
+          <p id="first-diff"></p>
+          <div class="shots pair" id="first-shots"></div>
+        </details>
+        <details id="rows-completion">
+          <summary>查看抖音第二批 rows 与原生的完成页</summary>
+          <p id="rows-geometry"></p>
+          <div class="shots pair" id="rows-shots"></div>
+        </details>
+      </section>
+
+      <section id="method">
+        <div class="kicker">测试边界</div>
+        <h2>这些数字能说明什么</h2>
+        <div class="notes" id="notes"></div>
+      </section>
+    </main>
+    <dialog id="zoom">
+      <div class="toolbar">
+        <strong id="caption"></strong>
+        <div class="controls">
+          <a id="original" download>保存 PNG ↓</a><button id="close" aria-label="关闭原图">关闭</button>
+        </div>
+      </div>
+      <img id="picture" alt="" />
+    </dialog>
+    <script type="application/json" id="source">
+      __DATA__
+    </script>
+    <script>
+      /* PEER_JS */
+    </script>
+  </body>
+</html>

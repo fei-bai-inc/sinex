@@ -1,0 +1,195 @@
+{
+  "app": {
+    "bytes": 204869,
+    "sha256": "e23388766636b93501d0b7197786f70d7707c8c26159a4528c80e728f44d0022"
+  },
+  "native": {
+    "macos/Sinex Studio.app/Contents/MacOS/Sinex": {
+      "bytes": 6271184,
+      "sha256": "9151d24cea1aabb77eabb0f3d10c8d1f2b7ec67feafb75368e793aae33369e65"
+    },
+    "ios/App.app/App": {
+      "bytes": 9265424,
+      "sha256": "82163a3fd624f225ba9d8799205a4fb50546a0d92c1b9068c91ca3bea2290377"
+    },
+    "ios/App-device.app/App": {
+      "bytes": 9194008,
+      "sha256": "57842525262c2ead4ada415a9483ded3ea3cf41461ea400577f39855ad12c3a0"
+    },
+    "linux/sinex-host": {
+      "bytes": 9600512,
+      "sha256": "6dc619618c8848c8126ffe4c2b0c1a7640bc1334186334e5b967a65094d5902c"
+    },
+    "windows/sinex-host.exe": {
+      "bytes": 8714752,
+      "sha256": "12c6a7ca7cef1c2a2e19c8797c748bd22d7ab69b59eecfe8b495fbdf6b59b00c"
+    },
+    "android/Sinex-debug.apk": {
+      "bytes": 9769624,
+      "sha256": "0895f85dd1e609bf3d4f2f17b6fb81d353c3b2567ae394e62a9c6f4b8e5ccc71"
+    },
+    "android/Sinex-release-unsigned.apk": {
+      "bytes": 9754848,
+      "sha256": "e1287a639fc20a3ad2ff124206af5be410323efeb7a7e2142a0c3258709c38fd"
+    }
+  },
+  "mini": {
+    "wechat": {
+      "script": {
+        "bytes": 210592,
+        "sha256": "7db870221d4dd2f9394050dde173aa6b8410e00ebadc666e33d35d6a1ae2fb16"
+      },
+      "uncompressedBytes": 1597085,
+      "paletteShared": {
+        "bytes": 179079,
+        "sha256": "463e032bbbc3645bcb83bf2faa05af4714f299aa5b6818d2c6a0433b85ea30cc"
+      },
+      "deviceProbe": {
+        "bytes": 205238,
+        "sha256": "3f45acaccebd438aa2528a40bbdef94f787ca5f9ba91fe7b9aa56ce8d5236340"
+      },
+      "stride": {
+        "bytes": 233106,
+        "sha256": "7fcd73e66b7622d62b33c150608268d7283cea0de683b7769a6a72df66be5e58"
+      }
+    },
+    "douyin": {
+      "script": {
+        "bytes": 210592,
+        "sha256": "c01f76fcb52b0845648a759e7fab221ccdd7c36923e65e18979292cec0e08511"
+      },
+      "uncompressedBytes": 1597084,
+      "paletteShared": {
+        "bytes": 179079,
+        "sha256": "aeebc708f8ced48730c3e06b9a034f4698701ed9b2ecf674c8b1789a6c8dca4e"
+      },
+      "deviceProbe": {
+        "bytes": 205238,
+        "sha256": "f7727405e00f1a0c3111876b2cdc34ae30aef11ca65c6278b91930d05b53525f"
+      },
+      "stride": {
+        "bytes": 233106,
+        "sha256": "1f44cd2f395a557ed10b8c5d8c2779ea5465c336cb4c288ce59f7f2be4d7d315"
+      }
+    },
+    "alipay": {
+      "script": {
+        "bytes": 210590,
+        "sha256": "67ffe3a1f20e2ce6ed4ffe157899a75389ecca2d5d3c7e84d3efeb416497abe6"
+      },
+      "uncompressedBytes": 1596971,
+      "paletteShared": {
+        "bytes": 179069,
+        "sha256": "175afc3f6ef0ede7e99e43542584870e1aa04b2445371d738f873f3a4debc81f"
+      },
+      "deviceProbe": {
+        "bytes": 205236,
+        "sha256": "07fd5c5383d25a102b4f21131dfc2d5c64bc5effa1e65d156d388dd99347fd72"
+      },
+      "stride": {
+        "bytes": 233104,
+        "sha256": "84badba7b605be5ea15392b102bbd9f0d656155a1a0aa20cb56ab89760fc0af0"
+      }
+    },
+    "baidu": {
+      "script": {
+        "bytes": 210593,
+        "sha256": "9fc7562dd550f0f28284e6a124e1fc489d5eacbbb92ac23a178f93dafa040f53"
+      },
+      "uncompressedBytes": 1596980,
+      "paletteShared": {
+        "bytes": 179080,
+        "sha256": "1a5e586f73c808f54ce8850ba391658b8da14a7465724481a53e60b37d5d494c"
+      },
+      "deviceProbe": {
+        "bytes": 205239,
+        "sha256": "c99c4c25288bbf56d68bf929fd405a92a389f431ba92c0104f8a482898e12086"
+      },
+      "stride": {
+        "bytes": 233106,
+        "sha256": "4f28a08c4b6706fa7c9a04f8554dd1829d0ad8d343192d773cc55d5ccc22e60c"
+      }
+    },
+    "kuaishou": {
+      "script": {
+        "bytes": 210594,
+        "sha256": "4645d6b8c85968afca735306ea04cf9f61603b7633a7ce48429a015c168ec5a2"
+      },
+      "uncompressedBytes": 1596983,
+      "paletteShared": {
+        "bytes": 179081,
+        "sha256": "68822ee4e610e2a13ed9981f5f627c439208e68cafe29817056fe63aa77e93e0"
+      },
+      "deviceProbe": {
+        "bytes": 205240,
+        "sha256": "fc09d91cf562a55591b9ae8b539100583071a08e057b7a71c0545002d29c7af3"
+      },
+      "stride": {
+        "bytes": 233110,
+        "sha256": "418c967c8f2b5251f12c378e814d6971d5cd11a74ab6290e8e1f9d679a533242"
+      }
+    }
+  },
+  "web": {
+    "app.html": {
+      "bytes": 688,
+      "sha256": "386b7331dff0381c01b393a08c137d8746638f835486f05e4fb7797fcafec882"
+    },
+    "canvas.html": {
+      "bytes": 1119,
+      "sha256": "2eab11ebaee06d51df25beac4847b59b0f0e60848110b151b7b5161de8ff93fe"
+    },
+    "index.html": {
+      "bytes": 756,
+      "sha256": "e441bf76f65739223dcc9d7ef10c22f67854290dc93d5aa0fd1e00f692787ce7"
+    },
+    "sw.js": {
+      "bytes": 1484,
+      "sha256": "3a84c42ff374b082c5b6fd0554d48514246cc5615f0764b6197635c780fec6ca"
+    },
+    "manifest.webmanifest": {
+      "bytes": 244,
+      "sha256": "c32de670336bf07adb6527f4b2ca4c8d612293e571fb15651cf510656d4f8c1f"
+    },
+    "sinex-fallback.woff2": {
+      "bytes": 969796,
+      "sha256": "69311c483d7b4482c456c3b98f910b01889634a65c4feae0c1bf515be7d2898f"
+    },
+    "sinex-fonts.css": {
+      "bytes": 77124,
+      "sha256": "76bcb6c5e64ae731c5908ee9b1a9318d72af9de474af770bd9c137330b232580"
+    }
+  },
+  "snapshots": [
+    390,
+    960
+  ],
+  "panel": {
+    "bytes": 209097,
+    "sha256": "b7dddc8b29588cdafa271a4658d53e40cb54610a5d68b7383dde3207b824e43d"
+  },
+  "stride": {
+    "bundles": {
+      "macos": {
+        "bytes": 227378,
+        "sha256": "e9bf52c53ea24a4ad076aba6a7674f453ee247a32be263e31b89d4abf648a2ea"
+      },
+      "ios": {
+        "bytes": 227376,
+        "sha256": "495bf4b57d4539472f859b3bc7c01f51d8d91f5f3df239437e5f3bdda5f847e8"
+      },
+      "android": {
+        "bytes": 227380,
+        "sha256": "00611aed8069d05a271bbf87d76b05a2a86cfffd1fa623b89ed9ead8866dbfa0"
+      }
+    },
+    "android": {
+      "bytes": 7643781,
+      "sha256": "9ab3bc16211169d5bbef03377bbaaba95e010c07d381e64088ddaba466b0f829"
+    },
+    "web": {
+      "bytes": 576,
+      "sha256": "9b110de3c11cbe786b87f28dce23755fc933b826e55209cd64a336a7d01143a9"
+    }
+  }
+}

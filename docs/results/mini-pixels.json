@@ -1,0 +1,380 @@
+{
+  "wechat/studio-first": {
+    "hostSHA256": "1f0e4fadaf66a5449ef72f7e5b4696a264ceac07075a7f2b7b6affc3bd7cf9a6",
+    "webSHA256": "a522853834b73f6ebd21e96c8cf4b4829275481adb55734687b5220c2511cc74",
+    "deltaSHA256": "95436d221669406c2cb21b13e944429b576fd293a57bb45c8b50cd9b2c96d785",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 340425,
+    "over2": 98738,
+    "over16": 30555,
+    "over32": 18298,
+    "over64": 8391,
+    "meanChannel": 1.8482
+  },
+  "wechat/studio-zh": {
+    "hostSHA256": "2e691acb91732d97b62ac1415502b3d65f02ad35e3ec2b4a4f9ddc5f64fc3746",
+    "webSHA256": "f9d72b5f9faece787fa60d63138061484c6e37cc99995c30d742d59d36810ee5",
+    "deltaSHA256": "bca899a1fa9b1b0b0b53d27309a794580bc22023b41759eaa7ffcefffe7a406f",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 348177,
+    "over2": 88890,
+    "over16": 22700,
+    "over32": 15685,
+    "over64": 9926,
+    "meanChannel": 1.8132
+  },
+  "wechat/studio-dark": {
+    "hostSHA256": "70dda489e7574568527040dd8e5b29bbe53521e0079730414d97475e3e163545",
+    "webSHA256": "dedcb4ae8743fe694dcc78aab5343700af568ecf482263309c5e37f75f3223c6",
+    "deltaSHA256": "e794c42bf689ec751d119eee67b58117a949aee399cd7db6fb1cabec2d04bfbd",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 25413,
+    "over2": 120438,
+    "over16": 24445,
+    "over32": 15070,
+    "over64": 9607,
+    "meanChannel": 2.1603
+  },
+  "wechat/studio-edit": {
+    "hostSHA256": "6f17f8cbf07ef8c93f5760defb7f9ff9e0777e5a475dee89f2de4e003f3d460e",
+    "webSHA256": "78fbd3d60938a2c056d2fa257c139cca3f54e84d89dd6af2ee9cc63cae2004e0",
+    "deltaSHA256": "f157c7f1fbac289159a6697f1ed23f7d790ea3d9060d2bbe63cf90c08f7b854a",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 334963,
+    "over2": 101110,
+    "over16": 28141,
+    "over32": 20274,
+    "over64": 13892,
+    "meanChannel": 2.3692
+  },
+  "wechat/studio-wrap": {
+    "hostSHA256": "8c1c6fe3980b37c12dfebb3ef380b78532239c5f5ac02611ce582a6cb8f3aa3e",
+    "webSHA256": "84f353d5b4075630565072f8d9d3f234b97b5d4655259eb91ca474ccb71dda78",
+    "deltaSHA256": "f83e6f91bf0be644d846379175c5ce34a8b8f5939995313da47daf837cdd9914",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 397865,
+    "over2": 108588,
+    "over16": 21982,
+    "over32": 14907,
+    "over64": 9386,
+    "meanChannel": 1.767
+  },
+  "wechat/studio-list": {
+    "hostSHA256": "ba44711fe12f6520e62e8f1528dd3358d2ba575259311df4abae76003fedca7f",
+    "webSHA256": "a47421e951ae1d5228168c2d85f18815e1057992bb1daca96a24b3ce917ae9f6",
+    "deltaSHA256": "c4b23826071ad999f50137043fdcbd3ed26f3aa09cc251027acbcc71defd5196",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 613232,
+    "over2": 90519,
+    "over16": 22400,
+    "over32": 17713,
+    "over64": 11301,
+    "meanChannel": 1.9113
+  },
+  "douyin/studio-first": {
+    "hostSHA256": "c5aaa74b6092c8faacc86b0fb08b4c0208d341f385a31fc43af2d6e84c55d61f",
+    "webSHA256": "7ab9c1415aea41bdbf69b03b26675119f1fbd4e5d83e8f187ad13412022eb8b6",
+    "deltaSHA256": "67d2fd63af4b92aa89cca03630a5d19b011f6e1e1516430da8c176dbf3456a72",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 407129,
+    "over2": 60839,
+    "over16": 37611,
+    "over32": 27605,
+    "over64": 12457,
+    "meanChannel": 1.9903
+  },
+  "douyin/studio-zh": {
+    "hostSHA256": "7416c42942ba268dc9198311a14c58847b57531de87d8d35f063d4fc4f3678ff",
+    "webSHA256": "e820886d89a62f40a497d840d8d9301486da52db0f19ae0f79b1c9dda391e4dd",
+    "deltaSHA256": "80b760453138198795cba074a3280c91e7b05a115edff9e4ca15d8dfada13078",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 411407,
+    "over2": 57165,
+    "over16": 35407,
+    "over32": 26273,
+    "over64": 12209,
+    "meanChannel": 1.9201
+  },
+  "douyin/studio-dark": {
+    "hostSHA256": "e5faa95f2a448c0fd848b260f34997e573e561bcd3f14bd76bad8d4856e739a5",
+    "webSHA256": "03568d4f2aa08a589e4ff3c74c9ee2fc9b2c424034ada05a7314cf9d0c74319c",
+    "deltaSHA256": "814288731723fb8fd75b735bd285758412c1d331399a15b467275b736b94bbd0",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 411432,
+    "over2": 63526,
+    "over16": 36779,
+    "over32": 27280,
+    "over64": 12948,
+    "meanChannel": 2.0363
+  },
+  "douyin/studio-edit": {
+    "hostSHA256": "77c7e929ac533c2fbc8b13703a8059b4d098d7cf1e1a035a285f9348747022e9",
+    "webSHA256": "356fec749aba6ab4c9b25061fce28f092299da0ff929178a4b4d4218c7cafc16",
+    "deltaSHA256": "22d65af693b504a53dd910f76fe613d676ccd4539bf27bccc1e1101771802ed5",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 405991,
+    "over2": 63088,
+    "over16": 41715,
+    "over32": 32182,
+    "over64": 17162,
+    "meanChannel": 2.5674
+  },
+  "douyin/studio-wrap": {
+    "hostSHA256": "e32503a21915ee446569166150c86575ec08bf03cf0344796fc077b01a658cc0",
+    "webSHA256": "59250742f524e8ed662fc2a99953a9101c80e05c4c3258e2fc875a395af8e26a",
+    "deltaSHA256": "64764dc6b08c16e2b2c8045adcf47fe62bdd90d6925c5e2acbad110170ff0111",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 476286,
+    "over2": 74294,
+    "over16": 47590,
+    "over32": 34574,
+    "over64": 15282,
+    "meanChannel": 2.4989
+  },
+  "douyin/studio-list": {
+    "hostSHA256": "a47f28759ba16c046d29d5ddeb8f29f01c355fc163f5b7b5cad023ec70bf29fb",
+    "webSHA256": "dc244f4d5460fa738bac44831fe4df283ce07fa3b86ff9e4f5ac52d46931f89d",
+    "deltaSHA256": "206ecc7e577c8a33bbc9ab6898600b2e234e3a1f2ea912369b0b9bdf15f2bfb2",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 709234,
+    "over2": 77235,
+    "over16": 38369,
+    "over32": 28297,
+    "over64": 13676,
+    "meanChannel": 2.1843
+  },
+  "wechat/stride-home": {
+    "hostSHA256": "82df6b2f8ab3005a551f778d1a37262f9894b2423db61178df69b31df7929d34",
+    "webSHA256": "1305e090f250263a659c10626f201cea71a8886d54951bd725a1445edca17c31",
+    "deltaSHA256": "7f351db1c3e7adca20cafbf12f6a1e0d83ab09d60f1fe011a728f4c00d9b02bc",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 418379,
+    "over2": 113519,
+    "over16": 34673,
+    "over32": 17853,
+    "over64": 6226,
+    "meanChannel": 1.9091
+  },
+  "wechat/stride-units": {
+    "hostSHA256": "a8147f8d816c7979237667a7eaec265ff183933b99165bcc5f940a57182be1b4",
+    "webSHA256": "01f559aacbf2034220cdd91c57a8ccf5e2b946e8772773561c2d1927f7e5496e",
+    "deltaSHA256": "41bb056f0c56970535f01d3d67b30f4bcb971bc75440ce28aeda2309e1813651",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 419476,
+    "over2": 100020,
+    "over16": 14621,
+    "over32": 9119,
+    "over64": 6033,
+    "meanChannel": 1.3815
+  },
+  "wechat/stride-filter": {
+    "hostSHA256": "0d7944683b47f8476954f34c8e4fa23554f21c1bcd51b9e9688e40c8902ee50b",
+    "webSHA256": "65bd29ddca27e8ac28a53338c3dcd938c73eb3ffc281f547781c0888d019c5ed",
+    "deltaSHA256": "3996d470a72b2d917203a0637fd92ae3a0a26f94876ab6e2fd15d12b408cbb65",
+    "viewport": [
+      390,
+      719
+    ],
+    "scale": 1.94,
+    "webWidth": 757,
+    "webHeight": 1395,
+    "width": 756,
+    "height": 1394,
+    "pixels": 1053864,
+    "exact": 419039,
+    "over2": 105132,
+    "over16": 20097,
+    "over32": 13904,
+    "over64": 10638,
+    "meanChannel": 2.0006
+  },
+  "douyin/stride-home": {
+    "hostSHA256": "7edad5c748f7cb938e8fc8a71d92b175e7edc2a456332b684113f29d94c6f10d",
+    "webSHA256": "f7b059a61f21a29e79f0a3d67833c693613433eba4225f65ffe9ea86d34a31dd",
+    "deltaSHA256": "ae1381d00bb6387b9e09685d8ef00c1601611ecba8630b3a6576015426d8f7e1",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 430554,
+    "over2": 76254,
+    "over16": 38303,
+    "over32": 27380,
+    "over64": 11325,
+    "meanChannel": 2.1675
+  },
+  "douyin/stride-units": {
+    "hostSHA256": "3aeec106d77f0a88854f396a8cc328102de48cbce638c9c2c4838e3fe276ecb1",
+    "webSHA256": "5024d0ae67203e7247c55dd319efe45c8077a4541f4f1e3bf828d720526c4e19",
+    "deltaSHA256": "cbc167e95961a3e977a401d81f3a4bdfc6aedc676a58deb6fbccb898c7455669",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 431078,
+    "over2": 75569,
+    "over16": 37725,
+    "over32": 26935,
+    "over64": 11328,
+    "meanChannel": 2.1474
+  },
+  "douyin/stride-filter": {
+    "hostSHA256": "0efaf953ace62f86843bb400f04711d51105be4f78028ef5ea7b02c5b621a12c",
+    "webSHA256": "febe58b5ad4e5a1cab2aba8b03dbff2191406d1cbc39aa441cab0896fea8434e",
+    "deltaSHA256": "9037594ae01ec590df52d5a4f806d360f10dfd8064c58cfcffab2b8155ed43c9",
+    "viewport": [
+      393,
+      707
+    ],
+    "scale": 2,
+    "webWidth": 786,
+    "webHeight": 1414,
+    "width": 786,
+    "height": 1414,
+    "pixels": 1111404,
+    "exact": 430728,
+    "over2": 77586,
+    "over16": 45170,
+    "over32": 32934,
+    "over64": 16944,
+    "meanChannel": 2.8892
+  }
+}

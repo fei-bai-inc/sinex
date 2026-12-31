@@ -1,0 +1,78 @@
+{
+  "cpu": "Apple M2 Max",
+  "date": "2026-12-29T17:33:29.390Z",
+  "reports": [
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "variant": "react-dom",
+      "layout": false,
+      "p50us": 10.6,
+      "p95us": 11.8,
+      "updates": 25000
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "variant": "sinex/web",
+      "layout": false,
+      "p50us": 8.8,
+      "p95us": 9.4,
+      "updates": 25000
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "variant": "react-dom",
+      "layout": true,
+      "p50us": 21.6,
+      "p95us": 27,
+      "updates": 25000
+    },
+    {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "variant": "sinex/web",
+      "layout": true,
+      "p50us": 20.6,
+      "p95us": 27,
+      "updates": 25000
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "variant": "react-dom",
+      "layout": false,
+      "p50us": 10,
+      "p95us": 12,
+      "updates": 25000
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "variant": "sinex/web",
+      "layout": false,
+      "p50us": 8,
+      "p95us": 10,
+      "updates": 25000
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "variant": "react-dom",
+      "layout": true,
+      "p50us": 26,
+      "p95us": 28,
+      "updates": 25000
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "variant": "sinex/web",
+      "layout": true,
+      "p50us": 26,
+      "p95us": 26,
+      "updates": 25000
+    }
+  ]
+}

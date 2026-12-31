@@ -1,0 +1,37 @@
+{
+  "immediate": {
+    "sha256": "47be5031bf58c523d6678356c5c4c00bf421121da03ab4ca7f01453bae5bc813",
+    "files": {
+      "META-INF/com/android/build/gradle/app-metadata.properties": "d4ac79cd8ad9ba3ea7cf060de45cda4da89d9340e11be21193e0100e18aae8fb",
+      "META-INF/version-control-info.textproto": "38d377afa76b6364e5bf551cf4ffec1a881a46102a0047f523fbf148e0df6928",
+      "classes.dex": "2f8baf5ca43ac72aba4d9f1b0e40d8f023c5710d8472aeb3199a80b003eca28c",
+      "lib/arm64-v8a/libsinex.so": "c2e0bd513015b07cc0195edbef6fa2a1b15c27952f092f1fda1cd9e50702e042",
+      "assets/Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "assets/NotoEmoji-OFL.txt": "299351f5d03faa73716367eba26f6a2a55ebc5e546b96edfd0f0c7a201e28f56",
+      "assets/app.js": "c4fd868cf33c0f0627a0cb8ef9a06e11cb421dda27cf27c9306a1110ee466bf8",
+      "assets/sinex.id": "796455d0dd895f8e2d5fd8cab0d042ca594d08051c734991930206793aa29f72",
+      "AndroidManifest.xml": "f5e45df677fe892cccc4b6371c55d17e2824007f898eedc3a5e7f32f859ba584",
+      "res/CF.xml": "de6d60494c378ffbf56731ca63a0f25d1cd0808d005a2a0bd78caf4c6e4747c3",
+      "resources.arsc": "07a2f857ca5587a57e7e089323c9c953eee5587df30273e926277b1908630852"
+    }
+  },
+  "batched": {
+    "sha256": "f573dd8300ae8ec27b4cb10718b3fc12382968afd07706a24a48143d85e1dc95",
+    "files": {
+      "META-INF/com/android/build/gradle/app-metadata.properties": "d4ac79cd8ad9ba3ea7cf060de45cda4da89d9340e11be21193e0100e18aae8fb",
+      "META-INF/version-control-info.textproto": "38d377afa76b6364e5bf551cf4ffec1a881a46102a0047f523fbf148e0df6928",
+      "classes.dex": "2f8baf5ca43ac72aba4d9f1b0e40d8f023c5710d8472aeb3199a80b003eca28c",
+      "lib/arm64-v8a/libsinex.so": "24af12b27fc2154012dd3cd9c567fc53d1dc5da163090db5fee7235f974a4901",
+      "assets/Manrope-OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "assets/NotoEmoji-OFL.txt": "299351f5d03faa73716367eba26f6a2a55ebc5e546b96edfd0f0c7a201e28f56",
+      "assets/app.js": "c4fd868cf33c0f0627a0cb8ef9a06e11cb421dda27cf27c9306a1110ee466bf8",
+      "assets/sinex.id": "796455d0dd895f8e2d5fd8cab0d042ca594d08051c734991930206793aa29f72",
+      "AndroidManifest.xml": "f5e45df677fe892cccc4b6371c55d17e2824007f898eedc3a5e7f32f859ba584",
+      "res/CF.xml": "de6d60494c378ffbf56731ca63a0f25d1cd0808d005a2a0bd78caf4c6e4747c3",
+      "resources.arsc": "07a2f857ca5587a57e7e089323c9c953eee5587df30273e926277b1908630852"
+    }
+  },
+  "differences": [
+    "lib/arm64-v8a/libsinex.so"
+  ]
+}

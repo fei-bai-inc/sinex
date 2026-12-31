@@ -1,0 +1,13 @@
+{
+  "name": "@sinex/react-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "sinex": "0.1.0"
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "scenario": "counter",
+    "burst": 1,
+    "compared": 128,
+    "direct": {
+      "patches": 128,
+      "maxOutstanding": 1,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    },
+    "coalesce": {
+      "patches": 128,
+      "maxOutstanding": 1,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    }
+  },
+  {
+    "scenario": "counter",
+    "burst": 2,
+    "compared": 64,
+    "direct": {
+      "patches": 128,
+      "maxOutstanding": 2,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    },
+    "coalesce": {
+      "patches": 128,
+      "maxOutstanding": 1,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    }
+  },
+  {
+    "scenario": "counter",
+    "burst": 4,
+    "compared": 32,
+    "direct": {
+      "patches": 128,
+      "maxOutstanding": 4,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    },
+    "coalesce": {
+      "patches": 64,
+      "maxOutstanding": 1,
+      "totalBytes": 1290,
+      "maxBytes": 21
+    }
+  },
+  {
+    "scenario": "counter",
+    "burst": 8,
+    "compared": 16,
+    "direct": {
+      "patches": 128,
+      "maxOutstanding": 8,
+      "totalBytes": 2580,
+      "maxBytes": 21
+    },
+    "coalesce": {
+      "patches": 32,
+      "maxOutstanding": 1,
+      "totalBytes": 644,
+      "maxBytes": 21
+    }
+  },
+  {
+    "scenario": "scroll",
+    "burst": 1,
+    "compared": 64,
+    "direct": {
+      "patches": 64,
+      "maxOutstanding": 1,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    },
+    "coalesce": {
+      "patches": 64,
+      "maxOutstanding": 1,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    }
+  },
+  {
+    "scenario": "scroll",
+    "burst": 2,
+    "compared": 32,
+    "direct": {
+      "patches": 64,
+      "maxOutstanding": 2,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    },
+    "coalesce": {
+      "patches": 64,
+      "maxOutstanding": 1,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    }
+  },
+  {
+    "scenario": "scroll",
+    "burst": 4,
+    "compared": 16,
+    "direct": {
+      "patches": 64,
+      "maxOutstanding": 4,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    },
+    "coalesce": {
+      "patches": 32,
+      "maxOutstanding": 1,
+      "totalBytes": 145388,
+      "maxBytes": 6542
+    }
+  },
+  {
+    "scenario": "scroll",
+    "burst": 8,
+    "compared": 8,
+    "direct": {
+      "patches": 64,
+      "maxOutstanding": 8,
+      "totalBytes": 167168,
+      "maxBytes": 2636
+    },
+    "coalesce": {
+      "patches": 16,
+      "maxOutstanding": 1,
+      "totalBytes": 74247,
+      "maxBytes": 6728
+    }
+  }
+]

@@ -1,0 +1,50 @@
+.list-viewport {
+  height: 416px;
+  position: relative;
+  overflow: hidden;
+  background: #f5f7fb;
+}
+.list-origin {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.list-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 14px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 21px;
+  font-synthesis: none;
+  color: #141b2a;
+}
+.record-title,
+.record-code {
+  flex: 1;
+  overflow: hidden;
+  white-space: pre;
+}
+.record-title {
+  font-weight: 700;
+}
+.record-code {
+  text-align: right;
+  color: #606d83;
+}
+.metrics .measure {
+  line-height: 22px;
+}
+.tip {
+  margin: 2px 16px;
+}
+.heading {
+  padding-top: 7px;
+}
+.status {
+  padding-bottom: 5px;
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "target": "wechat",
+    "pages": [
+      "pages/home/index"
+    ],
+    "bytes": 1597085,
+    "scriptBytes": 210600,
+    "styleBytes": 1370506,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "douyin",
+    "pages": [
+      "pages/home/index"
+    ],
+    "bytes": 1597084,
+    "scriptBytes": 210600,
+    "styleBytes": 1370506,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "alipay",
+    "pages": [
+      "pages/home/index"
+    ],
+    "bytes": 1596971,
+    "scriptBytes": 210598,
+    "styleBytes": 1370506,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "baidu",
+    "pages": [
+      "pages/home/index"
+    ],
+    "bytes": 1596980,
+    "scriptBytes": 210601,
+    "styleBytes": 1370506,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  },
+  {
+    "target": "kuaishou",
+    "pages": [
+      "pages/home/index"
+    ],
+    "bytes": 1596983,
+    "scriptBytes": 210602,
+    "styleBytes": 1370506,
+    "checks": 0,
+    "probe": {
+      "steps": 11,
+      "peakNodes": 17,
+      "patchBytes": [
+        1679,
+        61,
+        490,
+        29,
+        82,
+        849,
+        751,
+        385,
+        713,
+        661
+      ]
+    }
+  }
+]

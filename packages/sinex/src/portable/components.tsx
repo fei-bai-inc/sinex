@@ -122,6 +122,26 @@ export function Row({
     style: { direction: 'row', align: 'center', ...style },
   })
 }
+
+// A parent can recreate every inline style for a one-row edit. Compare the
+// flat style by value, but always observe replacement handlers and removed keys.
+function sameLeaf<P extends { style?: Style }>(prev: P, next: P) {
+  const a = prev.style,
+    b = next.style
+  if (a !== b) {
+    if (!a || !b) return false
+    // An explicit undefined overrides a theme default. An absent key does not.
+    for (const k in a) {
+      const key = k as keyof Style
+      if (a[key] !== b[key] || !Object.hasOwn(b, key)) return false
+    }
+    for (const key in b) if (!Object.hasOwn(a, key)) return false
+  }
+  for (const key in prev) if (key !== 'style' && prev[key] !== next[key]) return false
+  for (const key in next) if (key !== 'style' && prev[key] !== next[key]) return false
+  return true
+}
+
 export interface ImageProps {
   /** Key in sinex.config.ts assets. */
   source: string
@@ -129,22 +149,19 @@ export interface ImageProps {
   label?: string
   style?: Style
 }
-export function Image({ source, fit = 'contain', label = '', style }: ImageProps): ReactElement {
+export const Image = memo<ImageProps>(function Image({ source, fit = 'contain', label = '', style }) {
   if (!/^[a-z][a-z0-9_-]{0,63}$/.test(source)) throw new TypeError('Expected a bundled asset id')
   return createElement('sx-image', { source, fit, label, style: { height: 96, ...style } })
-}
-export function Text({
-  children,
-  style,
-  ...props
-}: Omit<ViewProps, 'children'> & { children: string | number }): ReactElement {
+}, sameLeaf)
+type TextProps = Omit<ViewProps, 'children'> & { children: string | number }
+export const Text = memo<TextProps>(function Text({ children, style, ...props }) {
   const theme = useTheme()
   return createElement('sx-text', {
     ...props,
     text: String(children),
     style: { color: theme.foreground, ...style },
   })
-}
+}, sameLeaf)
 export interface TextInputProps {
   label: string
   value: string
@@ -157,7 +174,12 @@ export interface TextInputProps {
   onSubmitEditing?: (value: string) => void
 }
 /** Single-line controlled field. The input method owns composition and selection. */
-export function TextInput({ value, style, placeholder = '', ...props }: TextInputProps): ReactElement {
+export const TextInput = memo<TextInputProps>(function TextInput({
+  value,
+  style,
+  placeholder = '',
+  ...props
+}) {
   const theme = useTheme()
   if (!props.label?.trim()) throw new TypeError('TextInput requires an accessible label')
   if (typeof value !== 'string') throw new TypeError('TextInput value must be a string')
@@ -177,7 +199,7 @@ export function TextInput({ value, style, placeholder = '', ...props }: TextInpu
       ...style,
     },
   })
-}
+}, sameLeaf)
 export function Button({
   children,
   style,

@@ -37,6 +37,39 @@ function harness() {
   }
 }
 
+test('inline styles preserve theme defaults, controlled fields and new callbacks', async () => {
+  const { Image, TextInput, ThemeProvider, lightTheme } = await import('sinex')
+  const { surface, byLabel, nodes } = harness()
+  const calls = []
+  const first = (value) => calls.push(['first', value])
+  const latest = (value) => calls.push(['latest', value])
+  const render = (theme, change, style, fit) =>
+    surface.render(
+      h(
+        ThemeProvider,
+        { value: theme },
+        h(Text, { style: { ...style } }, 'title'),
+        h(Image, { label: 'mark', source: 'mark', style: { height: 20 }, fit }),
+        h(TextInput, { label: 'edit', value: 'A', style: { height: 40 }, onChangeText: change }),
+      ),
+    )
+  render(lightTheme, first, {}, 'cover')
+  const input = byLabel('edit').id
+  assert.equal(byLabel('title').ink, lightTheme.foreground)
+  render(lightTheme, latest, {}, 'cover')
+  assert.equal(surface.edit(input, 'B'), 'A')
+  assert.deepEqual(calls, [['latest', 'B']])
+  render(lightTheme, latest, { color: undefined }, undefined)
+  assert.equal(byLabel('title').ink, '#151923')
+  assert.equal(byLabel('mark').fit, 'contain')
+  render(lightTheme, latest, {}, undefined)
+  assert.equal(byLabel('title').ink, lightTheme.foreground)
+  render({ ...lightTheme, foreground: '#112233' }, latest, {}, undefined)
+  assert.equal(byLabel('title').ink, '#112233')
+  assert.equal(nodes.get(input).ink, '#112233')
+  surface.unmount()
+})
+
 test('hooks, context, effects and memo preserve identity across sparse transactions', () => {
   const Context = createContext(0)
   const { frames, surface, byLabel } = harness()

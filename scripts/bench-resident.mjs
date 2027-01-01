@@ -40,12 +40,15 @@ try {
       ),
     })
   }
+  const repeat = process.argv[3] === '--repeat'
+  const order = ['a', 'aa', 'b']
   for (let block = 0; block < 10; block++) {
     for (let cold = 0; cold < 3; cold++) {
       // Each member runs first once in every block. One full mutation sweep per member per block.
-      const order = ['a', 'aa', 'b']
       const offset = (cold + block) % 3
-      for (const version of [...order.slice(offset), ...order.slice(0, offset)]) {
+      const sequence = [...order.slice(offset), ...order.slice(0, offset)]
+      if (repeat) sequence.reverse()
+      for (const version of sequence) {
         const args = [join(temp, version[0] + '.cjs'), cold === 0 ? 'updates' : 'mount']
         const frames = JSON.parse(execFileSync(process.execPath, args, { encoding: 'utf8' }))
         runs.push({ block, cold, version, frames })
@@ -54,12 +57,13 @@ try {
   }
   const rows = runs[0].frames.map(({ op }) => {
     const row = { op }
-    const timings = {}
+    const samples = {}
     for (const version of ['a', 'aa', 'b']) {
       const frames = runs
         .filter((r) => r.version === version)
         .flatMap((r) => r.frames.filter((f) => f.op === op))
-      const ms = (timings[version] = frames.map((f) => f.ms))
+      samples[version] = frames
+      const ms = frames.map((f) => f.ms)
       row.samples = ms.length
       row[version + 'Ms'] = median(ms)
       row[version + 'WorstMs'] = Math.max(...ms)
@@ -68,20 +72,26 @@ try {
       row[version + 'CpuUs'] = median(frames.map((f) => f.cpuUs))
       row[version + 'RssMiB'] = median(frames.map((f) => f.rss)) / 1024 ** 2
     }
-    row.noise = quantile(
-      timings.a.map((v, i) => Math.abs(v - timings.aa[i]) / v),
-      0.95,
-    )
+    const noise = (key) =>
+      quantile(
+        samples.a.map((f, i) => Math.abs(f[key] - samples.aa[i][key]) / f[key]),
+        0.95,
+      )
+    row.noise = noise('ms')
+    row.cpuNoise = noise('cpuUs')
+    row.cpuRelative = row.bCpuUs / row.aCpuUs - 1
     row.relative = row.bMs / row.aMs - 1
     return row
   })
   const data = {
     reference: sha,
+    phase: repeat ? 'repeat' : 'first',
     machine: [process.platform, release(), cpus()[0].model, process.version],
     rows,
     runs,
   }
-  await writeFile(join(out, 'resident.json'), JSON.stringify(data, null, 2) + '\n')
+  const file = repeat ? 'resident-repeat.json' : 'resident.json'
+  await writeFile(join(out, file), JSON.stringify(data, null, 2) + '\n')
   console.table(
     rows.map(({ op, samples, aMs, aaMs, bMs, noise, relative, aPatch, bPatch }) => ({
       op,
@@ -93,6 +103,16 @@ try {
       relative,
       aPatch,
       bPatch,
+    })),
+  )
+  console.table(
+    rows.map(({ op, aCpuUs, aaCpuUs, bCpuUs, cpuNoise, cpuRelative }) => ({
+      op,
+      aCpuUs,
+      aaCpuUs,
+      bCpuUs,
+      cpuNoise,
+      cpuRelative,
     })),
   )
 } finally {

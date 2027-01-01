@@ -357,7 +357,7 @@ Sinex 自有代码采用 [MIT License](https://spdx.org/licenses/MIT.html)，SPD
 
 MIT 允许免费使用、复制、修改、合并、发布、分发、再许可和销售软件副本，也允许将这些权利授予接收者。所有副本或软件的实质性部分都须保留原版权声明和许可声明。软件按原样提供，无明示或默示担保，作者或版权持有人按许可原文免于承担相关索赔、损害或其他责任。应用自己的业务代码可另选许可。生成项目若包含 Sinex 模板或运行时的副本或实质性部分，分发时仍须保留相应声明。
 
-**版权行**采用 `Copyright (c) <year> <copyright holders>`。`<year>` 按作品实际首次发表年份填写，保留已有版权行。**版权持有人字段仍需项目所有者提供**，将其确认的个人或组织全名填入 `<copyright holders>`，不得从 GitHub 组织名、提交者或 npm 账号推定。正式发布前须填妥版权行。
+**版权行**写作 `Copyright (c) 2026 fei-bai-inc`。版权持有人为 `fei-bai-inc`。年份取自 Sinex 在该仓库首次公开发表的时间。GitHub 于 2026 年 12 月 31 日（UTC）记录了 `main` 分支的公开创建事件（ID `31935737894`），[初始提交 ddfaacf2](https://github.com/fei-bai-inc/sinex/commit/ddfaacf250808e15fafbe58dbf392a9c63fc3f39) 同日推送至 `main`，可核对[该次推送的构建记录](https://github.com/fei-bai-inc/sinex/actions/runs/52893523217)。保留已有版权声明。
 
 **仓库与 npm 包**以根目录 `LICENSE` 中的完整 MIT 英文原文为准，含版权行、授权条件和免责声明。发布时将同一全文分别放入 `packages/sinex/LICENSE` 和 `packages/cli/LICENSE`，两个包的 `package.json` 均设置 `"license": "MIT"`。如使用源码文件头，Sinex 自有文件写 `SPDX-License-Identifier: MIT`。本提案记录许可选择和发布要求，尚未写入许可文件或包元数据。
 

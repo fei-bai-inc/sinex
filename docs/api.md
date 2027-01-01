@@ -208,7 +208,7 @@ export function Language() {
 | storage.remove              | `{ key }`                           | 删除不存在的键也可成功。                                              |
 | page.push、page.replace     | `{ path, query? }`                  | 打开新页面或替换当前页面。目标宿主需实现 navigateTo 或 redirectTo。   |
 | page.back                   | `{ delta? }`                        | 返回上级，delta 是正整数，默认 1。宿主需实现 navigateBack。           |
-| page.prefetch                | `{ root }`                          | 预取指定分包。宿主需实现 loadSubpackage，支持时取消会中止下载。      |
+| page.prefetch               | `{ root }`                          | 预取指定分包。宿主需实现 loadSubpackage，支持时取消会中止下载。       |
 | clipboard.write、share.text | `{ text }`                          | Web 能力检测可用时调用，也可在其他宿主自行实现。                      |
 | haptics.tap                 | `{}`                                | Web 支持震动时调用。                                                  |
 
@@ -225,6 +225,8 @@ export function Language() {
 ### 单窗口路由、返回与恢复
 
 `sinex/navigation` 的 `createRouteStack` 为每次打开分配独立 `key`。把控制器传给 `<RouteStack stack={stack}>{entry => …}</RouteStack>`，一个原生窗口只挂一个活动的系统导航所有者。默认用 React Activity 保留隐藏页的组件状态，隐藏页退出绘制、命中和可访问树。`keepAlive={false}` 会卸载非活动页，需持久化的草稿放入 `entry.state`。用 `stack.open(entry.key, path, state, options)` 打开、替换或覆盖页面，`stack.update(entry.key, state)` 更新当前实例，`stack.back(entry.key, result)` 返回。过期实例的调用会被拒绝，切换时原 `stack.signal` 被取消。结果回调只在进程内保留，随该实例出栈清除。
+
+从检查点重建栈时先挂载栈顶。下面的页面在首次返回时按已校验的 `entry.state` 挂载，之前进程里的组件局部状态和回调不会重建。
 
 应用提供含账号和数据版本的 `scope`、安全首页 `initial`、校验状态和权限的 `accept`，可用 `beforeBack` 拦截未保存退出。保存 `stack.checkpoint()` 后用 `checkpoint` 选项恢复，任一项校验失败都会退回首页。Web 调用 `stack.bindHistory(window)`，卸载时 `stack.dispose()`。移动端配置 `nativeScheme: 'sinexwork'`，并提供 `origin: 'sinexwork://app'` 和 `resolve(path, query)`。路径必须是本地路径，查询参数只解码一次，重复键会被拒绝。私有 scheme 不验证调用方身份，解析时仍需检查权限和业务 ID。完整示例见[跨端工单](../tests/fixtures/Workflow.tsx)。
 

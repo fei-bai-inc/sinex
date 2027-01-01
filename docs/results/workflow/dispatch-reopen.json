@@ -1,0 +1,40 @@
+{
+  "revision": "4e2024d9ab31cebff42ffb8389089b91b63f95fd",
+  "inputs": {
+    "package-lock.json": "0576f473ca5a9075c76af97088ba6fecf6a5376f31e5836d5235a6499ab2c22e",
+    "scripts/test-complex.mjs": "c4db291e39176bb800e14e2bd56a18136f0cbb06c2b4b8322e8b1325369f34f7",
+    "scripts/test-orders.mjs": "eb61371964f660f6fd7ec542d39dc10c6325f733c2037496b6f2e15bab16b90c",
+    "tests/support/wx-compiler.mjs": "62b6c3ea8b416d87f8978e918aa5641326b8fe870c1bc220bd14d7967e5ade9b",
+    "scripts/complex/gates.mjs": "9e680e142baad33fa63b562180c3b4fd3b6a00a761a348f86bf8423c5adc1a9a",
+    "scripts/complex/packages.mjs": "e8f02e253404c10ce136bc52e580a305f92b88708bc8c2b9c350d25565cc9b37",
+    "scripts/complex/render.mjs": "6d43ba89ff5664c7f458401ac640029d7894966ba22f5ad592baf6c9879faa15",
+    "scripts/complex/sessions.mjs": "c800537c47e7fc9ef63e3b6de5b15cfa69f7a6eda5ae383628337ce399474ff8",
+    "scripts/complex/web.mjs": "8b987d63005fa0fdd583fa6dd88c21362ac6546d39131117d346be09e08f7a08",
+    "tests/complex/browser.jsx": "ddca52aa770e8d1456b2e823239a22df870b4c88f4cf4cc9294f974852e58844",
+    "tests/complex/nodes.mjs": "c4903e6a65684c08027760464f16d12b00e863e276b7c8bf76b3eb54f2abae03",
+    "tests/complex/gates.test.mjs": "655ac13bea431644f4d326329e5f37084c593fdef0444a79bc852e2734a32502"
+  },
+  "pr": "失败",
+  "releaseGate": "失败",
+  "exit": 1,
+  "results": [
+    {
+      "ids": [
+        "S1",
+        "S3",
+        "L1"
+      ],
+      "name": "chromium-dispatch-1.0-to-1.1",
+      "layer": "web",
+      "data": {
+        "command": "node scripts/test-orders.mjs --browser chromium --screens ./test-results/complex-H7u7Xp",
+        "stdout": "Sinex private diagnostics → ./test-results/orders-5ZCAl7/.sinex/releases/web/dev.sinex.orders-1.0.0-1-xS7cKu\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 24 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-fpJnBAc4.js   228.53 kB │ gzip: 72.36 kB │ map: 1,089.10 kB\n\n✓ built in 97ms\n\nSinex · web → ./test-results/orders-5ZCAl7/dist/web\nSinex private diagnostics → ./test-results/orders-5ZCAl7/.sinex/releases/web/dev.sinex.orders-1.1.0-2-8r2LKb\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 24 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-BBFVV3d5.js   228.54 kB │ gzip: 72.37 kB │ map: 1,089.12 kB\n\n✓ built in 82ms\n\nSinex · web → ./test-results/orders-5ZCAl7/dist/web\n",
+        "stderr": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\npage.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:63701/\", waiting until \"load\"\n\n    at ./scripts/test-orders.mjs:134:16 {\n  name: 'TimeoutError'\n}\n\nNode.js v26.11.1\n",
+        "exit": 1
+      },
+      "status": "失败",
+      "error": "AssertionError [ERR_ASSERTION]: chromium-dispatch-1.0-to-1.1 failed, see stdout and stderr\n\n1 !== 0\n\n    at file://./scripts/test-complex.mjs:138:14\n    at run (file://./scripts/test-complex.mjs:96:11)\n    at command (file://./scripts/test-complex.mjs:112:10)\n    at orderScreens (file://./scripts/complex/web.mjs:138:26)\n    at file://./scripts/test-complex.mjs:199:9",
+      "elapsedMs": 47143.423542
+    }
+  ]
+}

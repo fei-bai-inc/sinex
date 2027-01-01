@@ -282,9 +282,15 @@ fn compare_retained_and_repaint() {
                 assert_eq!(fast.stats.mesh_bytes, 0)
             }
             // Only the opaque root may extend behind any of the four insets.
-            for (y, row) in a.chunks_exact(WIDTH as usize * 4).enumerate() {
-                let filled =
-                    |bytes: &[u8]| bytes.chunks_exact(4).all(|p| p == [232, 235, 245, 255]);
+            let (rows, _) = a.as_chunks::<{ WIDTH as usize * 4 }>();
+            for (y, row) in rows.iter().enumerate() {
+                let filled = |bytes: &[u8]| {
+                    bytes
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .all(|p| *p == [232, 235, 245, 255])
+                };
                 if (43..529).contains(&y) {
                     assert!(filled(&row[..12 * 4]) && filled(&row[628 * 4..]));
                 } else {
@@ -295,8 +301,10 @@ fn compare_retained_and_repaint() {
             let mut different_pixels = 0_u32;
             let mut max_delta = 0_u8;
             let errors = a
-                .chunks_exact(4)
-                .zip(b.chunks_exact(4))
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(b.as_chunks::<4>().0)
                 .enumerate()
                 .filter_map(|(p, (x, y))| {
                     let n = x.iter().zip(y).map(|(u, v)| u.abs_diff(*v)).max().unwrap();

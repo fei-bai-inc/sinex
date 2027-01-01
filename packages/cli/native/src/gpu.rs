@@ -168,6 +168,7 @@ impl Gpu {
         size: PhysicalSize<u32>,
         custom_font: Option<ab_glyph::FontArc>,
         source: crate::images::Source,
+        fallback: bool,
     ) -> Result<Self, String> {
         let instance = wgpu::Instance::default();
         let surface = instance
@@ -177,7 +178,7 @@ impl Gpu {
             .request_adapter(&wgpu::RequestAdapterOptions {
                 compatible_surface: Some(&surface),
                 power_preference: wgpu::PowerPreference::LowPower,
-                ..Default::default()
+                force_fallback_adapter: fallback,
             })
             .await
             .ok_or("no compatible GPU adapter")?;
@@ -228,6 +229,7 @@ impl Gpu {
     }
 
     pub fn resize(&mut self, size: PhysicalSize<u32>) {
+        self.core.cached = None;
         if size.width == 0 || size.height == 0 {
             return;
         }
@@ -436,7 +438,7 @@ impl Graphics {
                 painter.rect(RectShape::stroke(
                     rect.expand(2.),
                     radius,
-                    Stroke::new(2., Color32::from_rgb(52, 95, 240)),
+                    Stroke::new(2.0_f32, Color32::from_rgb(52, 95, 240)),
                     epaint::StrokeKind::Outside,
                 ));
             }

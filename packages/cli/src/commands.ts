@@ -7,7 +7,7 @@ import { targets } from './index.js'
 import { readConfig } from './config.js'
 import { buildAssets, viteOptions } from './web.js'
 import { templates, command, doctor } from './native.js'
-
+import { prepareRelease } from './release.js'
 import { portable, validateTargets } from './portable.js'
 import { watchTarget } from './watch.js'
 
@@ -18,7 +18,8 @@ const help = `Sinex · React application toolkit
                                      --react-native installs the portable component subset.
   sinex dev [--host HOST] [--port N] React Fast Refresh server for web
   sinex dev <target>                 Rebuild mini-program, plugin or native bundle on change
-  sinex build [target] [--release]   Web output or a native build
+  sinex build [target] [--release]   Build with private diagnostics when --release is set
+  sinex build <native> --distribute  Release with external signing and packaging credentials
   sinex sync <target>                Compile a portable bundle without a native toolchain
   sinex verify [mini] [--json]       Check mini-program bundles and replay portable actions
   sinex probe [mini]                Build device test pages for setData timing and correctness
@@ -26,7 +27,7 @@ const help = `Sinex · React application toolkit
   sinex doctor                       Inspect the local toolchain
   sinex targets                      List built-in and project targets
 
-Targets: ${targets.join(', ')}. Default: web. Native builds are not signed for distribution.`
+Targets: ${targets.join(', ')}. Default: web. Distribution signing requires --distribute.`
 
 async function create(folder: string | undefined, local: boolean, reactNative: boolean) {
   if (!folder) throw new Error('Usage: sinex create <directory> [--local] [--react-native]')
@@ -104,6 +105,7 @@ export async function run(args: string[]) {
       host: { type: 'string' },
       port: { type: 'string' },
       release: { type: 'boolean' },
+      distribute: { type: 'boolean' },
       local: { type: 'boolean' },
       'react-native': { type: 'boolean' },
       json: { type: 'boolean' },
@@ -115,6 +117,7 @@ export async function run(args: string[]) {
     return console.log(JSON.parse(await readFile(join(templates, '../package.json'), 'utf8')).version)
   if (values.help || !action) return console.log(help)
   if (rest.length) throw new Error('Unexpected arguments: ' + rest.join(' '))
+  if (values.distribute && action !== 'build') throw new Error('Use --distribute with sinex build')
   if (values.json && action !== 'verify') throw new Error('Use --json with sinex verify')
   if (values['react-native'] && action !== 'create')
     throw new Error('Use --react-native with sinex create')
@@ -183,9 +186,11 @@ export async function run(args: string[]) {
     return
   }
   if (action === 'sync' && target === 'web') throw new Error('Use sinex build web')
+  const release = !!(values.release || values.distribute)
+  if (release) config.release = await prepareRelease(root, config, target, !!values.distribute)
   const result =
     target === 'web'
       ? await buildAssets(root, config, target)
-      : await portable(root, config, target, !!values.release, action === 'sync')
+      : await portable(root, config, target, release, action === 'sync')
   console.log('\nSinex · ' + target + ' → ' + result)
 }

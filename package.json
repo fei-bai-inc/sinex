@@ -17,6 +17,7 @@
     "check": "tsc -b && tsc --noEmit -p tests",
     "test": "npm run build:lib && node --test tests/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
+    "test:orders": "npm run build:lib && node scripts/test-orders.mjs",
     "test:dev": "npm run build:lib && node scripts/test-dev.mjs",
     "test:pack": "node scripts/test-pack.mjs",
     "package:local": "npm run build:lib && node scripts/package-local.mjs",

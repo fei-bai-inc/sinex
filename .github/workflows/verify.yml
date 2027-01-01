@@ -36,14 +36,59 @@ jobs:
       - run: npm run test:mini:scenes
       - run: npm run test:mini:visual
       - run: npm run test:mini:pixels
+
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:report
+
+  applications:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:dev
       - run: npm run test:restyle
       - run: npm run test:restyle:parity -- --web
       - run: npm run package:local
+      - uses: actions/checkout@v6
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .sinex/previous
+          persist-credentials: false
+      - if: github.event_name == 'pull_request'
+        run: npm ci --prefix .sinex/previous && echo "SINEX_PREVIOUS=$PWD/.sinex/previous" >> "$GITHUB_ENV"
       - run: npm run test:distribution
       - run: npm run test:network -- --web-only
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
+      - run: npm run test:orders
       - run: npm run test:parity -- --web
       - run: npm run test:parity -- --canvas
 
@@ -74,6 +119,18 @@ jobs:
         run: |
           xvfb-run -a -s "-screen 0 1200x900x24" npm run bench -- --no-build --compare
           xvfb-run -a -s "-screen 0 1200x900x24" npm run bench -- --no-build --jumps
+      - name: Verify a signed local Debian package and recover from worker faults
+        if: runner.os == 'Linux'
+        env:
+          SINEX_MAINTAINER: Sinex CI <ci@example.invalid>
+          SINEX_GPG_KEY: ci@example.invalid
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          gpg --batch --passphrase '' --quick-generate-key "$SINEX_MAINTAINER" ed25519 sign 1d
+          npm run sinex -- build linux --distribute
+          dpkg-deb -x examples/studio/dist/distribution/linux/*/*.deb "$RUNNER_TEMP/app"
+          xvfb-run -a node scripts/test-recovery.mjs "$RUNNER_TEMP/app/opt/dev.sinex.studio/sinex-host"
       - run: npm run test:network -- --native-only
       - if: runner.os == 'macOS'
         run: npm run test:pack -- --native
@@ -102,6 +159,18 @@ jobs:
       - run: rustup target add aarch64-linux-android
       - run: npm ci
       - run: npm run sinex -- build android --release
+      - name: Verify signed Android builds with a disposable key
+        env:
+          SINEX_KEY_ALIAS: smoke
+        run: |
+          export SINEX_KEYSTORE="$RUNNER_TEMP/smoke.jks"
+          export SINEX_STORE_PASSWORD="$(openssl rand -hex 24)"
+          export SINEX_KEY_PASSWORD="$SINEX_STORE_PASSWORD"
+          keytool -genkeypair -keystore "$SINEX_KEYSTORE" -alias smoke -keyalg RSA -dname CN=smoke -validity 1 -storepass:env SINEX_STORE_PASSWORD -keypass:env SINEX_KEY_PASSWORD
+          npm run sinex -- build android --distribute
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify examples/studio/dist/distribution/android/*/*.apk
+          SINEX_ANDROID_BUNDLE=1 npm run sinex -- build android --distribute
+          jarsigner -verify examples/studio/dist/distribution/android/*/*.aab | grep 'jar verified'
       - run: npm run test:network -- --build=android
 
   ios:
@@ -119,3 +188,15 @@ jobs:
       - run: npm run sinex -- build ios
       - run: npm run sinex -- build ios --release
       - run: npm run test:network -- --build=ios
+
+  release-gate:
+    needs: [react, applications, web, desktop, android, ios]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            test "$result" = success || exit 1
+          done

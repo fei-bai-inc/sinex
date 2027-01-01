@@ -1,4 +1,4 @@
-use crate::{scene::Frame, storage};
+use crate::{diagnostics::Fault, scene::Frame, storage};
 use rquickjs::{ArrayBuffer, CatchResultExt, Context, Function, Runtime};
 use std::path::PathBuf;
 use std::{
@@ -23,7 +23,7 @@ pub enum Input {
 pub fn start(
     script: Vec<u8>,
     data: Option<PathBuf>,
-    send: impl Fn(Result<Frame, String>) + Send + 'static,
+    send: impl Fn(Result<Frame, Fault>) + Send + 'static,
 ) -> Sender<Input> {
     let (tx, rx) = mpsc::channel();
     let events = tx.clone();
@@ -33,10 +33,14 @@ pub fn start(
         .spawn(move || {
             let start = Instant::now();
             let send = std::rc::Rc::new(send);
-            let runtime = Runtime::new().expect("QuickJS initialization failed");
+            let Ok(runtime) = Runtime::new() else {
+                return send(Err(Fault::Script(None)));
+            };
             runtime.set_max_stack_size(4 << 20);
             runtime.set_memory_limit(192 << 20);
-            let context = Context::full(&runtime).expect("JS context");
+            let Ok(context) = Context::full(&runtime) else {
+                return send(Err(Fault::Script(None)));
+            };
             context.with(|ctx| {
                 let result = (|| -> rquickjs::Result<()> {
                     let globals = ctx.globals();
@@ -47,7 +51,11 @@ pub fn start(
                     )?;
                     globals.set(
                         "__sxLog",
-                        Function::new(ctx.clone(), |s: String| eprintln!("Sinex JS: {s}"))?,
+                        Function::new(ctx.clone(), |s: String| {
+                            if crate::diagnostics::RELEASE.is_none() {
+                                eprintln!("Sinex JS: {s}")
+                            }
+                        })?,
                     )?;
                     let send = send.clone();
                     globals.set(
@@ -64,7 +72,7 @@ pub fn start(
                                             .ok_or("invalid packet length")
                                     })
                                     .and_then(Frame::decode);
-                                send(frame.map_err(str::to_owned));
+                                send(frame.map_err(|_| Fault::Frame));
                             },
                         )?,
                     )?;
@@ -108,7 +116,11 @@ pub fn start(
                 })()
                 .catch(&ctx);
                 if let Err(error) = result {
-                    send(Err(format!("{error:?}")))
+                    let stack = match error {
+                        rquickjs::CaughtError::Exception(e) => e.stack(),
+                        _ => None,
+                    };
+                    send(Err(Fault::script(stack.as_deref().unwrap_or_default())))
                 }
             })
         })
@@ -164,8 +176,8 @@ fn pump<'js>(
             continue;
         }
         tick.call::<_, ()>(())?;
-        if let Err(error) = ctx.drain_jobs() {
-            eprintln!("Sinex microtask: {error:?}");
+        if ctx.drain_jobs().is_err() {
+            Fault::Microtask.report("continue");
         }
         let delay: f64 = wait.call(())?;
         let mut input = if let Some(next) = backlog.pop_front() {

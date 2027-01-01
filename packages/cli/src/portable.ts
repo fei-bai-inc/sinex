@@ -17,6 +17,9 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
   return async (bootstrap: string, format: 'iife' | 'cjs' = 'iife', template?: MiniDataFormat) => {
     watch?.(entry)
     if (!existsSync(entry)) throw new Error('Missing portable app entry: ' + entry)
+    const archive = c.release?.dir
+    const multi = format === 'cjs' && template !== undefined
+    const file = multi ? 'sinex-pages.js' : 'app.js'
     const result = await build({
       absWorkingDir: root,
       stdin: {
@@ -25,6 +28,7 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
         loader: 'tsx',
       },
       write: false,
+      ...(archive ? { outfile: join(archive, file), sourcemap: 'external' as const } : {}),
       bundle: true,
       format,
       platform: 'neutral',
@@ -52,6 +56,7 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
         ...(template && !c.mini?.[name]?.rowTemplate ? { __sinex_static__: 'true' } : {}),
         'process.env.NODE_ENV': '"production"',
         'import.meta.env.SINEX_TARGET': JSON.stringify(name),
+        'import.meta.env.SINEX_RELEASE': JSON.stringify(c.release?.id ?? ''),
       },
     })
     for (const input of Object.keys(result.metafile.inputs)) {
@@ -60,6 +65,17 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
         throw new Error(
           'Portable targets cannot import react-dom. Use a web-only entry for DOM components.',
         )
+    }
+    if (archive) {
+      const map = result.outputFiles.find((f) => f.path.endsWith('.map'))!
+      const js = result.outputFiles.find((f) => f.path.endsWith('.js'))!
+      // Multi-page mini-programs prepend one generated marker line after bundling.
+      if (multi) {
+        const data = JSON.parse(map.text)
+        data.mappings = ';' + data.mappings
+        await writeFile(map.path, JSON.stringify(data))
+      } else await writeFile(map.path, map.contents)
+      return js.contents
     }
     return result.outputFiles[0]!.contents
   }
@@ -97,7 +113,9 @@ export async function portable(
 ) {
   if (!validateTargets(c).has(target) || target === 'web')
     throw new Error('Unknown portable target: ' + target)
-  const out = dev?.out ?? resolve(root, 'dist', target)
+  const out = c.release?.distribute
+    ? resolve(root, 'dist/distribution', target, c.release.id)
+    : (dev?.out ?? resolve(root, 'dist', target))
   if (dev)
     for (const file of [c.fallbackFont, c.fallbackFontLicense, ...Object.values(c.assets ?? {})])
       if (file) dev.watch(resolve(root, file))

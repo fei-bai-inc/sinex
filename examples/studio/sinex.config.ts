@@ -13,5 +13,6 @@ export default defineConfig({
   mini: env.SINEX_WECHAT_APPID ? { wechat: { project: { appid: env.SINEX_WECHAT_APPID } } } : undefined,
   vite: { build: { rollupOptions: { input: ['index.html', 'app.html', 'canvas.html'] } } },
   version: '0.1.0',
+  androidFormat: env.SINEX_ANDROID_BUNDLE === '1' ? 'aab' : 'apk',
   web: { offline: true, themeColor: '#f7f8fa' },
 })

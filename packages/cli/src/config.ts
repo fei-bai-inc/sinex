@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { loadConfigFromFile } from 'vite'
 import { fileURLToPath } from 'node:url'
 import type { SinexConfig } from './index.js'
+import type { Release } from './release.js'
 
 export function validate(config: SinexConfig) {
   if (
@@ -53,7 +54,13 @@ export function validate(config: SinexConfig) {
     throw new Error('web.base must be a local path like /demo/')
   const themeColor = config.web?.themeColor ?? '#ffffff'
   if (!/^#[a-f0-9]{6}$/i.test(themeColor)) throw new Error('Expected a six-digit hex web.themeColor')
-  return { ...config, version, buildNumber, web: { ...config.web, base, themeColor } }
+  return {
+    ...config,
+    version,
+    buildNumber,
+    web: { ...config.web, base, themeColor },
+    release: undefined as Release | undefined,
+  }
 }
 
 export type Config = ReturnType<typeof validate>

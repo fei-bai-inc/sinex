@@ -146,6 +146,8 @@ export interface SinexConfig {
   name: string
   version?: string
   buildNumber?: number
+  /** Signed Android output for build android --distribute. Defaults to apk. */
+  androidFormat?: 'apk' | 'aab'
   /** Link the optional native HTTP client. Adds the Android INTERNET permission. */
   nativeHttp?: boolean
   /** Shared React component with a default export. */

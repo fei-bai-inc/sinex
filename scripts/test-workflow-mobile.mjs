@@ -21,6 +21,10 @@ const config = validate({
 })
 const binary = await portable(work, config, target, false, false)
 if (target === 'ios') {
+  const simulator = process.env.SINEX_IOS_SIMULATOR
+  const installed = execFileSync('xcrun', ['simctl', 'listapps', simulator], { encoding: 'utf8' })
+  if (installed.includes(`"${config.id}" =`))
+    execFileSync('xcrun', ['simctl', 'uninstall', simulator, config.id])
   execFileSync(process.execPath, ['scripts/test-ios.mjs', '--workflow'], { stdio: 'inherit' })
 } else {
   const adb = (...args) =>
@@ -67,10 +71,12 @@ if (target === 'ios') {
     const link = 'sinexwork://app/order/42'
     launch(link)
     scene('Order 42')
+    const launchPid = shell('pidof', id).trim()
     launch(link)
     scene('Order 42')
     launch('sinexwork://app/order/43')
     scene('Order 43')
+    assert.equal(shell('pidof', id).trim(), launchPid)
     back()
     scene('Order 42')
     back()

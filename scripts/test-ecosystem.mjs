@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 import { chromium, webkit, expect } from '@playwright/test'
 
@@ -72,7 +72,9 @@ for (const host of ['portable', 'dom']) {
     alias: {
       react: resolve('node_modules/react'),
       'react-dom': resolve('node_modules/react-dom'),
-      ...(host === 'portable' ? { 'react-router': resolve('node_modules/react-router') } : {}),
+      ...(host === 'portable'
+        ? { 'react-router': fileURLToPath(import.meta.resolve('react-router')) }
+        : {}),
     },
   })
   bundles.set('/' + host + '.js', result.outputFiles[0].contents)
@@ -156,9 +158,9 @@ try {
   for (const engine of [chromium, webkit]) {
     const browser = await engine.launch()
     try {
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
-      page.setDefaultTimeout(4000)
       for (const probe of probes) {
+        const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+        page.setDefaultTimeout(4000)
         const row = {
           ...probe,
           engine: engine.name(),
@@ -176,7 +178,7 @@ try {
         } catch (error) {
           record(error)
         } finally {
-          page.off('pageerror', record)
+          await page.close()
         }
         results.push(row)
         console.log(

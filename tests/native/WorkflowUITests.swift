@@ -16,9 +16,10 @@ final class WorkflowUITests: XCTestCase {
         }
         app.open(first)
         visible("Order 42")
-        app.open(first)
+        // XCUIApplication.open launches a new process. Re-enter the running scene via Launch Services.
+        XCUIDevice.shared.system.open(first)
         visible("Order 42")
-        app.open(second)
+        XCUIDevice.shared.system.open(second)
         visible("Order 43")
         swipe(0.85)
         visible("Order 42")

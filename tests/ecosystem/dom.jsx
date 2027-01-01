@@ -9,6 +9,7 @@ import {
   createRouter,
   RouterProvider,
   createMemoryHistory,
+  useLocation as useTanStackLocation,
   useRouter,
 } from '@tanstack/react-router'
 import * as Location from 'react-location'
@@ -37,7 +38,8 @@ function RouterScreen() {
 }
 function TanStackScreen() {
   const router = useRouter()
-  return route(router.state.location.pathname, (to) => router.navigate({ to }))
+  const path = useTanStackLocation({ select: (location) => location.pathname })
+  return route(path, (to) => router.navigate({ to }))
 }
 function TanStack() {
   const [router] = useState(() => {

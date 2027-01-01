@@ -92,6 +92,10 @@ const layout = createIndexedRowLayout(100_000, (i) => ({
 
 `read(i)` 返回的 `{ offset, length }` 必须稳定且连续。第一行从 0 开始，行高包含分隔线，起点与终点各自舍入到 1/64 逻辑像素后仍需保留正高度。非空列表初始化仅读首尾行，按需校验访问到的位置，读取行高时检查与下一行是否连续。假设 read 为 O(1)，额外空间与初始化耗时均为 O(1)，按坐标查找为 O(log n)。不要原地修改索引，数据改变后创建新 layout。
 
+实际高度需要等图片或字体到达时，用 `createMeasuredRows(keys, estimate)` 建立带业务键的索引。键必须唯一。测量前用 `rows.anchor(y)` 记录列表内的键和行内偏移，调用 `rows.measure(key, height)` 校正后重新渲染 `layout={rows.layout}`，并把滚动位置恢复到 `rows.restore(anchor)`。校正和查找为 O(log n)。重排后用新键序列重建索引并传入原锚点。原键已删除时使用原位置上接替的行，越界时使用末行。
+
+在 `sinex/web` 中，`Row` 的直接子元素全部为 `WindowList` 且至少两列时，各列默认独立滚动，迟到的行高变化按原行号和行内偏移校正。`<Row sharedScroll>` 可显式共用文档滚动。传入 `offset` 或 `window` 的列表保留原滚动策略。其他宿主仍使用根滚动，可用 `window={{ first, height }}` 由应用按列传入首行和高度，只呈现放得下的完整行。
+
 ## 输入与段落
 
 ```tsx
@@ -204,6 +208,7 @@ export function Language() {
 | storage.remove              | `{ key }`                           | 删除不存在的键也可成功。                                              |
 | page.push、page.replace     | `{ path, query? }`                  | 打开新页面或替换当前页面。目标宿主需实现 navigateTo 或 redirectTo。   |
 | page.back                   | `{ delta? }`                        | 返回上级，delta 是正整数，默认 1。宿主需实现 navigateBack。           |
+| page.prefetch                | `{ root }`                          | 预取指定分包。宿主需实现 loadSubpackage，支持时取消会中止下载。      |
 | clipboard.write、share.text | `{ text }`                          | Web 能力检测可用时调用，也可在其他宿主自行实现。                      |
 | haptics.tap                 | `{}`                                | Web 支持震动时调用。                                                  |
 
@@ -214,6 +219,22 @@ export function Language() {
 每个宿主页面有独立的 React 根和运行时。在事件回调里调用 `runtime.invoke('page.push', { path: '/pages/color/index', query: { id: '2' } })`。路径以单个斜杠开头，路径段只接受英文字母、数字、下划线与连字符。query 的键和值以字符串传入，Sinex 将其逐个 URL 编码。接收端 `usePage().query` 保留宿主 onLoad 实际交付的值，避免对已经解码的数据重复处理。不要在页面参数中放入凭证。
 
 成功返回 null。宿主拒绝时调用会失败，页面卸载时尚未完成的调用可能收到 ABORTED。请先通过 `runtime.supports` 判断方法可用性。没有宿主页面栈的平台可以使用 `sinex/navigation` 的内存模式或 React Router。目标路径、页面类型和栈深度仍受各平台限制，普通跳转接口不包含切换 tabBar。可参考[支付宝文档](https://miniprogram.alipay.com/docs/miniprogram/mpdev/api_ui_route_navigateto)与[快手文档](https://open.kuaishou.com/docs/develop/api-next/basic/route/ks.navigateTo.html)。
+
+同一小程序 Runtime 在一次 `push`、`replace` 或 `back` 尚未确认时拒绝第二次跳转并返回 `BUSY`。拒绝、取消或确认后可以重新发起。预取不会改变当前页面。取消调用只能停止本地等待，已经交给宿主的导航仍可能完成。
+
+### 单窗口路由、返回与恢复
+
+`sinex/navigation` 的 `createRouteStack` 为每次打开分配独立 `key`。把控制器传给 `<RouteStack stack={stack}>{entry => …}</RouteStack>`，一个原生窗口只挂一个活动的系统导航所有者。默认用 React Activity 保留隐藏页的组件状态，隐藏页退出绘制、命中和可访问树。`keepAlive={false}` 会卸载非活动页，需持久化的草稿放入 `entry.state`。用 `stack.open(entry.key, path, state, options)` 打开、替换或覆盖页面，`stack.update(entry.key, state)` 更新当前实例，`stack.back(entry.key, result)` 返回。过期实例的调用会被拒绝，切换时原 `stack.signal` 被取消。结果回调只在进程内保留，随该实例出栈清除。
+
+应用提供含账号和数据版本的 `scope`、安全首页 `initial`、校验状态和权限的 `accept`，可用 `beforeBack` 拦截未保存退出。保存 `stack.checkpoint()` 后用 `checkpoint` 选项恢复，任一项校验失败都会退回首页。Web 调用 `stack.bindHistory(window)`，卸载时 `stack.dispose()`。移动端配置 `nativeScheme: 'sinexwork'`，并提供 `origin: 'sinexwork://app'` 和 `resolve(path, query)`。路径必须是本地路径，查询参数只解码一次，重复键会被拒绝。私有 scheme 不验证调用方身份，解析时仍需检查权限和业务 ID。完整示例见[跨端工单](../tests/fixtures/Workflow.tsx)。
+
+Android 接收启动 Intent 和 `onNewIntent`，返回键或系统返回手势先由输入法处理，栈已到根页时交回系统。iOS 接收 Scene URL，支持左缘完成手势和辅助功能退出。暂停或挂载前收到多个链接时保留最新一条。其他路由器可通过 `useSystemNavigation` 提供自己的 `link`、`back`、`canBack` 和 `subscribe`。
+
+### 分页和离线写入
+
+`createPager(async (cursor, signal) => ({ items, next }))` 的 `next()` 一次只读取一批，首次游标为 `undefined`，末批返回 `next: null`。先渲染首批并允许交互，再取下一批。并发读取共用一次请求，失败保留游标，`cancel()` 会使迟到的结果失效。`done` 表示已读到末尾。
+
+`createOutbox(runtime, storageKey, put)` 每个存储键由一个实例串行管理，先持久化一条 `{ id, body }` 再调 `put(id, body)`。用 `submit(id, body)` 提交，启动或重连后调用 `resume()`。写入待确认时拒绝不同的提交，最近一次成功记录留在本地以识别重复操作。应用必须使用稳定的业务 ID、校验服务器回读，并由服务器保证同一 ID 重送不会重复写入。存储限制包括 JSON 包装和确认标志。
 
 ### 请求和现有 React 库
 
@@ -244,7 +265,7 @@ export function Status() {
 
 原生端配置 `nativeHttp: true` 后链接 HTTP 客户端，支持 HTTPS，不跟随重定向。最多 4 个工作线程和 16 个排队请求，底层请求时限上限 120 秒。取消会停止 JS 等待并跳过尚未开始的请求。正在读写的网络连接可能继续至完成或超时。框架不提供全局 fetch、浏览器 Cookie 环境、文件上传或流式响应。
 
-`sinex/navigation` 提供 createNavigation 与 usePath。非浏览器环境自动使用内存栈，也可显式选择 memory。浏览器默认 hash。需要 React Router 的路径参数、返回和查询串时可使用 [MemoryRouter 示例](../tests/fixtures/Router.tsx)。CLI 按需注入 URL、URLSearchParams 和取消信号的局部绑定。路由不会接管系统返回手势，也不会把浏览器路由器转换成原生页面。
+`sinex/navigation` 另提供轻量的 `createNavigation` 与 `usePath`。非浏览器环境自动使用内存栈，也可显式选择 memory。浏览器默认 hash。连续两次 `push` 同一路径会产生两条历史记录。这套接口不自动接管系统返回。需要 React Router 的路径参数、返回和查询串时可使用 [MemoryRouter 示例](../tests/fixtures/Router.tsx)。CLI 按需注入 URL、URLSearchParams 和取消信号的局部绑定。
 
 ## 在测试中挂载
 

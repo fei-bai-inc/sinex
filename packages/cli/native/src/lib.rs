@@ -697,6 +697,9 @@ impl ApplicationHandler<Commit> for Host {
                 }
                 if let Key::Named(key) = event.logical_key {
                     match key {
+                        // Android also forwards the NDK key to the Activity's back dispatcher.
+                        // Only the latter knows whether the IME consumed this press.
+                        #[cfg(not(target_os = "android"))]
                         NamedKey::Escape | NamedKey::BrowserBack if !event.repeat => {
                             let _ = self.tx.send(Input::Back);
                         }

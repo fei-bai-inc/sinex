@@ -216,6 +216,10 @@ export default defineConfig({
 
 每个 `path` 必须在 pages 目录内，不带起始斜杠和文件扩展名，忽略大小写后不得重复。路径段允许英文字母、数字、连字符和下划线。entry 相对于项目根目录，默认复用 App。config 覆盖当前页的 JSON 配置。通用的 miniPages 后追加目标专属的 pages。
 
-单页面继续使用一份独立入口。多页面会生成共享的 `sinex-pages.js` CommonJS 模块，所有页面组件和 React 一起打包，另有一个全局字体样式文件。各页面保留独立的 JS 注册脚本、模板、样式和配置。每个页面实例拥有独立 Hooks 状态，模块级变量和外部 store 可以跨页面共享。涉及大量页面、分包、动态下发或不支持相对 require 的平台，请按[构建插件协议](architecture.md)自行拆分。当前多页面构建会在首次打开时加载共同模块的所有静态依赖。
+单页面使用独立入口。多页面按包生成 `sinex-pages.js`，页面入口按需初始化，React、渲染器和公共依赖共享，每个页面实例拥有独立 Hooks 状态。所有页面共用全局字体样式。各页面保留注册脚本、模板、样式和配置。模块丢失或注册脚本与模块版本不一致时，模板提供重新打开首页的入口。
+
+微信在所有附加页均有独立 `entry` 且位于 `pages/<目录>/…`、目录与首页不同、未指定 tabBar 或分包时，默认按首级目录分包。`mini.wechat.splitPages: false` 保持单包。若有共用 App 的页面，如上方示例，可在 `mini.wechat.pages` 的私有页面上显式设置 `subpackage: 'pages/color'`。显式指定后未分配的页面归主包。分包根不可嵌套或重叠。其他方言保留单包。
+
+`sinex verify wechat --json` 的 `packageBytes` 按 `main` 和分包根统计本地文件字节。用 `mini.wechat.packageBudgets` 对各包单独设限，`maxBytes` 仍限制整个输出目录。厂商实际计量须在对应客户端复核。分包源映射保存在私有发布目录的同名子目录，共享模块在 `sinex-shared` 下。
 
 [色谱示例](../examples/mini-pages/README.md)展示路由、参数与按宿主选择的剪贴板扩展。`.sinex` 和 `dist` 都是可重新生成的目录。将持久修改留在源代码或配置中。

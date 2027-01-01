@@ -23,6 +23,10 @@ The built-in mini-program dialects are `wechat`, `douyin`, `alipay`, `baidu` and
 
 Add `miniPages: [{ path: 'pages/detail/index', entry: 'src/Detail.tsx' }]` for host navigation. Multiple pages share a CommonJS runtime and one global font stylesheet. Platform suffixes on relative source imports and conditional package exports allow applications to select dependencies at build time.
 
+WeChat groups pages with private entries by directory when every additional page has its own entry outside the home directory and the app has no tab bar or declared packages. Set `mini.wechat.splitPages` to `false` for one bundle, or set `subpackage` on individual WeChat page entries. `mini.wechat.packageBudgets` limits local bytes by `main` and subpackage root. Verify the final size with the vendor tools.
+
+Set `nativeScheme` to register a private URL scheme on Android and iOS. Mount a navigation owner from `sinex/navigation` and validate incoming links in the application.
+
 Run `sinex verify` for all project mini-programs or `sinex verify wechat --json` for one dialect. Each check builds the app in a temporary directory and exercises a separate reference page. Configure `mini[platform].maxBytes` to enforce an output budget. Use `setDataMode: 'coalesce'` only when the host reliably invokes the setData completion callback. Static pages using the Chinese preset can opt into `miniFontSubset` when all required text is known at build time.
 
 Use `sinex probe wechat` to build an independent test page in `dist/_probe/wechat`, or `sinex probe` for every mini-program dialect. Open the project in the host and tap Run test. It checks 24 values after each update and prints a local SINEX_PROBE summary with render times, setData callback times and patch sizes. The callback is not a display timestamp. No timing data is uploaded.

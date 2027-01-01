@@ -235,7 +235,11 @@ fn pump<'js>(
             Input::Resume => (),
             Input::Reply(id, ok, data) => {
                 let reply: Function = ctx.globals().get("__sxReply")?;
-                reply.call::<_, ()>((id, ok, data))?;
+                // Option::None converts to undefined, but a missing preference is JS null.
+                match data {
+                    Some(value) => reply.call::<_, ()>((id, ok, value))?,
+                    None => reply.call::<_, ()>((id, ok, rquickjs::Null))?,
+                }
             }
             Input::Resize(w, h, dpr) => event.call::<_, ()>(("size", w, h, dpr))?,
             Input::Back => event.call::<_, ()>(("back",))?,

@@ -3,6 +3,7 @@ import {
   useContext,
   useLayoutEffect,
   useRef,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from 'react'
@@ -341,9 +342,14 @@ export function RouteStack<State, Result>({
 }) {
   useSystemNavigation(stack)
   const entries = useSyncExternalStore(stack.subscribe, stack.getSnapshot, stack.getSnapshot)
+  // After a cold restore the lower pages have state, but no mounted React trees to retain.
+  // Let the first visit mount them in order instead of racing a background Activity render.
+  const top = entries.length - 1
+  const [first, setFirst] = useState(top)
+  if (top < first) setFirst(top)
   return entries.map((entry, i) => {
-    const visible = i === entries.length - 1
-    return visible || keepAlive ? (
+    const visible = i === top
+    return visible || (keepAlive && i >= first) ? (
       <Activity key={entry.key} mode={visible ? 'visible' : 'hidden'}>
         <RouteLayer modal={entry.modal}>{children(entry)}</RouteLayer>
       </Activity>

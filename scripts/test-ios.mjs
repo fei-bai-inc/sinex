@@ -18,7 +18,7 @@ spec.name = 'SinexUITests'
 spec.targets.StudioUITests = {
   type: 'bundle.ui-testing',
   platform: 'iOS',
-  deploymentTarget: '16.0',
+  deploymentTarget: workflow ? '16.4' : '16.0',
   sources: ['StudioUITests.swift'],
   dependencies: [{ target: 'App' }],
   settings: {

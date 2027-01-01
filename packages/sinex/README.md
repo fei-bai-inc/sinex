@@ -27,6 +27,8 @@ For a host that provides a 2D drawing context, use `mountCanvas` from `sinex/can
 
 Use `WindowList` with `count` and `rowHeight` for fixed rows. For mixed heights, memoize `createRowLayout(count, index => height)` and pass it as `layout`. `Paragraph` shares line breaks across hosts and `TextInput` supports controlled single-line text. `useRuntime()` provides typed operations with cancellation and capability checks. New adapters can use `verifyAdapter` from `sinex/testing` to compare their retained scenes against a shared sequence of interactions.
 
+`createRouteStack` and `RouteStack` from `sinex/navigation` support keyed instances, scoped checkpoints, browser history and mobile system navigation. Supply application permission checks and a private link resolver. `createMeasuredRows` corrects estimated heights by key. Use `createPager` for cancellable cursor reads and `createOutbox` for one pending durable write per storage key. The server must enforce idempotency on the submitted business ID.
+
 ## License
 
 Sinex code uses the [MIT License](LICENSE). Dependencies retain their own terms. The bundled Manrope font is covered by the [SIL Open Font License 1.1](Manrope-OFL.txt).

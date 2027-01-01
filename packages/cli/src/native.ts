@@ -212,6 +212,16 @@ async function android(root: string, c: Config, out: string, dir: string, releas
   const lib = cargo(root, 'aarch64-linux-android', c)
   await cp(join(templates, 'android'), dir, { recursive: true })
   const main = join(dir, 'src/main')
+  if (c.nativeScheme) {
+    const path = join(main, 'AndroidManifest.xml')
+    const filter = `<intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="${c.nativeScheme}" />
+      </intent-filter>`
+    await writeFile(path, readFileSync(path, 'utf8').replace('</activity>', filter + '</activity>'))
+  }
   if (c.nativeHttp) {
     const path = join(main, 'AndroidManifest.xml')
     await writeFile(
@@ -311,6 +321,9 @@ async function ios(root: string, c: Config, out: string, dir: string, release: b
           path: 'Info.plist',
           properties: {
             CADisableMinimumFrameDurationOnPhone: true,
+            ...(c.nativeScheme
+              ? { CFBundleURLTypes: [{ CFBundleURLSchemes: [c.nativeScheme] }] }
+              : {}),
             UIApplicationSceneManifest: {
               UIApplicationSupportsMultipleScenes: false,
               UISceneConfigurations: {

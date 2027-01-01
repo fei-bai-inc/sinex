@@ -238,6 +238,8 @@ export type WindowListProps = (
 ) & {
   renderRow: (index: number) => ReactNode
   itemKey?: (index: number) => Key
+  /** A row-aligned viewport controlled independently of the host document. */
+  window?: { first: number; height: number }
   /** Override the automatically measured distance from the document top to the first row. */
   offset?: number
   blockSize?: number
@@ -249,9 +251,13 @@ export type WindowListProps = (
 export function WindowList(props: WindowListProps) {
   const { layout, renderRow, itemKey, offset, blockSize = 12 } = props
   const count = layout ? layout.count : props.count!
+  const controlled = props.window
   const rowHeight = layout ? 0 : props.rowHeight!
   const { viewport, getScroll, subscribeScroll } = useScreen()
   if (
+    (controlled &&
+      (!Number.isSafeInteger(controlled.first) || controlled.first < 0 ||
+        !Number.isFinite(controlled.height) || controlled.height <= 0)) ||
     !Number.isSafeInteger(count) ||
     count < 0 ||
     (layout
@@ -280,6 +286,7 @@ export function WindowList(props: WindowListProps) {
   const block = useSyncExternalStore(
     subscribeScroll,
     () => {
+      if (controlled) return 0
       const y = getScroll(),
         origin = offset ?? top.current
       if (last === 0) return 0
@@ -294,8 +301,27 @@ export function WindowList(props: WindowListProps) {
     },
     () => 0,
   )
+  if (controlled) {
+    const first = Math.min(count, controlled.first)
+    const rows = []
+    let y = 0
+    for (let i = first; i < count; i++) {
+      const height = layout ? layout.heightAt(i) : rowHeight
+      if (y + height > controlled.height) break
+      rows.push(<Slot key={itemKey?.(i) ?? i} rowHeight={height} index={i} renderRow={renderRow} />)
+      y += height
+    }
+    return <View style={{ height: controlled.height }}>{rows}</View>
+  }
   const first = Math.min(limit, block * blockSize)
-  const start = Math.max(0, first - guard)
+  // On shrink the host still reports the old offset until it applies this
+  // frame. Cover its clamped viewport immediately, even with zero overscan.
+  const start = Math.max(
+    0,
+    (layout && block === last && count
+      ? Math.min(first, layout.indexAt(Math.max(0, layout.height - viewport.height)))
+      : first) - guard,
+  )
   const end = layout
     ? block === last
       ? count

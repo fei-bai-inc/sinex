@@ -1,6 +1,5 @@
 import { createElement, type ComponentType } from 'react'
 import {
-  createFrameQueue,
   createSurface,
   type Adapter,
   type Surface,
@@ -9,12 +8,14 @@ import {
   type Viewport,
 } from './renderer.js'
 import {
+  SinexError,
   createRuntime,
   type ManagedRuntime,
   type OperationHandlers,
   type Runtime,
   type PageTarget,
 } from './runtime.js'
+import { miniDelivery, type MiniProjection } from './mini-delivery.js'
 import type { PageLocation } from './portable/protocol.js'
 import { css } from './portable/css.js'
 import { columns, type MiniTuple, type MiniDataFormat } from './mini-schema.js'
@@ -34,6 +35,8 @@ export interface MiniOptions {
   safeBottom?: boolean
   /** Enable only on hosts that reliably acknowledge setData after applying it. */
   setDataMode?: 'direct' | 'coalesce'
+  /** Report a rejected write or a patch that cannot be published atomically. */
+  onDeliveryError?(reason: unknown): void
   /** Must match the template. The default uses ordinary object properties. */
   dataFormat?: MiniDataFormat
   /** The CLI generates the shared stylesheet, and aliases identical text and labels. */
@@ -51,6 +54,9 @@ class StyleTable {
   private css: string[] = []
   private counts: number[] = []
   private free: number[] = []
+  snapshot(patch: Patch) {
+    for (let i = 0; i < this.css.length; i++) patch['styles[' + i + ']'] = this.css[i]
+  }
   release(i: number) {
     if (--this.counts[i]!) return
     this.lookup.delete(this.css[i]!)
@@ -134,7 +140,17 @@ export function miniAdapter(
   runtime?: Runtime,
   options: MiniOptions & { location?: PageLocation } = {},
 ): Adapter {
-  let slots = new Map<number, number>()
+  return {
+    platform,
+    runtime,
+    page: options.location,
+    ...miniDelivery(page, options, miniProjection(options)),
+  }
+}
+
+export function miniProjection(options: MiniOptions): MiniProjection {
+  const slots = new Map<number, number>()
+  let order: number[] = []
   const nodes = new Map<number, Row | MiniTuple>()
   let table = options.dataFormat === 'indexed' ? new StyleTable() : undefined
   const free: number[] = []
@@ -144,7 +160,7 @@ export function miniAdapter(
   let background: Paint | undefined
   let safeBar = 0
   let safePage = ''
-  function write(frame: Frame, complete?: () => void) {
+  function diff(frame: Frame) {
     const patch: Patch = {}
     const inset = frame.bottomInset ?? 0
     const extent = frame.contentHeight + inset
@@ -199,10 +215,18 @@ export function miniAdapter(
       if (compact) {
         free.length = 0
         highWater = frame.order.length
-        slots = new Map(frame.order.map((id, i) => [id, i]))
-        patch.nodes = frame.order.map((id) => nodes.get(id)!)
-      }
-      patch.order = frame.order.map((id) => slots.get(id)!)
+        slots.clear()
+        const dense = new Array<Row | MiniTuple>(highWater)
+        order = new Array<number>(highWater)
+        for (let i = 0; i < highWater; i++) {
+          const id = frame.order[i]!
+          slots.set(id, i)
+          dense[i] = nodes.get(id)!
+          order[i] = i
+        }
+        patch.nodes = dense
+      } else order = frame.order.map((id) => slots.get(id)!)
+      patch.order = order
     }
     // Keep native page scrolling and its coordinate system. The extra extent
     // lets the last line scroll above the system indicator, even on long lists.
@@ -224,18 +248,19 @@ export function miniAdapter(
       if (safeBar !== inset) patch.safeBar = safeBar = inset
       if (safePage !== style) patch.safePage = safePage = style
     }
-    if (!Object.keys(patch).length) complete?.()
-    else if (complete) page.setData(patch, complete)
-    else page.setData(patch)
+    return patch
   }
-  const queue = options.setDataMode === 'coalesce' ? createFrameQueue(write) : undefined
   return {
-    platform,
-    runtime,
-    page: options.location,
-    commit: queue ? queue.commit : write,
+    diff,
+    full() {
+      const all = new Array<Row | MiniTuple>(highWater)
+      for (const [id, slot] of slots) all[slot] = nodes.get(id)!
+      const patch: Patch = { nodes: all, order, height, safeBar, safePage }
+      table?.snapshot(patch)
+      return patch
+    },
     dispose() {
-      queue?.dispose()
+      order = []
       nodes.clear()
       slots.clear()
       background = undefined
@@ -316,9 +341,6 @@ function pageUrl(target: PageTarget) {
     .join('&')
   return target.path + (query ? '?' + query : '')
 }
-function pageCall(start: (callbacks: Completion) => void) {
-  return new Promise<null>((resolve, reject) => start({ success: () => resolve(null), fail: reject }))
-}
 
 export function miniRuntime(
   api: MiniAPI,
@@ -328,6 +350,29 @@ export function miniRuntime(
   methods?: OperationHandlers,
 ) {
   const options = storage === 'options'
+  let navigating = false
+  function pageCall(signal: import('./runtime.js').Cancellation, start: (callbacks: Completion) => void) {
+    if (navigating) throw new SinexError('BUSY', 'Page navigation already in progress')
+    navigating = true
+    return new Promise<null>((resolve, reject) => {
+      let active = true
+      function release() {
+        if (!active) return
+        active = navigating = false
+        signal.removeEventListener('abort', release)
+      }
+      signal.addEventListener('abort', release, { once: true })
+      try {
+        start({
+          success() { release(); resolve(null) },
+          fail(reason) { release(); reject(reason) },
+        })
+      } catch (error) {
+        release()
+        reject(error)
+      }
+    })
+  }
   return createRuntime(
     {
       platform,
@@ -365,13 +410,13 @@ export function miniRuntime(
     },
     {
       'page.push': api.navigateTo
-        ? (target) => pageCall((cb) => api.navigateTo!({ url: pageUrl(target), ...cb }))
+        ? (target, { signal }) => pageCall(signal, (cb) => api.navigateTo!({ url: pageUrl(target), ...cb }))
         : undefined,
       'page.replace': api.redirectTo
-        ? (target) => pageCall((cb) => api.redirectTo!({ url: pageUrl(target), ...cb }))
+        ? (target, { signal }) => pageCall(signal, (cb) => api.redirectTo!({ url: pageUrl(target), ...cb }))
         : undefined,
       'page.back': api.navigateBack
-        ? ({ delta = 1 }) => pageCall((cb) => api.navigateBack!({ delta, ...cb }))
+        ? ({ delta = 1 }, { signal }) => pageCall(signal, (cb) => api.navigateBack!({ delta, ...cb }))
         : undefined,
       ...methods,
     },
@@ -390,10 +435,16 @@ export function createMiniPage<API extends MiniAPI>(
   } = {},
 ) {
   if (runtime && options.extension) throw new Error('Use one runtime or a per-page extension')
+  // An event can outlive onUnload and target the very same Page object.
+  const identifiers = new WeakMap<MiniHost, { last: number }>()
   const instances = new WeakMap<
     MiniHost,
-    { surface: Surface; hooks?: MiniHooks; owned?: ManagedRuntime }
+    { surface: Surface; hidden: boolean; hooks?: MiniHooks; owned?: ManagedRuntime }
   >()
+  function active(page: MiniHost) {
+    const instance = instances.get(page)
+    return instance?.hidden ? undefined : instance?.surface
+  }
   function unload(page: MiniHost) {
     const instance = instances.get(page)
     if (!instance) return
@@ -420,11 +471,12 @@ export function createMiniPage<API extends MiniAPI>(
         ? undefined
         : miniRuntime(api, platform, options.storage, options.requestHeaders, hooks?.methods)
       try {
-        const app = createSurface(
-          ((typeof __sinex_static__ === 'undefined' && options.adapter) || miniAdapter)(
+        const nodeIds = identifiers.get(this) ?? { last: 0 }
+        identifiers.set(this, nodeIds)
+        const adapter = ((typeof __sinex_static__ === 'undefined' && options.adapter) || miniAdapter)(
             {
               setData: (patch, complete) => {
-                if (!instances.has(this)) return
+                if (instances.get(this)?.surface !== app) return
                 if (complete) this.setData(patch, complete)
                 else this.setData(patch)
               },
@@ -432,10 +484,12 @@ export function createMiniPage<API extends MiniAPI>(
             platform,
             runtime ?? owned,
             { ...options, location },
-          ),
+        )
+        const app: Surface = createSurface(
+          { ...adapter, nodeIds },
           miniViewport(info, info, options.safeBottom ?? false),
         )
-        instances.set(this, { surface: app, hooks, owned })
+        instances.set(this, { surface: app, hidden: false, hooks, owned })
         app.render(createElement(App))
       } catch (error) {
         if (instances.has(this)) unload(this)
@@ -447,31 +501,37 @@ export function createMiniPage<API extends MiniAPI>(
       }
     },
     onShow(this: MiniHost) {
-      instances.get(this)?.hooks?.onShow?.()
+      const instance = instances.get(this)
+      if (instance) {
+        instance.hidden = false
+        instance.hooks?.onShow?.()
+      }
     },
     onHide(this: MiniHost) {
-      instances.get(this)?.hooks?.onHide?.()
+      const instance = instances.get(this)
+      if (instance) {
+        instance.hidden = true
+        instance.hooks?.onHide?.()
+      }
     },
     onResize(this: MiniHost, event: { size?: { windowWidth: number; windowHeight: number } }) {
       const info = device()
       instances.get(this)?.surface.resize(miniViewport(info, event.size, options.safeBottom ?? false))
     },
     onPageScroll(this: MiniHost, event: { scrollTop: number }) {
-      instances.get(this)?.surface.scroll(event.scrollTop)
+      active(this)?.scroll(event.scrollTop)
     },
     tap(this: MiniHost, event: { currentTarget: { dataset: { id: number | string } } }) {
-      instances.get(this)?.surface.press(Number(event.currentTarget.dataset.id))
+      active(this)?.press(Number(event.currentTarget.dataset.id))
     },
     input(
       this: MiniHost,
       event: { currentTarget: { dataset: { id: number | string } }; detail: { value: string } },
     ) {
-      return instances
-        .get(this)
-        ?.surface.edit(Number(event.currentTarget.dataset.id), event.detail.value)
+      return active(this)?.edit(Number(event.currentTarget.dataset.id), event.detail.value)
     },
     submit(this: MiniHost, event: { currentTarget: { dataset: { id: number | string } } }) {
-      instances.get(this)?.surface.submit(Number(event.currentTarget.dataset.id))
+      active(this)?.submit(Number(event.currentTarget.dataset.id))
     },
     onUnload(this: MiniHost) {
       unload(this)

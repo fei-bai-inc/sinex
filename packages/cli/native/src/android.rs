@@ -172,3 +172,23 @@ unsafe fn java_string(env: *mut jni_sys::JNIEnv, value: jni_sys::jstring) -> Str
     }
     String::from_utf16_lossy(&units)
 }
+
+#[no_mangle]
+extern "system" fn Java_dev_sinex_MainActivity_systemBack(
+    _env: *mut jni_sys::JNIEnv,
+    _class: jni_sys::jclass,
+) -> jni_sys::jboolean {
+    crate::navigation::sinex_back() as jni_sys::jboolean
+}
+
+#[no_mangle]
+unsafe extern "system" fn Java_dev_sinex_MainActivity_openLink(
+    env: *mut jni_sys::JNIEnv,
+    _class: jni_sys::jclass,
+    url: jni_sys::jstring,
+) {
+    if !url.is_null() {
+        // SAFETY: the current JNI frame owns the String until this call returns.
+        crate::navigation::link(unsafe { java_string(env, url) });
+    }
+}

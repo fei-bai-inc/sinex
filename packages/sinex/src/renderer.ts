@@ -10,21 +10,6 @@ const noop = () => {}
 const no = () => false
 const nil = () => null
 const host = {}
-function remove(parent: Item, node: Item) {
-  const index = parent.children.indexOf(node)
-  if (index >= 0) {
-    parent.children.splice(index, 1)
-    node.parent = undefined
-  }
-  parent.invalidate()
-}
-function insert(parent: Item, node: Item, before?: Item) {
-  remove(parent, node)
-  node.parent = parent
-  const index = before ? parent.children.indexOf(before) : -1
-  if (index === -1) parent.children.push(node)
-  else parent.children.splice(index, 0, node)
-}
 function hidden(node: Item, value: boolean) {
   node.hidden = value
   node.parent?.invalidate()
@@ -75,16 +60,13 @@ const renderer = reconciler({
   },
   shouldSetTextContent: no,
   createTextInstance: (text: string, scene: Scene) => new Item(scene, 'sx-text', { text }),
-  appendInitialChild: (parent: Item, node: Item) => {
-    node.parent = parent
-    parent.children.push(node)
-  },
-  appendChild: insert,
-  appendChildToContainer: (scene: Scene, node: Item) => insert(scene.root, node),
-  insertBefore: insert,
-  insertInContainerBefore: (scene: Scene, node: Item, before: Item) => insert(scene.root, node, before),
-  removeChild: remove,
-  removeChildFromContainer: (scene: Scene, node: Item) => remove(scene.root, node),
+  appendInitialChild: (parent: Item, node: Item) => parent.insert(node),
+  appendChild: (parent: Item, node: Item) => parent.insert(node),
+  appendChildToContainer: (scene: Scene, node: Item) => scene.root.insert(node),
+  insertBefore: (parent: Item, node: Item, before: Item) => parent.insert(node, before),
+  insertInContainerBefore: (scene: Scene, node: Item, before: Item) => scene.root.insert(node, before),
+  removeChild: (_parent: Item, node: Item) => node.detach(),
+  removeChildFromContainer: (_scene: Scene, node: Item) => node.detach(),
   finalizeInitialChildren: no,
   commitMount: noop,
   detachDeletedInstance: noop,
@@ -95,8 +77,7 @@ const renderer = reconciler({
   commitUpdate: (node: Item, _type: string, _old: HostProps, next: HostProps) => node.update(next),
   commitTextUpdate: (node: Item, _old: string, text: string) => node.update({ text }),
   clearContainer(scene: Scene) {
-    scene.root.children.length = 0
-    scene.root.invalidate()
+    while (scene.root.first) scene.root.first.detach()
   },
   resetTextContent: noop,
   preparePortalMount: noop,

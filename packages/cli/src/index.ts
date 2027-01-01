@@ -32,6 +32,7 @@ export interface MiniProjectCheck {
   pages: readonly string[]
   /** Total file bytes including templates, fonts, assets and config. */
   bytes: number
+  packageBytes: Record<string, number>
   scriptBytes: number
   styleBytes: number
 }
@@ -40,6 +41,8 @@ export interface MiniPage {
   path: string
   /** Local module with a default React component. Reuse the main App if omitted. */
   entry?: string
+  /** WeChat subpackage root, e.g. pages/catalog for pages/catalog/item. */
+  subpackage?: string
   /** Host-specific page JSON fields. */
   config?: Record<string, unknown>
 }
@@ -52,6 +55,8 @@ export interface MiniSettings {
   fontSubset?: boolean | string
   /** Optional uncompressed local output budget for sinex verify. */
   maxBytes?: number
+  /** Local file bytes, keyed by 'main' or a generated subpackage root. */
+  packageBudgets?: Record<string, number>
   /** Add a check to any mini-program target, including built-in dialects. */
   verify?: (project: MiniProjectCheck) => void | Promise<void>
   /** Extra host pages included only on this platform. */
@@ -150,6 +155,8 @@ export interface SinexConfig {
   androidFormat?: 'apk' | 'aab'
   /** Link the optional native HTTP client. Adds the Android INTERNET permission. */
   nativeHttp?: boolean
+  /** Opt in to a private mobile URL scheme. Validate every route in the app. */
+  nativeScheme?: string
   /** Shared React component with a default export. */
   entry?: string
   /** Stable PNG identifiers shared by the browser, mini-programs and GPU hosts. */

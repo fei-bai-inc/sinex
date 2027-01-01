@@ -15,6 +15,8 @@ mod images;
 #[cfg(any(target_os = "android", target_os = "ios"))]
 mod mobile_fields;
 mod motion;
+#[cfg(any(target_os = "android", target_os = "ios", test))]
+mod navigation;
 mod profile;
 #[cfg(any(target_os = "android", test))]
 mod release_frame;
@@ -502,6 +504,8 @@ impl ApplicationHandler<Commit> for Host {
             access::attach(self.tx.clone(), &window);
         }
         self.resize();
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        navigation::attach(self.tx.clone());
         if self.profile.is_some() {
             println!("window_us={}", self.start.elapsed().as_micros())
         }
@@ -687,6 +691,9 @@ impl ApplicationHandler<Commit> for Host {
                 }
                 if let Key::Named(key) = event.logical_key {
                     match key {
+                        NamedKey::Escape | NamedKey::BrowserBack if !event.repeat => {
+                            let _ = self.tx.send(Input::Back);
+                        }
                         NamedKey::Tab => self.focus_next(),
                         NamedKey::Enter | NamedKey::Space => {
                             if let Some(id) = self.focus {
@@ -709,6 +716,8 @@ impl ApplicationHandler<Commit> for Host {
     fn exiting(&mut self, _: &ActiveEventLoop) {
         #[cfg(any(target_os = "ios", target_os = "android"))]
         access::detach();
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        navigation::detach();
         let _ = self.tx.send(Input::Close);
     }
 }

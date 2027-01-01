@@ -1,5 +1,6 @@
-import { miniAdapter } from './mini.js'
-import { createFrameQueue, type Frame, type Paint } from './renderer.js'
+import { miniProjection, type miniAdapter } from './mini.js'
+import { miniDelivery } from './mini-delivery.js'
+import type { Frame, Paint } from './renderer.js'
 import { css } from './portable/css.js'
 
 export type RowPart = 'view' | 'text'
@@ -32,13 +33,9 @@ export function withRowTemplate(parts: readonly RowPart[]): typeof miniAdapter {
     let previous = new Map<number, Paint>()
     let pattern: Field[] = []
     let rows: Values[] = []
-    let patch: Record<string, unknown> = {}
-    const rest = miniAdapter({ setData: (fields) => Object.assign(patch, fields) }, platform, runtime, {
-      ...options,
-      setDataMode: 'direct',
-    })
+    const rest = miniProjection(options)
 
-    function write(frame: Frame, done?: () => void) {
+    function diff(frame: Frame) {
       if (frame.order) order = frame.order
       for (const id of frame.removed) live.delete(id)
       for (const p of frame.changed) live.set(p.id, p)
@@ -108,8 +105,7 @@ export function withRowTemplate(parts: readonly RowPart[]): typeof miniAdapter {
       }
       const removed = [...previous.keys()].filter((id) => !retained.has(id))
       previous = retained
-      patch = {}
-      rest.commit({ ...frame, changed, removed, order: sameOrder ? undefined : prefix })
+      const patch = rest.diff({ ...frame, changed, removed, order: sameOrder ? undefined : prefix })
       if (
         pattern.length !== fields.length ||
         fields.some((v, i) => v.style !== pattern[i]!.style || v.dy !== pattern[i]!.dy)
@@ -126,27 +122,25 @@ export function withRowTemplate(parts: readonly RowPart[]): typeof miniAdapter {
         }
       }
       rows = records
-      if (!Object.keys(patch).length) done?.()
-      else if (done) page.setData(patch, done)
-      else page.setData(patch)
+      return patch
     }
 
-    const queue = options.setDataMode === 'coalesce' ? createFrameQueue(write) : undefined
     return {
       platform,
       runtime,
       page: options.location,
-      commit: queue ? queue.commit : write,
-      dispose() {
-        queue?.dispose()
-        rest.dispose?.()
-        live.clear()
-        previous.clear()
-        order = []
-        pattern = []
-        rows = []
-        patch = {}
-      },
+      ...miniDelivery(page, options, {
+        diff,
+        full: () => ({ ...rest.full(), rowFields: pattern, rowValues: rows }),
+        dispose() {
+          rest.dispose()
+          live.clear()
+          previous.clear()
+          order = []
+          pattern = []
+          rows = []
+        },
+      }),
     }
   }
 }

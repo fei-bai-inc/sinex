@@ -111,6 +111,8 @@ export interface Adapter {
   readonly page?: PageLocation
   /** Per-surface capabilities. Custom hosts can implement their own typed transport. */
   readonly runtime?: import('../runtime.js').Runtime
+  /** Preserve node identity boundaries when the host reuses a mount point. */
+  readonly nodeIds?: { last: number }
   commit(frame: Frame): void
   trace?(metrics: CommitMetrics): void
   dispose?(): void

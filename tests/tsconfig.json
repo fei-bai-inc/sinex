@@ -9,6 +9,8 @@
   "include": [
     "../playwright.config.ts",
     "../examples/restyle/src/env.d.ts",
+    "../examples/orders/*.mts",
+    "../examples/orders/*.tsx",
     "../packages/cli/templates/device-probe.tsx",
     "**/*.ts",
     "**/*.tsx"

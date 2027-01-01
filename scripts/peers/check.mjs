@@ -32,9 +32,12 @@ for (const engine of [chromium, webkit]) {
         if (/^https?:/.test(req.url())) errors.push(req.url())
       })
       await page.route(/^https?:/, (route) => route.abort())
-      await page.goto(url)
+      // The offline archive embeds all screenshots. Wait for the table, then
+      // decode the originals in the image checks below.
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 })
       const get = (id) => page.locator('#' + id)
       const rows = (id) => get(id).locator('tbody tr')
+      await rows('main').first().waitFor()
       const checkWidth = async () =>
         assert.equal(
           await page.evaluate(() => document.documentElement.scrollWidth),

@@ -13,4 +13,15 @@ android {
         versionCode sinexBuild.toInteger()
         versionName sinexVersion
     }
+    if (System.getenv('SINEX_SIGN_ANDROID') == '1') {
+        signingConfigs {
+            distribution {
+                storeFile file(System.getenv('SINEX_KEYSTORE'))
+                storePassword System.getenv('SINEX_STORE_PASSWORD')
+                keyAlias System.getenv('SINEX_KEY_ALIAS')
+                keyPassword System.getenv('SINEX_KEY_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.distribution
+    }
 }

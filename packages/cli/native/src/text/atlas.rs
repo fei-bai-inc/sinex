@@ -241,13 +241,10 @@ mod tests {
         assert_eq!(size[1], b.size.y as usize);
         let right = origin[0] + size[0];
         assert_eq!(pixels.len(), SIDE * size[1]);
-        assert!(pixels.chunks_exact(SIDE).all(|row| row[w..w + 2] == [0, 0]));
-        assert!(pixels
-            .chunks_exact(SIDE)
-            .any(|row| row[..w].iter().any(|b| *b > 0)));
-        assert!(pixels
-            .chunks_exact(SIDE)
-            .any(|row| row[w + 2..].iter().any(|b| *b > 0)));
+        let (rows, _) = pixels.as_chunks::<SIDE>();
+        assert!(rows.iter().all(|row| row[w..w + 2] == [0, 0]));
+        assert!(rows.iter().any(|row| row[..w].iter().any(|b| *b > 0)));
+        assert!(rows.iter().any(|row| row[w + 2..].iter().any(|b| *b > 0)));
         atlas.updates.clear();
         atlas.begin();
         let (cached, base) = atlas.get(&fonts, 0, glyph('A'), 24., 20.).unwrap();

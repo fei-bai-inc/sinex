@@ -33,7 +33,9 @@ fn decode(bytes: Vec<u8>) -> Option<ColorImage> {
         png::ColorType::Grayscale => Some(ColorImage::from_gray(size, pixels)),
         png::ColorType::GrayscaleAlpha => {
             let gray = pixels
-                .chunks_exact(2)
+                .as_chunks::<2>()
+                .0
+                .iter()
                 .map(|p| Color32::from_rgba_unmultiplied(p[0], p[0], p[0], p[1]))
                 .collect();
             Some(ColorImage { size, pixels: gray })

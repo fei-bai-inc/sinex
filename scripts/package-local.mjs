@@ -89,6 +89,7 @@ try {
     '.prettierrc.json',
     '.prettierignore',
     'README.md',
+    'LICENSE',
     'docs',
     'examples',
     'packages',
@@ -97,11 +98,17 @@ try {
     'package.json',
     'package-lock.json',
     'tsconfig.json',
+    'rust-toolchain.toml',
     'tsconfig.base.json',
     'playwright.config.ts',
   ])
     source(path)
   pack('source', temp, 'sinex')
+  const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
+  const workspace = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'))
+  const sdk = 'sinex-sdk-' + workspace.version + '-' + revision.slice(0, 12)
+  const kit = join(temp, sdk)
+  mkdirSync(kit)
   for (const project of ['starter', 'restyle']) {
     const name = 'sinex-' + project
     const starter = join(temp, name)
@@ -153,6 +160,25 @@ try {
       const pkg = lock.packages['node_modules/' + name]
       assert.match(pkg.resolved, /^file:vendor\/[a-z\d.-]+\.tgz$/)
       assert.ok(pkg.integrity)
+      if (!compat) {
+        const file = pkg.resolved.slice('file:vendor/'.length)
+        copyFileSync(join(starter, 'vendor', file), join(kit, file))
+      }
+    }
+    if (!compat) {
+      const packages = ['sinex', '@sinex/cli'].map((name) => {
+        const { version, resolved, integrity } = lock.packages['node_modules/' + name]
+        return { name, version, file: resolved.slice('file:vendor/'.length), integrity }
+      })
+      const dependencies = Object.entries(workspace.packages)
+        .filter(([path]) => path.startsWith('node_modules/'))
+        .map(([path, { version, license, integrity }]) => ({ path, version, license, integrity }))
+      const manifest = { revision, packages, dependencies }
+      writeFileSync(join(kit, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+      copyFileSync(join(root, 'LICENSE'), join(kit, 'LICENSE'))
+      copyFileSync(join(root, 'rust-toolchain.toml'), join(kit, 'rust-toolchain.toml'))
+      copyFileSync(join(root, 'packages/cli/native/Cargo.lock'), join(kit, 'Cargo.lock'))
+      pack(sdk.slice(6), temp, sdk)
     }
     const peer = lock.packages['node_modules/react-native']
     if (compat) {

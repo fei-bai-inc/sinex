@@ -110,7 +110,7 @@ mod tests {
             let Primitive::Mesh(mesh) = item.primitive else {
                 unreachable!()
             };
-            for quad in mesh.vertices.chunks_exact(4) {
+            for quad in mesh.vertices.as_chunks::<4>().0 {
                 order.push(quad[0].color.r() as usize)
             }
         }

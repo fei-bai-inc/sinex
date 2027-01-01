@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { readFile, readdir, writeFile } from 'node:fs/promises'
-import { resolve, sep } from 'node:path'
+import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { dirname, resolve, sep } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { build, defaultClientConditions, type InlineConfig } from 'vite'
 import { webAssets } from './assets.js'
@@ -48,10 +48,15 @@ export function viteOptions(root: string, c: Config, target: string): InlineConf
       webAssets(root, c),
       ...(custom.plugins ?? []),
     ],
-    define: { ...custom.define, 'import.meta.env.SINEX_TARGET': JSON.stringify(target) },
+    define: {
+      ...custom.define,
+      'import.meta.env.SINEX_TARGET': JSON.stringify(target),
+      'import.meta.env.SINEX_RELEASE': JSON.stringify(c.release?.id ?? ''),
+    },
     build: {
       target: ['chrome105', 'safari16', 'firefox109'],
       ...custom.build,
+      ...(c.release ? { sourcemap: 'hidden' as const } : {}),
       outDir: resolve(root, 'dist', target),
       emptyOutDir: true,
     },
@@ -62,6 +67,14 @@ export async function buildAssets(root: string, c: Config, target: string) {
   const options = viteOptions(root, c, target)
   await build(options)
   const output = options.build!.outDir!
+  if (c.release) {
+    for (const file of await readdir(output, { recursive: true })) {
+      if (!file.endsWith('.map')) continue
+      const dest = resolve(c.release.dir, file)
+      await mkdir(dirname(dest), { recursive: true })
+      await rename(resolve(output, file), dest)
+    }
+  }
   await licenses(root, c, output)
   if (target === 'web' && c.web.offline) await offline(c, output)
   return output

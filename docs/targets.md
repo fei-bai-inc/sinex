@@ -146,6 +146,30 @@ npm run sinex -- build android --release
 
 当前 ABI 为 arm64-v8a，minSdk 为 28，原生链接器最大页大小设为 16 KiB。生成工程放在 `.sinex/gpu/android`。应用使用 NativeActivity 和原生 Surface，Java 层负责窗口安全区、输入法和虚拟无障碍节点。默认模板没有网络权限。启用 `nativeHttp` 后才加入 INTERNET 权限和客户端。
 
+### 分发许可
+
+分发含有 Sinex 自有代码副本或实质性部分的应用时，随产品保留 [MIT 版权和许可声明](../LICENSE)。源码包、SDK 压缩包、两个 npm 包以及 `sinex create` 生成的项目均附带 `LICENSE`。打包最终应用时，请确认用户能在发行文件或应用内的许可页面查看这些声明。
+
+第三方 npm 和 Cargo 依赖分别适用上游条款。SDK 的 `manifest.json` 记录 npm 锁文件中的许可元数据，分发方还需按实际打包的依赖核对原始声明、许可全文和其他义务。
+
+字体单独遵循 SIL Open Font License 1.1。请按实际包含的字体保留 [Manrope](../packages/cli/templates/fonts/Manrope-OFL.txt)、[Noto Emoji](../packages/cli/templates/fonts/NotoEmoji-OFL.txt) 和 [Noto Sans SC](../packages/cli/templates/fonts/NotoSansSC-OFL.txt) 的原始声明。自定义字体需提供对应的 `fallbackFontLicense`，并确认嵌入和再分发权限。
+
+### 候选版本验收
+
+仓库通过 `rust-toolchain.toml` 固定 Rust 1.94.1、Clippy 和 rustfmt。周一的独立任务检查最新 stable。PR 的 `release-gate` 汇总应用、Web、桌面、移动构建与 React 检查，离线报告单独运行。由仓库管理员将 `release-gate` 设为 main 必需检查。以下命令在应用根目录运行，密钥由发布方在受控构建机注入，不要写入仓库、命令参数或公开产物。
+
+- `sinex build android --distribute` 读取 `SINEX_KEYSTORE`、`SINEX_KEY_ALIAS`、`SINEX_STORE_PASSWORD`、`SINEX_KEY_PASSWORD`。默认输出签名 APK，设置 `androidFormat: 'aab'` 输出签名 AAB。CI 使用临时密钥验签，商店升级必须沿用正确的发布身份。
+- `sinex build ios --distribute` 用 `SINEX_XCCONFIG` 指向包含 Team、签名方式和描述文件配置的 xcconfig，`SINEX_EXPORT_OPTIONS` 指向本地导出用的 ExportOptions.plist。生成私有 xcarchive，导出 IPA。需要与应用 ID 匹配的账号、证书和描述文件。
+- `sinex build macos --distribute` 读取钥匙串中的 `SINEX_APP_IDENTITY`、`SINEX_INSTALLER_IDENTITY` 和 `SINEX_NOTARY_PROFILE`。签署应用与 PKG，提交 Apple 公证，装订并验证票据。此命令会将 PKG 发给 Apple。
+- `sinex build windows --distribute` 需要 Windows SDK SignTool、Inno Setup 6 的 `iscc`、证书库指纹 `SINEX_CERT_SHA1` 和 RFC 3161 地址 `SINEX_TIMESTAMP_URL`。应用和安装程序均使用 SHA-256 签名并验签。
+- `sinex build linux --distribute` 在 Debian x64 或 arm64 主机上用 `dpkg-deb` 制包，用 `SINEX_GPG_KEY` 指定的密钥生成并验证独立 `.asc` 签名。`SINEX_MAINTAINER` 为维护人和邮箱。安装前用可信公钥核对签名。
+
+只分发 CLI 最后打印的安装产物，Linux 同时提供签名。`--distribute` 在 `dist/distribution/<目标>/<构建标识>/` 生成独立候选版本。`--release` 可单独用于无发行凭据的构建。两者都把版本、构建号和唯一后缀组成的标识注入 `import.meta.env.SINEX_RELEASE`，并将源码映射和符号保存在 `.sinex/releases/<目标>/<构建标识>/`。只将此目录备份到限制访问的符号库。Web 映射按资源路径存放，原生用 `app.js.map`。小程序单页用 `app.js.map`，多页用 `sinex-pages.js.map`。JS 行列转为零基后传给 Node `SourceMap.findEntry`。原生崩溃报告按模块标识和地址用 dSYM、PDB 或未剥离 ELF 解析。保留相同标识的安装包和源码提交。
+
+原生宿主的 `sinex::set_error_hook` 接收脱敏 JSON。缺省输出到标准错误，事件只含平台、版本标识、故障类型、动作和可用的脚本行列。GPU 初始化失败尝试一次备用适配器。首帧提交后的终止性脚本错误最多重启一次工作线程，清空交互状态，不重放写入。启动错误、帧损坏、内存耗尽和再次失败停止运行。Rust panic 仍终止进程，依赖系统崩溃报告。遇到重复故障应暂停渠道放量，恢复上一版 Web 资源或用原签名和递增构建号重发上一版应用，保留用户数据。
+
+首发候选为 Web。`npm run test:orders` 使用 Playwright 自带的 Chromium、WebKit 和 390 × 844 视口，检查两个示例版本的存储迁移、断网重载、弱网写入、去重、键盘焦点、语义树和重新打开页面，并在 Chromium 冻结及恢复页面。示例仅允许一条待提交工单。编译目标 Chrome 105、Safari 16、Firefox 109 不代表实测最低版本。尚未认定任何手机型号或小程序基础库版本具备生产支持。iOS 16+ ARM64、Android API 28+ arm64-v8a 为构建边界。放量前需确定目标机型与系统、真实 AppID、基础库和客户端渠道，记录安装来源、构建标识、系统回收后恢复、输入法、VoiceOver 或 TalkBack、弱网写入和覆盖安装结果。偏好存储只适用于非敏感数据。
+
 ### 小程序
 
 运行 `npm run sinex -- verify` 在临时目录编译所有小程序，显示每个目标的页面数、总字节数、脚本与样式大小，再运行标准页面的交互检查。可以指定一个目标，例如 `npm run sinex -- verify douyin`。配置 `mini[目标].maxBytes` 可在超出目录预算时使 CI 失败。见[验证接口](architecture.md#接入后先跑验证)。本地文案固定时可用[预设字库裁剪](api.md#图片和字体)降低包体。

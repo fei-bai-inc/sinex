@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { copyAssets } from './assets.js'
 import type { Config } from './config.js'
 import type { NativeTarget } from './index.js'
+import { linuxInstaller, macInstaller, windowsInstaller } from './installers.js'
 
 export const templates = fileURLToPath(new URL('../templates/', import.meta.url))
 const native = resolve(templates, '../native')
@@ -162,6 +163,13 @@ function mobileEnv(target: string, ios: boolean) {
 function cargo(root: string, target: string | undefined, config: Config) {
   const mobile = target?.includes('ios') || target?.includes('android')
   const env = mobile && target ? mobileEnv(target, target.includes('ios')) : rustEnv()
+  if (config.release) {
+    env.SINEX_RELEASE_ID = config.release.id
+    env.CARGO_PROFILE_RELEASE_DEBUG = '1'
+    env.CARGO_PROFILE_RELEASE_STRIP = 'none'
+    if (process.platform === 'darwin' && !target) env.CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO = 'packed'
+    if (target?.includes('ios')) env.CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO = 'off'
+  }
   const cache = resolve(
     root,
     process.env.SINEX_CARGO_TARGET_DIR ??
@@ -217,6 +225,7 @@ async function android(root: string, c: Config, out: string, dir: string, releas
   const libs = join(main, 'jniLibs/arm64-v8a')
   await mkdir(libs, { recursive: true })
   await copyFile(join(lib, 'libsinex.so'), join(libs, 'libsinex.so'))
+  if (c.release) await copyFile(join(lib, 'libsinex.so'), join(c.release.dir, 'libsinex.so'))
   await resources(root, out, join(main, 'assets'), mobileResources(c))
   await writeFile(
     join(dir, 'gradle.properties'),
@@ -226,20 +235,45 @@ async function android(root: string, c: Config, out: string, dir: string, releas
     join(main, 'res/values/strings.xml'),
     '<resources><string name="app_name">' + c.name + '</string></resources>\n',
   )
-  return assembleAndroid(dir, out, release)
+  const format = c.release?.distribute ? (c.androidFormat ?? 'apk') : undefined
+  return assembleAndroid(dir, out, release, format)
 }
 
 /** Internal build step also used by the Android comparison fixture. */
-export async function assembleAndroid(dir: string, out: string, release: boolean) {
-  const name = release ? 'Sinex-release-unsigned.apk' : 'Sinex-debug.apk'
-  const archive = join(dir, 'build/outputs/apk', release ? 'release' : 'debug', name)
+export async function assembleAndroid(
+  dir: string,
+  out: string,
+  release: boolean,
+  signed?: 'apk' | 'aab',
+) {
+  const bundle = signed === 'aab'
+  const name = signed
+    ? 'Sinex-release.' + signed
+    : release
+      ? 'Sinex-release-unsigned.apk'
+      : 'Sinex-debug.apk'
+  const archive = join(
+    dir,
+    'build/outputs',
+    bundle ? 'bundle' : 'apk',
+    release ? 'release' : 'debug',
+    name,
+  )
   // An incremental APK can retain large unused gaps after libsinex.so changes.
   // Reassemble the disposable Gradle archive, keeping compilation caches and the
   // last successful application in dist intact until the new build succeeds.
   await rm(archive, { force: true })
-  const args = ['--console=plain', release ? 'assembleRelease' : 'assembleDebug']
+  const args = [
+    '--console=plain',
+    bundle ? 'bundleRelease' : release ? 'assembleRelease' : 'assembleDebug',
+  ]
   if (process.env.SINEX_GRADLE_OFFLINE === '1') args.push('--offline')
-  const env = { ...process.env, JAVA_HOME: javaHome() }
+  const env = {
+    ...process.env,
+    JAVA_HOME: javaHome(),
+    SINEX_SIGN_ANDROID: signed ? '1' : '0',
+    SINEX_KEYSTORE: signed ? resolve(process.env.SINEX_KEYSTORE!) : undefined,
+  }
   if (process.platform === 'win32') command('cmd.exe', ['/d', '/c', 'gradle', ...args], dir, env)
   else command(gradle(), args, dir, env)
   await copyFile(archive, join(out, name))
@@ -324,6 +358,14 @@ async function ios(root: string, c: Config, out: string, dir: string, release: b
   }
   await writeFile(join(dir, 'project.json'), JSON.stringify(spec, null, 2))
   command('xcodegen', ['generate', '--spec', 'project.json'], dir)
+  const signed = c.release?.distribute
+  if (signed) {
+    const plist = resolve(root, process.env.SINEX_EXPORT_OPTIONS!)
+    const options = JSON.parse(capture('plutil', ['-convert', 'json', '-o', '-', plist]))
+    if (options.destination && options.destination !== 'export')
+      throw new Error('Expected local export destination')
+  }
+  const archive = join(c.release?.dir ?? dir, 'App.xcarchive')
   command(
     'xcodebuild',
     [
@@ -340,12 +382,39 @@ async function ios(root: string, c: Config, out: string, dir: string, release: b
       'ARCHS=' + (target.startsWith('x86') ? 'x86_64' : 'arm64'),
       '-derivedDataPath',
       'build',
-      'CODE_SIGNING_ALLOWED=NO',
       '-quiet',
-      'build',
+      'DEBUG_INFORMATION_FORMAT=dwarf-with-dsym',
+      ...(signed
+        ? ['-xcconfig', resolve(root, process.env.SINEX_XCCONFIG!), '-archivePath', archive, 'archive']
+        : ['CODE_SIGNING_ALLOWED=NO', 'build']),
     ],
     dir,
   )
+  if (signed) {
+    const dest = join(out, 'export')
+    command(
+      'xcodebuild',
+      [
+        '-exportArchive',
+        '-archivePath',
+        archive,
+        '-exportOptionsPlist',
+        resolve(root, process.env.SINEX_EXPORT_OPTIONS!),
+        '-exportPath',
+        dest,
+      ],
+      dir,
+    )
+    const ipa = readdirSync(dest).find((file) => file.endsWith('.ipa'))
+    if (!ipa) throw new Error('Expected an exported IPA. Set destination to export.')
+    return join(dest, ipa)
+  }
+  if (c.release)
+    await cp(
+      join(dir, 'build/Build/Products/Release-' + sdk + '/App.app.dSYM'),
+      join(c.release.dir, 'App.app.dSYM'),
+      { recursive: true },
+    )
   const app = join(dir, 'build/Build/Products/Release-' + sdk + '/App.app')
   const dest = join(out, release ? 'App-device.app' : 'App.app')
   await rm(dest, { recursive: true, force: true })
@@ -384,6 +453,8 @@ export async function compile(
         target +
         ' for a portable JS bundle.',
     )
+  if (c.release?.distribute && (host !== target || process.env.SINEX_RUST_TARGET))
+    throw new Error('Sign desktop installers on the target host without cross compilation')
   const build = cargo(root, process.env.SINEX_RUST_TARGET, c)
   if (target === 'macos') {
     const app = join(out, c.name + '.app')
@@ -400,10 +471,30 @@ export async function compile(
 <key>CFBundleShortVersionString</key><string>${c.version}</string><key>CFBundleVersion</key><string>${c.buildNumber}</string>
 <key>NSHighResolutionCapable</key><true/></dict></plist>`,
     )
+    if (c.release) {
+      const exe = join(contents, 'MacOS/Sinex')
+      // rustc runs dsymutil before removing its temporary LTO object files.
+      await cp(join(build, 'sinex-host.dSYM'), join(c.release.dir, 'sinex-host.dSYM'), {
+        recursive: true,
+      })
+      command('strip', ['-S', exe], dir)
+      if (c.release.distribute) return macInstaller(c, app, out, command)
+    }
     command('codesign', ['--force', '--sign', '-', app], dir)
     return app
   }
   const exe = target === 'windows' ? 'sinex-host.exe' : 'sinex-host'
-  await copyFile(join(build, exe), join(out, exe))
+  const payload = c.release?.distribute ? join(out, 'app') : out
+  if (payload !== out) await resources(root, out, payload, c)
+  const binary = join(payload, exe)
+  await copyFile(join(build, exe), binary)
+  if (c.release && target === 'windows') {
+    await copyFile(join(build, 'sinex_host.pdb'), join(c.release.dir, 'sinex_host.pdb'))
+    if (c.release.distribute) return windowsInstaller(c, payload, out, command)
+  } else if (c.release) {
+    await copyFile(join(build, exe), join(c.release.dir, exe))
+    command(process.env.SINEX_STRIP ?? 'strip', ['--strip-debug', binary], dir)
+    if (c.release.distribute) return linuxInstaller(c, payload, out, command)
+  }
   return out
 }

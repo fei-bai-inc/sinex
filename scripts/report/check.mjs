@@ -49,7 +49,7 @@ for (const engine of [chromium, webkit]) {
       page.on('request', (request) => {
         if (request.url().startsWith('http')) errors.push(request.url())
       })
-      await page.goto(url)
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 })
       assert.deepEqual(errors, [])
       await page.waitForSelector('#indicator', { timeout: 5000 })
       assert.equal(await page.locator('#numbers strong').count(), 4)

@@ -296,6 +296,8 @@ export function canvasAdapter<Picture>(
       ctx.fillStyle = options.background ?? '#ffffff'
       ctx.fillRect(left, top, damage.width, damage.height)
       ctx.setTransform(scale, 0, 0, scale, 0, 0)
+      // Match DOM glyph advances without requiring textRendering on non-browser ports.
+      if ('textRendering' in ctx) ctx.textRendering = 'geometricPrecision'
       for (const item of display) {
         const p = tween(item, transitions.get(item.id), now)
         if (

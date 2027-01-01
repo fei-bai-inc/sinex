@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  background: #fcf8f0;
+  color: #162d28;
+  font:
+    1rem/1.5 'Trebuchet MS',
+    sans-serif;
+}
+main {
+  max-width: 42rem;
+  padding: 6vh 6vw;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+header,
+main div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header {
+  border-top: 6px solid;
+  padding-top: 1rem;
+  font: bold 0.85rem monospace;
+  letter-spacing: 0.08em;
+}
+h1 {
+  font:
+    italic clamp(3rem, 13vw, 6rem)/1 Georgia,
+    serif;
+  margin: 2rem 0 0;
+  letter-spacing: -0.055em;
+}
+[role='status'] {
+  color: #91411c;
+}
+form {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.4rem 0 2rem;
+  border-bottom: 1px solid;
+}
+label {
+  font-weight: bold;
+}
+input,
+button {
+  min-height: 3rem;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #ebe6d7;
+}
+form button {
+  background: #162d28;
+  color: white;
+}
+form button:hover {
+  background: #315d50;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+:focus-visible {
+  outline: 3px solid #ac4716;
+  outline-offset: 3px;
+}
+ol {
+  padding-left: 2rem;
+}
+li button {
+  text-align: left;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #948d75;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

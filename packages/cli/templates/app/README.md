@@ -21,3 +21,7 @@ If this project was created with `--react-native`, keep `vendor/react-native`. I
 Enable `fontPreset: 'zh-Hans'` for the bundled Simplified Chinese font. Set `nativeHttp: true` for the native HTTP client and use `useRuntime().invoke('http.request', { url })` in a component callback. Use `mini.wechat.extension` for a per-page module exporting a `MiniExtension` from `sinex/mini`. Include additional TypeScript source files in `tsconfig.json`.
 
 Add `miniPages` for extra host routes. Each entry has a path such as `pages/detail/index`, an optional React component module in `entry` and optional JSON overrides in `config`. Read the initial path and query via `usePage()`. Relative imports like `./Card` prefer `Card.ios.tsx`, then `Card.native.tsx`, then the shared file on iOS. A mini-program similarly prefers its own platform suffix and then `.mini`.
+
+## License
+
+This starter defaults to [MIT](LICENSE). Keep the copyright and permission notices when distributing copies or substantial portions of the starter or Sinex. You can choose terms for your own code. Preserve the applicable third-party and font notices separately.

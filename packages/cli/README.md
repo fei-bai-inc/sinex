@@ -1,6 +1,7 @@
 # @sinex/cli
 
 Build portable React applications for native GPU hosts, browsers and mini-programs. Node.js 22.13+ is required.
+After the matching SDK and CLI are published, use `npm exec --package=@sinex/cli@0.1.0 -- sinex create my-app`, then run `npm install` and `npm run dev` inside `my-app`. For an unpublished checkout use the workspace command below.
 
 ```ts
 import { defineConfig } from '@sinex/cli'
@@ -25,3 +26,7 @@ Add `miniPages: [{ path: 'pages/detail/index', entry: 'src/Detail.tsx' }]` for h
 Run `sinex verify` for all project mini-programs or `sinex verify wechat --json` for one dialect. Each check builds the app in a temporary directory and exercises a separate reference page. Configure `mini[platform].maxBytes` to enforce an output budget. Use `setDataMode: 'coalesce'` only when the host reliably invokes the setData completion callback. Static pages using the Chinese preset can opt into `miniFontSubset` when all required text is known at build time.
 
 Use `sinex probe wechat` to build an independent test page in `dist/_probe/wechat`, or `sinex probe` for every mini-program dialect. Open the project in the host and tap Run test. It checks 24 values after each update and prints a local SINEX_PROBE summary with render times, setData callback times and patch sizes. The callback is not a display timestamp. No timing data is uploaded.
+
+## License
+
+The CLI and starter code use the [MIT License](LICENSE). Generated projects include this notice. Third-party dependencies retain their own terms. See the [font notices](templates/fonts) for Manrope, Noto Emoji and Noto Sans SC under the SIL Open Font License 1.1.

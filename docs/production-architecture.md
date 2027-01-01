@@ -347,11 +347,25 @@ export const kiosk: PlatformDriver = {
 
 **扩展成本的检验方法**。用公开 npm 安装的 SDK 与 CLI，在框架仓库外运行 `sinex targets`、`sinex build kiosk`，并对设备回读运行 `verifyAdapter`。删除平台包及其注册后，其他 11 个目标的依赖图和行为保持不变。若需要在核心添加 `if (target === 'kiosk')`，就说明该能力尚未抽到正确的边界。
 
-## 7. 公开 npm、开源与版本兼容
+## 7. 公开 npm、MIT 开源许可与版本兼容
 
 **公开 npm**。沿用现有 [sinex](../packages/sinex/package.json) 和 [@sinex/cli](../packages/cli/package.json) 的包边界。应用把 SDK 放入 dependencies，CLI 放入 devDependencies。独立平台包按需安装，通过 peerDependencies 声明兼容版本，React、SDK 和 CLI 由应用提供。平台作者通过公开 exports 取得类型、构建工具和测试接口，禁止深层导入框架源码。Rust 宿主源码、Cargo.lock、模板和字体继续随 CLI 包分发，只有原生目标调用原生工具链。
 
-**开源可用**。公开核心、内置驱动、宿主、模板、平台接口、测试夹具和本地构建方法。项目根目录及 npm 包附带一致的开源许可文本、SPDX 标识、版权与第三方声明。具体许可证标识以权利人确认的开源条款为准。区分框架代码、生成项目、字体及第三方依赖的再分发义务。使用公开依赖可以构建框架和运行公共契约测试。厂商工具、专属账号和应用签名材料由对应环境提供。
+### 7.1 MIT 许可与再分发
+
+Sinex 自有代码采用 [MIT License](https://spdx.org/licenses/MIT.html)，SPDX 标识为 `MIT`。范围包括自有的框架核心、内置驱动、宿主、模板、平台接口和测试夹具。公开本地构建方法，使用公开依赖即可构建框架和运行公共契约测试。厂商工具、专属账号和应用签名材料由对应环境提供。
+
+MIT 允许免费使用、复制、修改、合并、发布、分发、再许可和销售软件副本，也允许将这些权利授予接收者。所有副本或软件的实质性部分都须保留原版权声明和许可声明。软件按原样提供，无明示或默示担保，作者或版权持有人按许可原文免于承担相关索赔、损害或其他责任。应用自己的业务代码可另选许可。生成项目若包含 Sinex 模板或运行时的副本或实质性部分，分发时仍须保留相应声明。
+
+**版权行**采用 `Copyright (c) <year> <copyright holders>`。`<year>` 按作品实际首次发表年份填写，保留已有版权行。**版权持有人字段仍需项目所有者提供**，将其确认的个人或组织全名填入 `<copyright holders>`，不得从 GitHub 组织名、提交者或 npm 账号推定。正式发布前须填妥版权行。
+
+**仓库与 npm 包**以根目录 `LICENSE` 中的完整 MIT 英文原文为准，含版权行、授权条件和免责声明。发布时将同一全文分别放入 `packages/sinex/LICENSE` 和 `packages/cli/LICENSE`，两个包的 `package.json` 均设置 `"license": "MIT"`。如使用源码文件头，Sinex 自有文件写 `SPDX-License-Identifier: MIT`。本提案记录许可选择和发布要求，尚未写入许可文件或包元数据。
+
+**第三方代码**按实际随包或随应用分发的内容单独列出组件、版本、来源、版权和原许可，保留各自要求的许可全文及 NOTICE，并履行适用的源码提供义务。框架的 MIT 声明不改变这些条款。
+
+**字体**单独保留 [Manrope](../packages/cli/templates/fonts/Manrope-OFL.txt)、[Noto Emoji](../packages/cli/templates/fonts/NotoEmoji-OFL.txt) 和 [Noto Sans SC](../packages/cli/templates/fonts/NotoSansSC-OFL.txt) 的版权声明及 SIL Open Font License 1.1 文本。分发字体子集或转换格式时仍遵守 OFL 的再分发和保留字体名称条款。自定义回退字体按其自身许可处理，[字体打包逻辑](../packages/cli/src/fonts.ts#L10-L16) 通过 `fallbackFontLicense` 复制相应声明。
+
+### 7.2 版本兼容与发布检查
 
 **版本兼容表**。构建生成 `sinex-manifest.json`，记录 target、驱动版本、SDK、CLI、React、reconciler、宿主、协议集合、必需方法和资源摘要。原生载荷可独立替换时，宿主先读取清单再执行 JS。Web 和小程序由同一次构建绑定脚本、模板与资源。首个引入清单的版本对旧版整包做升级测试，旧宿主继续使用原配载荷。
 
@@ -362,7 +376,7 @@ export const kiosk: PlatformDriver = {
 | Frame 与 SX       | Frame v1 是语义契约。SX01 为普通帧，SX02 增加范围，SX03 增加覆盖区间。要求载荷可能输出的格式集合包含于宿主解码集合 | 只支持 SX01 的宿主拒绝可能产生 SX03 的应用。新布局增加新魔数，先扩读端再启用写端 |
 | 模板与字段表      | 生成模板、页面写入端以及分包共享相同的字段表版本                                                                   | 列索引改变时一起重建所有相关产物，旧缓存不能混用                                 |
 
-发布到 npm 前，用 `npm pack` 的实际文件在空目录安装，检查 exports、类型、模板、原生源码与许可文件。使用受控发布身份将两个包公开发布，校验 registry 中精确版本的完整性并从仓库外重新安装。两个包均可用且独立应用通过后再更新默认推荐版本。应用可按锁文件回到上一组兼容版本。新增公开 API 走向后兼容版本，破坏性改动提供弃用期、迁移示例和对应版本的契约测试。
+发布到 npm 前，分别对 `sinex` 和 `@sinex/cli` 执行 `npm pack`，解包核对 `package/LICENSE` 与仓库根目录 MIT 全文一致、`package/package.json` 的 `license` 为 `MIT`，并检查随包第三方和字体声明。将实际归档安装到空目录，检查 exports、类型、模板和原生源码。使用受控发布身份将两个包公开发布，校验 registry 中精确版本的完整性并从仓库外重新安装。两个包均可用且独立应用通过后再更新默认推荐版本。应用可按锁文件回到上一组兼容版本。新增公开 API 走向后兼容版本，破坏性改动提供弃用期、迁移示例和对应版本的契约测试。
 
 ## 8. 从当前代码迁移到目标结构
 
@@ -374,6 +388,6 @@ export const kiosk: PlatformDriver = {
 | B 收敛构建     | 新建 registry 和 plan，改造 commands、portable、variants、watch、[probe](../packages/cli/src/probe.ts)、verify 与 RN 目标选择                                                                     | 11 个目标、已有 miniPrograms、panel 和 snapshot 全部从同一注册表派发。无重复目标，原有命令与文件优先级保持一致 |
 | C 隔离运行时   | 将 [renderer.ts 的 web 默认分支](../packages/sinex/src/renderer.ts#L119-L133) 下移到宿主装配入口。保留现有公开工厂的默认行为，内部渲染路径只接收已装配的依赖。原生模块表先接管现有存储和可选 HTTP | 同一应用可以替换 Transport 而不改绘制逻辑。两个挂载点的输入、取消、回复与卸载互不干扰                          |
 | D 验证可扩展性 | 外部作者用本地 npm 归档按第六节接入新设备，另以一个自定义方言验证分包，以独立原生模块验证权限                                                                                                     | 外部工程只依赖公开接口。现有 11 个目标继续通过契约，新增目标不修改核心和 CLI 命令分派                          |
-| E 公开分发     | 补齐 exports、开源材料、兼容清单与 npm 发布流程                                                                                                                                                   | 外部应用从公开 npm 安装、构建、升级和回退。平台作者在独立仓库运行同一套契约测试                                |
+| E 公开分发     | 补齐 exports、MIT 许可、兼容清单与 npm 发布流程                                                                                                                                                   | 外部应用从公开 npm 安装、构建、升级和回退。平台作者在独立仓库运行同一套契约测试                                |
 
 **现有验证入口**。仓库根目录的 [scripts](../package.json) 提供 `npm run check`、`npm test`、`npm run test:rust`、`npm run test:pack`、`npm run test:e2e` 和 `npm run sinex -- verify --json`。现有 `verify` 只在模拟环境回放固定探针。新增的跨目标验证必须把模拟回放、厂商编译、真实设备交互分开记录。每个目标都需有对应的设备结果，才能据此声明兼容。

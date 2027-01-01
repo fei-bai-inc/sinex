@@ -17,8 +17,16 @@ function bound(value: unknown): number {
     return value < 10 ? 1 : value < 1000 ? 3 : value < 1000000 ? 6 : 16
   }
   if (typeof value === 'string') {
-    if (/^[\x20-\x21\x23-\x5b\x5d-\x7e]*$/.test(value)) return 2 + value.length
-    return 2 + value.length * (/["\\\x00-\x1f\ud800-\udfff]/.test(value) ? 6 : 3)
+    // Count quotes and one byte per unit up front. A lone surrogate or
+    // control character can expand to six ASCII bytes in JSON.
+    let bytes = 2 + value.length
+    for (let i = 0; i < value.length && bytes <= limit; i++) {
+      const c = value.charCodeAt(i)
+      if (c < 32 || (c >= 0xd800 && c <= 0xdfff)) bytes += 5
+      else if (c >= 128) bytes += 2
+      else if (c === 34 || c === 92) bytes++
+    }
+    return bytes
   }
   if (typeof value !== 'object') return 24
   let total = 2

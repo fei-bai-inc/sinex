@@ -102,31 +102,30 @@ function row(
   table?: StyleTable,
   old?: number,
 ): Row | MiniTuple {
-  const image = p.source
-    ? {
-        source: '/sinex-assets/' + p.source + '.png',
-        mode: p.fit === 'cover' ? 'aspectFill' : p.fit === 'stretch' ? 'scaleToFill' : 'aspectFit',
-      }
-    : {}
-  const label = compact && p.text !== '' && p.label === p.text ? null : p.label
+  const { id, y, role, text, disabled, checked } = p
+  const source = p.source && '/sinex-assets/' + p.source + '.png'
+  const mode = p.fit === 'cover' ? 'aspectFill' : p.fit === 'stretch' ? 'scaleToFill' : 'aspectFit'
+  const label = compact && text !== '' && p.label === text ? null : p.label
   const style = css(p, compact, !!table)
   if (table) {
     const slot = table.retain(style, patch, old)
-    const values: MiniTuple = [p.id, slot, p.y, p.role, p.text, label, p.disabled, p.checked]
-    if (p.role === 'input') values.push(p.placeholder ?? '')
-    else if (image.source) values.push(image.source, image.mode!)
-    return values
+    // Allocate the final tuple once. Growing thousands of eight-cell arrays
+    // on first mount would keep unused capacity for the life of the page.
+    if (role === 'input')
+      return [id, slot, y, role, text, label, disabled, checked, p.placeholder ?? '']
+    if (source) return [id, slot, y, role, text, label, disabled, checked, source, mode]
+    return [id, slot, y, role, text, label, disabled, checked]
   }
   return {
-    ...image,
-    ...(p.role === 'input' ? { placeholder: p.placeholder } : {}),
-    id: p.id,
-    text: p.text,
+    ...(source ? { source, mode } : {}),
+    ...(role === 'input' ? { placeholder: p.placeholder } : {}),
+    id,
+    text,
     css: style,
-    role: p.role,
+    role,
     label,
-    disabled: p.disabled,
-    checked: p.checked,
+    disabled,
+    checked,
   }
 }
 

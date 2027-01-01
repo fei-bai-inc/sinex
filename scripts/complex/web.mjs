@@ -9,6 +9,7 @@ import { PNG } from 'pngjs'
 import { preview } from 'vite'
 import { readConfig } from '../../packages/cli/dist/config.js'
 import { viteOptions } from '../../packages/cli/dist/web.js'
+import { pass } from './gates.mjs'
 import { sessions } from './sessions.mjs'
 
 const viewport = { width: 390, height: 844 }
@@ -117,14 +118,10 @@ async function capture(run, dir, id, name, page) {
     async (data) => {
       data.path = name + '.png'
       const path = join(dir, data.path)
-      let bytes
-      if (typeof page === 'string') {
-        await copyFile(page, path)
-        bytes = await readFile(path)
-      } else bytes = await page.screenshot({ path })
+      const bytes = page ? await page.screenshot({ path }) : await readFile(path)
       data.sha256 = sha(bytes)
       const { width, height, data: pixels } = PNG.sync.read(bytes)
-      assert.deepEqual({ width, height }, typeof page === 'string' ? viewport : page.viewportSize())
+      assert.deepEqual({ width, height }, page ? page.viewportSize() : viewport)
       const colors = new Set()
       for (let i = 0; i < pixels.length; i += 4) colors.add(pixels.readUInt32BE(i))
       data.colors = colors.size
@@ -134,10 +131,17 @@ async function capture(run, dir, id, name, page) {
   )
 }
 
-export async function orderScreens(run, dir) {
+// A failure in one engine must not prevent the other from exercising the upgrade.
+export async function orderScreens(run, dir, command) {
+  const ids = 'S1 S3 L1'
   for (const browser of ['chromium', 'webkit']) {
-    const name = 'orders-' + browser
-    await capture(run, dir, 'S1 S3 L1', name, `test-results/${name}.png`)
+    const orders = await command(
+      ids,
+      `${browser}-dispatch-1.0-to-1.1`,
+      ['node', 'scripts/test-orders.mjs', '--browser', browser, '--screens', dir],
+      'web',
+    )
+    if (orders.status === pass) await capture(run, dir, ids, 'orders-' + browser)
   }
 }
 

@@ -14,6 +14,8 @@ npm run test:complex
 
 Linux 的浏览器安装命令可加 `--with-deps`。在仓库根目录执行。完整运行依次做计分器自检、React 回放、浏览器操作、真实 CLI 构建、厂商编译和已有契约测试。测试服务器仅监听回环地址，用临时目录和独立 SQLite 库。每次运行保留独立的 `test-results/complex-*/`，最后一行对象给出实际目录。`raw.json` 的 `results` 数组按执行顺序存断言、样本和失败堆栈，子进程另存命令、标准输出、标准错误和退出码。路径中的机器目录作了替换。`README.md` 按编号索引 PNG 和数组下标。若只需定位某条失败，把 `DIR` 设置为该次输出目录，例如随附基线可执行以下命令。
 
+工单升级在两个独立进程运行。单独定位用 `node scripts/test-orders.mjs --browser chromium` 或 `node scripts/test-orders.mjs --browser webkit`，默认仍执行两者。全量运行使用本次结果目录保存截图，任一引擎失败时仍执行另一引擎，禁止用旧截图补齐。微信编译器的文件摘要见 `raw.json` 的 `compilers`。
+
 ```sh
 DIR=docs/results/complex
 jq '.results[] | select(.status != "通过") | {ids,name,layer,error,data}' "$DIR/raw.json"
@@ -46,7 +48,7 @@ jq '.verdicts,.claims,.devices.S1,.ecosystem' "$DIR/raw.json"
 | V2 海量常驻节点 | 深度 0、32 各做 100、1,000、5,000、10,000 个 36 px 的常驻绘制节点。每四个节点含一输入、一图片、两文本。首挂、编辑、单改、1%、10%、全改、头插一个、逆序、卸载，逐帧核对整树、业务键与节点号、变化量、删除和次序。另在两浏览器挂深树，编辑后逐个检查 DOM 文本和位置。每个 SX 包和 JSON 补丁均 ≤ 1 MiB。             | 同档重新采集点击至呈现、内存及整帧预算。首个越界点和之前连续通过的最高档分别报告，二者之间不插值。                    |
 | F1 海量传输     | 11 步标准轨迹逐帧直送及每 3 次变更合并确认。重复 ACK 不重送，卸载后确认无写入。丢失 ACK 后 1,000 ms 内恢复到最新编辑。错误版本不得写宿主。35 万个汉字切到返回按钮，不超单帧上限且可点。写失败后关闭流，重建重放。另验 TS 与 Rust 共享字节夹具。                                                                   | 客户端观察确认丢失、半帧、写失败恢复和恢复后的首个输入。                                                              |
 | L1 大界面加载   | 首批 20 条，暂停第二批，先点第 1 条读到 `Selected 1`，再释放或返回取消。分页到 10,000，核对全部游标及末行。按 UTF-8 字节构造 2 MiB − 1、恰好、+1，超限和 100 ms 超时均应显示错误并能重试。另测空态、图片 404、Dispatch 冷开、离线重载和版本升级。                                                                 | 断网、慢网、冷装、热开、离线、退出、旧请求迟到均核对交互和持久写。                                                    |
-| L2 大界面加载   | 2、20、100 条路由构建微信产物。模块初始化登记路由号，执行真实入口和同步依赖，直达末页需显示正确版本，首页只允许初始化 0。核对清单和单包字节，编译首页、末页及全局样式。抽掉依赖或用 v1 覆盖 v2 依赖须能重试。整包 v1 → v2 → v1 均能打开详情。                                                                     | 预取后取消不产生初始化，冷缓存直达分包，断网缺包可恢复，按厂商实际计量检查每个包和版本隔离。                          |
+| L2 大界面加载   | 2、20、100 条路由构建微信产物。逐一核对主包和分包的路由并集及各包 ≤ 2 MiB，主包只含首页。模块初始化登记路由号，执行真实入口和同步依赖，直达末页需显示正确版本，首页只允许初始化 0。编译首页、末页及全局样式。抽掉依赖或用 v1 覆盖 v2 依赖须能重试。整包 v1 → v2 → v1 均能打开详情。                               | 预取后取消不产生初始化，冷缓存直达分包，断网缺包可恢复，按厂商实际计量检查每个包和版本隔离。                          |
 | X1 组合         | 两个标签独立栈，淘汰 A 再恢复草稿，关闭后无写。双列真实滚轮滚左侧 4,000 px，右侧仍从 0 开始。停在第 100 行后第 99 行由 40 增至 128 px 并更换字号，第 100 行屏幕坐标不变。                                                                                                                                         | 低内存主动回收、真实图片到达、字体切换，双侧滚动锚点和草稿独立，卸载后资源释放。                                      |
 
 ## 设备、计时和比较
@@ -73,6 +75,7 @@ jq '.verdicts,.claims,.devices.S1,.ecosystem' "$DIR/raw.json"
 - 档位对象含 `physical: true`、`tier`、`revision`（被测 `git rev-parse HEAD`）、`deviceId`（同一物理设备的匿名 SHA-256 标识）、`build`（包摘要）、`model`、`ramGiB`、`os`、`host`、`network`、`cache`、`temperature` 和 `scenarios`。微信还需 `vendorLimit` 字节数。每条场景以编号映射到 `{events, video}` 两个摘要。录像、负载文件和包均须提供原文件。
 - `events` 对应 JSON 含 `tier,deviceId,id,revision,build,video,attempts,measurements`。每次 `attempts` 条目记录唯一 `start`（正数）、`steps`（按单调时序的 `{name,ms}` 数组），以及 `wrongPage,wrongWrite,duplicate,late,missing,leaks,mismatch` 七项实测计数。检查点名见[计分器的 checkpoints](../scripts/complex/gates.mjs)，每轮须覆盖同一行所有检查点，保留事件实测对象和截图定位。每场景至少 10 轮。S1 需要 `mode` 取 `retained/rebuilt`、`operation` 取 `save/cancel`、`change` 取 `prepend/delete`，每种组合至少 25 轮。错误计数有一项大于零即失败。
 - `measurements` 含 `period`、`workload`（固定输入及脚本摘要）、`reference`（A 包摘要）、`peers`（对照名到包摘要）、`first` 和独立 `repeat`。各阶段为区组数组，每组对象将 `a,aa,b,nativeview,reactnative,flutter` 映射到单次原始 JSON 摘要，微信使用 `a,aa,b,native`。性能与交互分别判分，缺测量不抹掉已取得的交互结果。
+- 参考包和各对照包也按摘要提供原文件，对照包之间以及与候选、参考之间不得共用一个包。冷启、峰值和单帧字节有单次越界即失败。输入分位数、慢帧占比和合并尾延迟在候选每阶段样本齐全时单独判硬预算。缺对照不抵消上述失败。
 - 每次原始 JSON 需含匹配的 `tier,deviceId,id,phase,round,name,workload,build`，其中 `phase` 为 `first/repeat`，`round` 从 0 起，`name` 是区组内键名。`cold,frames,input` 为毫秒原始数组，`peak` 为 MiB，`cpu` 为毫秒，`bytes` 为本轮最大有效帧字节。单位和采集窗口见上文。记录仪输出、基准版本及网络脚本随证据归档。程序验证关联、文件摘要、覆盖、计数和预算，真实机型、录像内容及计数采集仍须由第三方回看审计。计分单测自建的临时数据只用于验证边界。
 
 ## 三项承诺的分母

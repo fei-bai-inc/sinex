@@ -107,25 +107,18 @@ export function race(tier, sample, competitors = false) {
     }
   }
   const traces = new Set()
-  for (const blocks of [sample.first, sample.repeat]) {
-    if (!blocks) break
-    if (!count(blocks, 10, (pair) => names.every((n) => validRun(pair?.[n])))) return incomplete
-    for (const pair of blocks) {
-      for (const n of names) {
-        if (traces.has(pair[n].trace)) return incomplete
-        traces.add(pair[n].trace)
-      }
+  let complete = true
+  for (const phase of ['first', 'repeat']) {
+    const blocks = sample[phase]
+    if (phase === 'repeat' && blocks === undefined) break
+    if (!count(blocks, 10, (pair) => validRun(pair?.b))) {
+      complete = false
+      continue
     }
-    const table = Object.fromEntries(
-      names.map((n) => [
-        n,
-        stats(
-          blocks.map((p) => p[n]),
-          sample.period,
-        ),
-      ]),
+    const b = stats(
+      blocks.map((pair) => pair.b),
+      sample.period,
     )
-    const { a, aa, b } = table
     const absolute = {
       ready: b.maxReady <= limits.ready,
       input: b.medians.input <= limits.input,
@@ -134,6 +127,25 @@ export function race(tier, sample, competitors = false) {
       slow: b.slow <= 0.05,
       p99: b.p99 <= 3 * sample.period,
     }
+    if (Object.values(absolute).includes(false)) return { status: fail, phase, absolute, b }
+    const controls = names.filter((name) => name !== 'b')
+    if (!blocks.every((pair) => controls.every((name) => validRun(pair[name])))) {
+      complete = false
+      continue
+    }
+    for (const pair of blocks) {
+      for (const n of names) {
+        if (traces.has(pair[n].trace)) complete = false
+        traces.add(pair[n].trace)
+      }
+    }
+    const table = { b }
+    for (const name of controls)
+      table[name] = stats(
+        blocks.map((pair) => pair[name]),
+        sample.period,
+      )
+    const { a, aa } = table
     const misses = []
     const noise = {}
     for (const k of Object.keys(a.medians)) {
@@ -148,9 +160,8 @@ export function race(tier, sample, competitors = false) {
     if (competitors && b.p99 > 1.1 * Math.min(...limits.peers.map((n) => table[n].p99)))
       misses.push('p99')
     campaigns.push({ table, absolute, misses, noise })
-    if (Object.values(absolute).includes(false)) return { status: fail, campaigns }
   }
-  if (!campaigns.length) return incomplete
+  if (!complete || !campaigns.length) return incomplete
   const [first, repeat] = campaigns
   if (repeat && first.misses.some((k) => repeat.misses.includes(k))) return { status: fail, campaigns }
   if (
@@ -197,23 +208,22 @@ async function artifact(dir, sha, json = false) {
 }
 
 async function trials(dir, sample, tier, id, device) {
-  if (!digest(sample?.workload) || !digest(sample.reference) || !(await artifact(dir, sample.workload)))
-    return
+  if (!digest(sample?.workload) || !(await artifact(dir, sample.workload))) return
+  const builds = { b: device.build }
+  if (await artifact(dir, sample.reference)) builds.a = builds.aa = sample.reference
+  for (const name of tiers[tier].peers) {
+    const sha = sample.peers?.[name]
+    if (!Object.values(builds).includes(sha) && (await artifact(dir, sha))) builds[name] = sha
+  }
   const measurements = { period: sample.period, workload: sample.workload }
   for (const phase of ['first', 'repeat']) {
     if (!Array.isArray(sample[phase])) continue
     const blocks = (measurements[phase] = [])
     for (const [round, row] of sample[phase].entries()) {
       const block = {}
-      for (const name of ['a', 'aa', 'b', ...tiers[tier].peers]) {
+      for (const [name, expected] of Object.entries(builds)) {
         const trace = row?.[name]
         const raw = await artifact(dir, trace, true)
-        const expected =
-          name === 'b'
-            ? device.build
-            : name === 'a' || name === 'aa'
-              ? sample.reference
-              : sample.peers?.[name]
         if (
           raw &&
           raw.tier === tier &&
@@ -223,7 +233,6 @@ async function trials(dir, sample, tier, id, device) {
           raw.round === round &&
           raw.name === name &&
           raw.workload === sample.workload &&
-          digest(expected) &&
           raw.build === expected
         ) {
           block[name] = { ...raw, trace }

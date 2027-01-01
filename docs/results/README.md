@@ -4,6 +4,7 @@
 
 | 目录或文件 | 内容 |
 | --- | --- |
+| [复杂界面基线](complex/README.md) | 11 条场景的三态判定、原始轨迹、命令、子进程输出和浏览器截图。[验收规程](../complex-ui-gates.md)列出门禁和复跑方式 |
 | [框架与原生对照](peers/README.md) | 2026-12-30，Android 上 Sinex、Flutter、React Native 和系统原生的独立发布包。另含微信、抖音原生小程序时序和模板对照 |
 | [小程序跨端截图与修复前后](mini-hosts.md) | 微信、抖音、Web、iOS、Android 的配对样本、方法与未覆盖范围 |
 | [mini-captures.json](mini-captures.json) 与 [mini-visual.json](mini-visual.json) | 26 张小程序模拟器截图和 3 张修复前截图的 PNG 数据，以及含浏览器、移动原生和修复前画面在内的 61 张截图摘要和量测 |

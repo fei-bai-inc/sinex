@@ -124,6 +124,9 @@ test('bind field decisions to the build and recordings and reject a single wrong
   assert.equal(result.status, pass)
   assert.equal(race('low', result.raw).status, pass)
   assert.equal(race('low', result.raw, true).status, unknown)
+  await writeFile(join(dir, sample.reference), 'unrelated reference')
+  assert.equal(race('low', (await score(sample)).raw).status, unknown)
+  await store('reference package')
   sample.repeat[0].b = sample.first[0].b
   assert.equal(race('low', (await score(sample)).raw).status, unknown)
   attempts[9].steps.pop()
@@ -146,6 +149,8 @@ test('use measured AA noise, require independent confirmation, keep slow outlier
   const sparse = measurements()
   sparse.first[9].b.frames.fill(49, 89)
   assert.equal(race('low', sparse).status, fail)
+  delete sparse.first[0].a
+  assert.equal(race('low', sparse, true).status, fail)
 })
 
 test('SOTA compares to the best peer per metric, missing peers and excessive noise block a claim', () => {

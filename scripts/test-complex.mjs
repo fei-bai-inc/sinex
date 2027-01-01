@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { cpus, release } from 'node:os'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+import { compiler as wxCompiler } from '../tests/support/wx-compiler.mjs'
 import { androidStats, names, validateAndroid } from './peers/stats.mjs'
 import {
   all,
@@ -35,6 +36,8 @@ const fingerprint = async (path) =>
 const inputs = [
   'package-lock.json',
   'scripts/test-complex.mjs',
+  'scripts/test-orders.mjs',
+  'tests/support/wx-compiler.mjs',
   ...['gates', 'packages', 'render', 'sessions', 'web'].map((n) => `scripts/complex/${n}.mjs`),
   'tests/complex/browser.jsx',
   'tests/complex/nodes.mjs',
@@ -84,6 +87,12 @@ async function run(ids, name, action, layer = 'replay') {
   const row = { ids: ids.split(' '), name, layer, data: {}, status: pass }
   const start = performance.now()
   try {
+    if (layer === 'vendor' && !evidence.compilers) {
+      evidence.compilers = {
+        wcc: await fingerprint(join(wxCompiler, 'wcc')),
+        wcsc: await fingerprint(join(wxCompiler, 'wcsc')),
+      }
+    }
     await action(row.data)
   } catch (error) {
     const unavailable =
@@ -112,7 +121,7 @@ function command(ids, label, args, layer = 'replay') {
           throw Object.assign(Error('cargo / rustup unavailable'), { code: 'MISSING_TOOL' })
         env.PATH = dirname(compiler.stdout.trim()) + delimiter + env.PATH
       }
-      data.command = argv(args)
+      data.command = clean(argv(args))
       const result = spawnSync(args[0] === 'node' ? process.execPath : args[0], args.slice(1), {
         encoding: 'utf8',
         env,
@@ -187,13 +196,7 @@ try {
     'tests/extensions.test.mjs',
   ])
   await command('N1 N2', 'page-dialects', ['node', '--test', 'tests/minipages.test.mjs'])
-  const orders = await command(
-    'S1 S3 L1',
-    'dispatch-1.0-to-1.1',
-    ['node', 'scripts/test-orders.mjs'],
-    'web',
-  )
-  if (orders.status === pass) await orderScreens(run, out)
+  await orderScreens(run, out, command)
   await command(
     'R C',
     'router-hook-form-query',

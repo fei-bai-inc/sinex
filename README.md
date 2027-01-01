@@ -76,7 +76,7 @@ Studio 产物写入 `examples/studio/dist/<target>/`。色谱、训练日志分�
 
 ## 创建独立应用
 
-本仓库没有对外发布 npm 包。使用 `--local` 将 SDK 和 CLI 打包到新项目的 `vendor/`，生成的项目不依赖 monorepo 链接。
+首次公开发布前，使用 `--local` 将 SDK 和 CLI 打包到新项目的 `vendor/`，生成的项目不依赖 monorepo 链接。待两个包公开发布后，可改用 `npm exec --package=@sinex/cli@0.1.0 -- sinex create my-app`，生成项目会精确匹配 SDK 和 CLI 版本。
 
 ```sh
 npm run create -- ../my-app --local
@@ -145,6 +145,12 @@ npm run bench -- --headless
 ```
 
 `npm run bench -- --compare --runs=6` 会交替运行 GPU 几何复用与强制重绘，打开真实桌面窗口并在跑完后退出。其余命令和原始结果见[验证说明](docs/performance.md)。
+
+### 公开 npm 发布
+
+`npm run release:check` 检查类型、普通与 React Native 两种独立安装、双包名称和版本、模板依赖、锁文件、导出文件及打包内容，然后对两个实际 tarball 执行 `npm publish --dry-run`。CI 只做预检。缺少许可时会明确提示阻断发布。
+
+发布方须先确认项目许可，将批准的全文保存在根目录、`packages/sinex` 和 `packages/cli` 的 `LICENSE`，在两包中声明相同的 SPDX 标识并同步锁文件。确认拥有 `sinex` 和 `@sinex/cli` 的公开发布权限、登录 npm 并配置双因素认证后，从通过验收的干净提交执行 `npm run release:public`。该命令会实际公开发布，先 SDK 后 CLI。两个包无法原子发布。中断后仅当已发布 tarball 的完整性摘要匹配才会跳过该包，否则停止。发布后用 `npm view sinex@0.1.0 dist.integrity` 和 `npm view @sinex/cli@0.1.0 dist.integrity` 对照预检输出。
 
 ### 导出给其他开发者
 

@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   copyFileSync,
+  existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -89,6 +90,7 @@ try {
     '.prettierrc.json',
     '.prettierignore',
     'README.md',
+    ...(existsSync(join(root, 'LICENSE')) ? ['LICENSE'] : []),
     'docs',
     'examples',
     'packages',

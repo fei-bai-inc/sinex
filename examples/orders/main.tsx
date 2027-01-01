@@ -45,6 +45,12 @@ function Dispatch() {
   }, [selected])
   const ready = !!state
   useEffect(() => {
+    // A frozen document can resume without a visible-state transition.
+    const resume = () => retry((n) => n + 1)
+    document.addEventListener('resume', resume)
+    return () => document.removeEventListener('resume', resume)
+  }, [])
+  useEffect(() => {
     if (!ready) return
     if (!online || !active) {
       setBusy(false)

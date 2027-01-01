@@ -15,10 +15,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format:check
-      - run: npm run check
+      - run: npm run release:check
       - run: npm test
-      - run: npm run test:pack
-      - run: npm run test:pack -- --react-native
       - run: npm run sinex -- verify
       - run: npm run sinex -- probe
       - run: npm run restyle -- verify
@@ -106,7 +104,7 @@ jobs:
           node-version: 24
           cache: npm
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libx11-dev xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers
       - run: rustup component add rustfmt clippy
       - run: npm ci
       - run: npm run test:rust
@@ -170,7 +168,7 @@ jobs:
           npm run sinex -- build android --distribute
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify examples/studio/dist/distribution/android/*/*.apk
           SINEX_ANDROID_BUNDLE=1 npm run sinex -- build android --distribute
-          jarsigner -verify examples/studio/dist/distribution/android/*/*.aab | grep 'jar verified'
+          jarsigner -J-Duser.language=en -verify examples/studio/dist/distribution/android/*/*.aab | grep 'jar verified'
       - run: npm run test:network -- --build=android
 
   ios:

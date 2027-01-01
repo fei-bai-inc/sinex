@@ -10,7 +10,12 @@ import { viteOptions } from '../packages/cli/dist/web.js'
 await mkdir('test-results', { recursive: true })
 for (const engine of [chromium, webkit]) {
   const root = await mkdtemp(resolve('test-results/orders-'))
-  const browser = await engine.launch()
+  // Chromium's headless shell cannot restore a frozen document from the back/forward cache.
+  const browser = await engine.launch(
+    engine === chromium
+      ? { channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }
+      : {},
+  )
   let server
   try {
     for (const file of ['index.html', 'main.tsx', 'orders.css', 'sinex.config.mts']) {
@@ -62,27 +67,41 @@ for (const engine of [chromium, webkit]) {
     const input = page.getByRole('textbox', { name: 'New work order' })
     await expect(input).toHaveValue('Rebind atlas')
     await expect(page.getByRole('status')).toHaveText('Up to date')
-    if (engine === chromium) {
-      const session = await context.newCDPSession(page)
-      const refresh = page.waitForResponse((response) => response.url() === url + 'api/orders')
-      await session.send('Page.setWebLifecycleState', { state: 'frozen' })
-      await session.send('Page.setWebLifecycleState', { state: 'active' })
-      await page.bringToFront()
-      assert.equal((await refresh).status(), 200)
-    }
-    await page.evaluate(async () => {
-      await navigator.serviceWorker.ready
-    })
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-    await context.setOffline(true)
+    if (engine === chromium) {
+      const documentStart = await page.evaluate(() => performance.timeOrigin)
+      await page.goto(url + 'sinex-icon.svg')
+      const refresh = page.waitForResponse(
+        (response) => new URL(response.url()).pathname === '/api/orders',
+      )
+      await page.goBack({ waitUntil: 'commit' })
+      assert.equal(await page.evaluate(() => performance.timeOrigin), documentStart)
+      assert.equal((await refresh).status(), 200)
+      await expect(page.getByRole('status')).toHaveText('Up to date')
+    }
+    // WebKit's offline emulation blocks navigation before service worker dispatch.
+    // Stop the origin instead, including the SQLite connection.
+    if (engine === webkit) {
+      await server.close()
+      server = undefined
+      await assert.rejects(fetch(url))
+    } else await context.setOffline(true)
     await page.keyboard.press('Tab')
     await expect(input).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByText('Pending · Rebind atlas')).toBeVisible()
     await page.reload()
     await expect(page.getByText('Pending · Rebind atlas')).toBeVisible()
+    if (engine === webkit) {
+      await expect(page.getByRole('status')).toHaveText('Sync failed. Retry when connected.')
+      server = await preview({
+        ...options,
+        preview: { host: '127.0.0.1', port: Number(new URL(url).port), strictPort: true },
+      })
+    }
     const put = page.waitForRequest((r) => r.method() === 'PUT')
-    await context.setOffline(false)
+    if (engine === webkit) await page.getByRole('button', { name: 'Retry sync' }).click()
+    else await context.setOffline(false)
     const request = await put
     await expect(page.getByRole('status')).toHaveText('Sending order…')
     await expect(page.getByRole('button', { name: 'Send order' })).toBeDisabled()

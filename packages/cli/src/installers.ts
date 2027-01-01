@@ -90,6 +90,7 @@ export async function linuxInstaller(c: Config, payload: string, out: string, ru
     `Package: ${c.id}
 Version: ${c.version}-${c.buildNumber}
 Architecture: ${arch}
+Depends: libxkbcommon-x11-0, libx11-6, libxi6, libxrandr2, libxcursor1, libvulkan1 | libegl1
 Maintainer: ${process.env.SINEX_MAINTAINER}
 Description: ${c.name}
 `,

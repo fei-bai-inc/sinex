@@ -1,6 +1,7 @@
 # @sinex/cli
 
 Build portable React applications for native GPU hosts, browsers and mini-programs. Node.js 22.13+ is required.
+After the matching SDK and CLI are published, use `npm exec --package=@sinex/cli@0.1.0 -- sinex create my-app`, then run `npm install` and `npm run dev` inside `my-app`. For an unpublished checkout use the workspace command below.
 
 ```ts
 import { defineConfig } from '@sinex/cli'

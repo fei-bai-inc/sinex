@@ -12,33 +12,39 @@ import type {
 
 const clear: Color = '#00000000'
 const emptyStyle: Style = {}
-const geometry = [
-  'width',
-  'height',
-  'minHeight',
-  'maxWidth',
-  'direction',
-  'padding',
-  'paddingX',
-  'paddingY',
-  'gap',
-  'justify',
-  'align',
-  'flex',
-  'fontSize',
-] as const
-const visual = [
-  'background',
-  'color',
-  'borderColor',
-  'borderWidth',
-  'radius',
-  'textAlign',
-  'weight',
-  'fontSize',
-  'transitionMs',
-  'animateLayout',
-] as const
+// Inline styles are often recreated for every sibling, even on a one-row update.
+// Fixed property reads avoid two key scans and their callbacks per host node.
+function layoutChanged(a: Style, b: Style) {
+  return (
+    a.width !== b.width ||
+    a.height !== b.height ||
+    a.minHeight !== b.minHeight ||
+    a.maxWidth !== b.maxWidth ||
+    a.direction !== b.direction ||
+    a.padding !== b.padding ||
+    a.paddingX !== b.paddingX ||
+    a.paddingY !== b.paddingY ||
+    a.gap !== b.gap ||
+    a.justify !== b.justify ||
+    a.align !== b.align ||
+    a.flex !== b.flex ||
+    a.fontSize !== b.fontSize
+  )
+}
+function paintChanged(a: Style, b: Style) {
+  return (
+    a.background !== b.background ||
+    a.color !== b.color ||
+    a.borderColor !== b.borderColor ||
+    a.borderWidth !== b.borderWidth ||
+    a.radius !== b.radius ||
+    a.textAlign !== b.textAlign ||
+    a.weight !== b.weight ||
+    a.fontSize !== b.fontSize ||
+    a.transitionMs !== b.transitionMs ||
+    a.animateLayout !== b.animateLayout
+  )
+}
 const finite = (value: number | undefined, fallback = 0) =>
   Number.isFinite(value) ? Math.max(0, value!) : fallback
 const adjust = (space: number, align?: Align | 'between') =>
@@ -170,14 +176,17 @@ export class Item {
     if (
       visible !== this.visible ||
       old.layoutLines !== next.layoutLines ||
-      (prev !== style && geometry.some((key) => prev[key] !== style[key])) ||
-      a?.top !== b?.top ||
-      a?.column !== b?.column ||
-      a?.offset !== b?.offset ||
-      a?.rangeStart !== b?.rangeStart ||
-      a?.rangeEnd !== b?.rangeEnd ||
-      a?.earliest !== b?.earliest ||
-      a?.latest !== b?.latest
+      (prev !== style && layoutChanged(prev, style)) ||
+      (a !== b &&
+        (!a ||
+          !b ||
+          a.top !== b.top ||
+          a.column !== b.column ||
+          a.offset !== b.offset ||
+          a.rangeStart !== b.rangeStart ||
+          a.rangeEnd !== b.rangeEnd ||
+          a.earliest !== b.earliest ||
+          a.latest !== b.latest))
     )
       this.invalidate()
     if (
@@ -192,7 +201,7 @@ export class Item {
       (this.type === 'sx-input' &&
         (prev.paddingX !== style.paddingX || prev.padding !== style.padding)) ||
       next.disabled !== old.disabled ||
-      (prev !== style && visual.some((key) => prev[key] !== style[key]))
+      (prev !== style && paintChanged(prev, style))
     )
       this.scene.dirty.add(this)
   }

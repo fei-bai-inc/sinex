@@ -207,12 +207,10 @@ const probes = {
 
 export async function start(name, root) {
   if (name === 'react-i18next')
-    await i18next
-      .use(initReactI18next)
-      .init({
-        lng: 'en',
-        resources: { en: { translation: { title: 'Orders' } }, zh: { translation: { title: '工单' } } },
-      })
+    await i18next.use(initReactI18next).init({
+      lng: 'en',
+      resources: { en: { translation: { title: 'Orders' } }, zh: { translation: { title: '工单' } } },
+    })
   const Probe = probes[name]
   return mount(root, <Probe />)
 }

@@ -1,6 +1,7 @@
 {
   "name": "@sinex/cli",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Build one React application for web, iOS, Android and desktop",
   "repository": {
     "type": "git",

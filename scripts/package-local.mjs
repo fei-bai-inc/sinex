@@ -4,7 +4,6 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   copyFileSync,
-  existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -90,7 +89,7 @@ try {
     '.prettierrc.json',
     '.prettierignore',
     'README.md',
-    ...(existsSync(join(root, 'LICENSE')) ? ['LICENSE'] : []),
+    'LICENSE',
     'docs',
     'examples',
     'packages',
@@ -176,6 +175,7 @@ try {
         .map(([path, { version, license, integrity }]) => ({ path, version, license, integrity }))
       const manifest = { revision, packages, dependencies }
       writeFileSync(join(kit, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+      copyFileSync(join(root, 'LICENSE'), join(kit, 'LICENSE'))
       copyFileSync(join(root, 'rust-toolchain.toml'), join(kit, 'rust-toolchain.toml'))
       copyFileSync(join(root, 'packages/cli/native/Cargo.lock'), join(kit, 'Cargo.lock'))
       pack(sdk.slice(6), temp, sdk)

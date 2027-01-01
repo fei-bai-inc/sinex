@@ -44,6 +44,7 @@ async function create(folder: string | undefined, local: boolean, reactNative: b
     throw new Error('--local requires the built Sinex workspace')
   await mkdir(dir, { recursive: true })
   await cp(join(templates, 'app'), dir, { recursive: true })
+  await cp(join(source, 'LICENSE'), join(dir, 'LICENSE'))
   await rename(join(dir, 'gitignore'), join(dir, '.gitignore'))
   const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'))
   pkg.name = name

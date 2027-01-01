@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const registry = 'https://registry.npmjs.org/'
 const publish = process.argv.includes('--publish')
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
-const { version } = json('package.json')
+const root = json('package.json')
+const { version } = root
 const lock = json('package-lock.json')
 const sdk = json('packages/sinex/package.json')
 const cli = json('packages/cli/package.json')
@@ -30,13 +31,9 @@ for (const pin of [
 ]) {
   assert.equal(pin, version, `Expected the SDK, CLI, template and lockfile to use ${version}`)
 }
-const license = existsSync('LICENSE') && readFileSync('LICENSE', 'utf8').trim()
-if (!license || !sdk.license || sdk.license === 'UNLICENSED' || sdk.license !== cli.license) {
-  const message =
-    'Publication blocked until the owner approves LICENSE and matching package license fields'
-  if (publish) throw Error(message)
-  console.warn(message)
-}
+const license = readFileSync('LICENSE', 'utf8')
+assert.match(license, /^MIT License\r?\n/)
+for (const pkg of [root, sdk, cli, app, adapter]) assert.equal(pkg.license, 'MIT', pkg.name)
 const dir = mkdtempSync(join(tmpdir(), 'sinex-npm-'))
 const npm = (...args) =>
   execFileSync(process.execPath, [process.env.npm_execpath, ...args], {
@@ -51,7 +48,7 @@ try {
   ]) {
     assert.equal(pkg.publishConfig.access, 'public')
     assert.equal(pkg.publishConfig.registry, registry)
-    if (license) assert.equal(readFileSync(join(workspace, 'LICENSE'), 'utf8').trim(), license)
+    assert.equal(readFileSync(join(workspace, 'LICENSE'), 'utf8'), license, workspace)
     const [pack] = JSON.parse(
       npm('pack', '-w', workspace, '--ignore-scripts', '--json', '--pack-destination', dir),
     )
@@ -61,7 +58,7 @@ try {
         assert.ok(files.has(file.slice(2)), 'Missing export ' + file)
       }
     }
-    if (license) assert.ok(files.has('LICENSE'))
+    assert.ok(files.has('LICENSE'), `Missing LICENSE in ${pack.id}`)
     for (const path of files)
       assert.doesNotMatch(
         path,

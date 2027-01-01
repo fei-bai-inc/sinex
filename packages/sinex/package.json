@@ -1,6 +1,7 @@
 {
   "name": "sinex",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Cross-platform application runtime and UI for standard React",
   "repository": {
     "type": "git",

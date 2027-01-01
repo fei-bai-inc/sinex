@@ -34,3 +34,7 @@ npm run dev
 - 追加小程序页面可设置 `miniPages: [{ path: 'pages/detail/index', entry: 'Detail.tsx' }]`，并从 Detail.tsx 默认导出 React 组件。使用 `runtime.invoke('page.push', { path: '/pages/detail/index', query: { id: '2' } })` 跳转。在详情页用 `usePage().query.id` 读取参数。
 
 这是实验版框架。请在目标设备上验证字体、系统交互、滚动、权限与网络，并为正式发布单独准备签名和平台配置。
+
+## 许可
+
+起步项目默认采用 [MIT 许可](LICENSE)。分发模板或 Sinex 的副本或实质性部分时，请保留版权声明和许可声明。你可以为自己的新增代码选择条款。第三方依赖和字体的许可声明需按各自条款保留。

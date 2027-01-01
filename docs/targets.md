@@ -146,6 +146,14 @@ npm run sinex -- build android --release
 
 当前 ABI 为 arm64-v8a，minSdk 为 28，原生链接器最大页大小设为 16 KiB。生成工程放在 `.sinex/gpu/android`。应用使用 NativeActivity 和原生 Surface，Java 层负责窗口安全区、输入法和虚拟无障碍节点。默认模板没有网络权限。启用 `nativeHttp` 后才加入 INTERNET 权限和客户端。
 
+### 分发许可
+
+分发含有 Sinex 自有代码副本或实质性部分的应用时，随产品保留 [MIT 版权和许可声明](../LICENSE)。源码包、SDK 压缩包、两个 npm 包以及 `sinex create` 生成的项目均附带 `LICENSE`。打包最终应用时，请确认用户能在发行文件或应用内的许可页面查看这些声明。
+
+第三方 npm 和 Cargo 依赖分别适用上游条款。SDK 的 `manifest.json` 记录 npm 锁文件中的许可元数据，分发方还需按实际打包的依赖核对原始声明、许可全文和其他义务。
+
+字体单独遵循 SIL Open Font License 1.1。请按实际包含的字体保留 [Manrope](../packages/cli/templates/fonts/Manrope-OFL.txt)、[Noto Emoji](../packages/cli/templates/fonts/NotoEmoji-OFL.txt) 和 [Noto Sans SC](../packages/cli/templates/fonts/NotoSansSC-OFL.txt) 的原始声明。自定义字体需提供对应的 `fallbackFontLicense`，并确认嵌入和再分发权限。
+
 ### 候选版本验收
 
 仓库通过 `rust-toolchain.toml` 固定 Rust 1.94.1、Clippy 和 rustfmt。周一的独立任务检查最新 stable。PR 的 `release-gate` 汇总应用、Web、桌面、移动构建与 React 检查，离线报告单独运行。由仓库管理员将 `release-gate` 设为 main 必需检查。以下命令在应用根目录运行，密钥由发布方在受控构建机注入，不要写入仓库、命令参数或公开产物。

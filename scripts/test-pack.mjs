@@ -23,6 +23,11 @@ try {
   assert.match(pkg.dependencies.sinex, /^file:vendor\//)
   assert.equal(pkg.dependencies['react-native'], compat ? 'file:vendor/react-native' : undefined)
   npm('install', '--ignore-scripts', '--no-fund', '--no-audit', '--prefer-offline')
+  const license = await readFile(join(root, 'LICENSE'), 'utf8')
+  for (const dir of [app, join(app, 'node_modules/sinex'), join(app, 'node_modules/@sinex/cli')]) {
+    assert.equal(await readFile(join(dir, 'LICENSE'), 'utf8'), license, dir)
+    assert.equal(JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')).license, 'MIT', dir)
+  }
   run(app, join(app, 'node_modules/typescript/bin/tsc'), '--noEmit', '--skipLibCheck', 'false')
   npm('run', 'build')
   npm('run', 'sinex', '--', 'build', 'wechat')
@@ -69,6 +74,8 @@ try {
     cli + 'templates/android/src/main/AndroidManifest.xml',
     cli + 'templates/fonts/SinexSC.ttf',
     cli + 'templates/fonts/SinexSC.woff2',
+    cli + 'templates/fonts/Manrope-OFL.txt',
+    cli + 'templates/fonts/NotoEmoji-OFL.txt',
     cli + 'templates/fonts/NotoSansSC-OFL.txt',
     cli + 'templates/ios-fields.m',
     cli + 'templates/android/src/main/java/dev/sinex/EditorLayer.java',

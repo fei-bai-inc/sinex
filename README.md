@@ -148,9 +148,9 @@ npm run bench -- --headless
 
 ### 公开 npm 发布
 
-`npm run release:check` 检查类型、普通与 React Native 两种独立安装、双包名称和版本、模板依赖、锁文件、导出文件及打包内容，然后对两个实际 tarball 执行 `npm publish --dry-run`。CI 只做预检。缺少许可时会明确提示阻断发布。
+`npm run release:check` 检查类型、普通与 React Native 两种独立安装、双包名称和版本、模板依赖、锁文件、导出文件和 MIT 许可。根目录与两个包的 `LICENSE` 必须一致。预检对两个实际 tarball 执行 `npm publish --dry-run`，CI 不会发布。
 
-发布方须先确认项目许可，将批准的全文保存在根目录、`packages/sinex` 和 `packages/cli` 的 `LICENSE`，在两包中声明相同的 SPDX 标识并同步锁文件。确认拥有 `sinex` 和 `@sinex/cli` 的公开发布权限、登录 npm 并配置双因素认证后，从通过验收的干净提交执行 `npm run release:public`。该命令会实际公开发布，先 SDK 后 CLI。两个包无法原子发布。中断后仅当已发布 tarball 的完整性摘要匹配才会跳过该包，否则停止。发布后用 `npm view sinex@0.1.0 dist.integrity` 和 `npm view @sinex/cli@0.1.0 dist.integrity` 对照预检输出。
+确认拥有 `sinex` 和 `@sinex/cli` 的公开发布权限、登录 npm 并配置双因素认证后，从通过验收的干净提交执行 `npm run release:public`。该命令会实际公开发布，先 SDK 后 CLI。两个包无法原子发布。中断后仅当已发布 tarball 的完整性摘要匹配才会跳过该包，否则停止。发布后用 `npm view sinex@0.1.0 dist.integrity` 和 `npm view @sinex/cli@0.1.0 dist.integrity` 对照预检输出。
 
 ### 导出给其他开发者
 
@@ -158,13 +158,17 @@ npm run bench -- --headless
 
 `sinex-sdk-<版本>-<提交前缀>.zip` 提供配套的 SDK 和 CLI 本地包、`manifest.json`、Rust 工具链和 Cargo 锁文件。先通过可信渠道核对 `SHA256SUMS`，再校验清单里的 npm SHA-512。首次安装仍需第三方依赖源。升级时把两个包一起放进新版本目录，更新项目中对应的 `file:` 依赖，保留上一版清单、包和锁文件以便用 `npm ci` 回退。PR 的 `test:distribution` 会从基线起步应用试装候选双包并回退。版本号相同时用提交与完整性摘要区分构建。
 
-仓库尚无项目授权文本，字体 OFL 只适用于对应字体。工作区依赖清单记录 npm 锁文件声明的许可信息，仍需权利人确认框架商用与再分发条款，并按实际出货依赖复核 npm、Cargo 和字体的声明及许可全文。未经确认请勿对外分发。
-
 `npm run test:orders` 在 Chromium 和 WebKit 上运行 [Dispatch 工单示例](examples/orders/main.tsx)。从仓库根目录运行 `npm run build:lib`，再进入 `examples/orders` 执行 `node ../../packages/cli/bin.mjs dev`。本机 SQLite 服务仅用于验收，未接用户认证，请保持回环地址。版本迁移、真机边界和签名步骤见[目标说明](docs/targets.md#候选版本验收)。
 
 在 Mac 上构建完示例和检测页后，运行 `npm run package:local -- --apps` 可附上已检查的示例应用。`sinex-mini-programs.zip` 包含三个示例各五套目录，另有五个独立检测页。每个 `dist/<目标>` 或 `dist/_probe/<目标>` 都是独立导入的项目。`sinex-stride.zip` 包含训练日志的 Web、macOS、iOS 和 Android 产物。iOS 应用用于模拟器，Android APK 使用调试签名，macOS 应用是 Apple Silicon 本地构建。脚本不会上传或发布任何内容。
 
 安装 Playwright Chromium 后，用 `npm run test:distribution` 对本机刚生成的包做校验。它会解压并运行所含代码，在空目录安装三个项目，打开开发服务器实际操作两个独立应用，再复核源码测试与报告。对照本次截图使用的项目时，可以在带应用的分发包上运行 `npm run test:distribution -- --verify-files`，逐个核对微信和抖音六个示例目录里的文件名和 SHA-256。请只对可信的本地构建运行。
+
+### 许可
+
+Sinex 自有代码、SDK、CLI 和起步模板采用 [MIT 许可](LICENSE)，允许商用、修改和再分发。软件副本或实质性部分须保留版权声明和许可声明。`sinex create` 在新项目中附带 `LICENSE` 并默认声明 `MIT`。应用作者可为自己的新增代码选择条款。
+
+第三方依赖和字体沿用各自的许可。Manrope、Noto Emoji 和 Noto Sans SC 的声明见[字体目录](packages/cli/templates/fonts)。分发前按[目标说明](docs/targets.md#分发许可)复核实际包含的依赖和资源。
 
 ### 工程结构
 

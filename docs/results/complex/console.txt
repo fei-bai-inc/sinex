@@ -1,0 +1,155 @@
+
+> sinex-workspace@0.1.0 test:complex
+> npm run build:lib && node scripts/test-complex.mjs
+
+
+> sinex-workspace@0.1.0 build:lib
+> tsc -b packages/sinex packages/cli
+
+通过 G scoring-edges 
+通过 V1 10000-fixed 
+通过 V1 10000-mixed 
+通过 V1 100000-fixed 
+通过 V1 100000-mixed 
+通过 V2 depth-0-nodes-100 
+通过 V2 depth-0-nodes-100-bytes 
+通过 V2 depth-0-nodes-1000 
+通过 V2 depth-0-nodes-1000-bytes 
+通过 V2 depth-0-nodes-5000 
+通过 V2 depth-0-nodes-5000-bytes 
+通过 V2 depth-0-nodes-10000 
+通过 V2 depth-0-nodes-10000-bytes 
+通过 V2 depth-32-nodes-100 
+通过 V2 depth-32-nodes-100-bytes 
+通过 V2 depth-32-nodes-1000 
+通过 V2 depth-32-nodes-1000-bytes 
+通过 V2 depth-32-nodes-5000 
+通过 V2 depth-32-nodes-5000-bytes 
+通过 V2 depth-32-nodes-10000 
+通过 V2 depth-32-nodes-10000-bytes 
+通过 F1 C replay-direct 
+失败 F1 C direct-wrong-version AssertionError [ERR_ASSERTION]: Missing expected exception.
+失败 F1 direct-oversized AssertionError [ERR_ASSERTION]: oversized setData: 1050196 bytes
+通过 F1 C replay-coalesce 
+通过 F1 C coalesce-wrong-version 
+失败 F1 coalesce-oversized AssertionError [ERR_ASSERTION]: oversized setData: 1050196 bytes
+通过 F1 transport-write-failure 
+失败 F1 dropped-ack Error: Sinex adapter · missing ACK, recover latest edit or report transport failure · paint count expected 10, received 9
+通过 C first-difference 
+通过 N1 N2 page-stack-query-rejection 
+失败 N1 same-path-independent-pushes AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+失败 N1 double-submit-before-ack AssertionError [ERR_ASSERTION]: one unresolved navigation per target
+通过 S1 retained-100 
+通过 S1 restore-100 
+通过 S3 late-reply-after-unload 
+失败 S3 late-input-after-host-reuse AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+通过 X1 tabs-eviction 
+通过 N1 chromium-history-png 
+通过 N1 chromium-history 
+通过 N2 chromium-guarded-link-png 
+通过 N2 chromium-guarded-link 
+通过 N2 chromium-dispatch-link-png 
+失败 N2 chromium-dispatch-link AssertionError [ERR_ASSERTION]: expected detail for 12345678-1234-1234-1234-123456789012, got Dispatch,Confirmed orders
+通过 S2 chromium-layers-tab-png 
+通过 S2 chromium-layers-tab 
+通过 S2 chromium-layers-return-png 
+通过 S2 chromium-layers-return 
+通过 X1 chromium-independent-column-scroll-png 
+失败 X1 chromium-independent-column-scroll AssertionError [ERR_ASSERTION]: wheel over left list moved the right list
+通过 X1 chromium-late-image-font-anchor-png 
+失败 X1 chromium-late-image-font-anchor AssertionError [ERR_ASSERTION]: late measurement moved the order anchor
+通过 V1 chromium-window-tail-png 
+通过 V1 chromium-window-tail 
+通过 V2 chromium-mount-100 
+通过 V2 chromium-mount-1000 
+通过 V2 chromium-mount-5000 
+通过 V2 chromium-mount-10000-png 
+通过 V2 chromium-mount-10000 
+通过 L1 chromium-image-failure 
+通过 L1 chromium-batch-under 
+通过 L1 chromium-batch-exact 
+通过 L1 chromium-batch-over 
+通过 L1 chromium-batch-empty 
+通过 L1 chromium-batch-timeout 
+通过 L1 chromium-batch-many-png 
+通过 L1 chromium-batch-many 
+通过 L1 chromium-batch-cancel 
+通过 N1 webkit-history-png 
+通过 N1 webkit-history 
+通过 N2 webkit-guarded-link-png 
+通过 N2 webkit-guarded-link 
+通过 N2 webkit-dispatch-link-png 
+失败 N2 webkit-dispatch-link AssertionError [ERR_ASSERTION]: expected detail for 12345678-1234-1234-1234-123456789012, got Dispatch,Confirmed orders
+通过 S2 webkit-layers-tab-png 
+失败 S2 webkit-layers-tab Error: expect(locator).toBeFocused() failed
+通过 S2 webkit-layers-return-png 
+通过 S2 webkit-layers-return 
+通过 X1 webkit-independent-column-scroll-png 
+失败 X1 webkit-independent-column-scroll AssertionError [ERR_ASSERTION]: wheel over left list moved the right list
+通过 X1 webkit-late-image-font-anchor-png 
+失败 X1 webkit-late-image-font-anchor AssertionError [ERR_ASSERTION]: late measurement moved the order anchor
+通过 V1 webkit-window-tail-png 
+通过 V1 webkit-window-tail 
+通过 V2 webkit-mount-100 
+通过 V2 webkit-mount-1000 
+通过 V2 webkit-mount-5000 
+通过 V2 webkit-mount-10000-png 
+通过 V2 webkit-mount-10000 
+通过 L1 webkit-image-failure 
+通过 L1 webkit-batch-under 
+通过 L1 webkit-batch-exact 
+通过 L1 webkit-batch-over 
+通过 L1 webkit-batch-empty 
+通过 L1 webkit-batch-timeout 
+通过 L1 webkit-batch-many-png 
+通过 L1 webkit-batch-many 
+通过 L1 webkit-batch-cancel 
+通过 L2 routes-2-cold 
+失败 L2 routes-2-split AssertionError [ERR_ASSERTION]: private order pages must ship outside the main package
+失败 L2 routes-2-private AssertionError [ERR_ASSERTION]: private routes evaluated while entering Home
+通过 L2 wcc-wcsc-2 
+失败 L2 missing node:fs:624
+失败 L2 wrong-version AssertionError [ERR_ASSERTION]: expected recovery UI, received v1 order 1
+通过 L2 whole-build-upgrade-rollback 
+通过 L2 routes-20-cold 
+失败 L2 routes-20-split AssertionError [ERR_ASSERTION]: private order pages must ship outside the main package
+失败 L2 routes-20-private AssertionError [ERR_ASSERTION]: private routes evaluated while entering Home
+通过 L2 wcc-wcsc-20 
+通过 L2 routes-100-cold 
+失败 L2 routes-100-split AssertionError [ERR_ASSERTION]: private order pages must ship outside the main package
+失败 L2 routes-100-private AssertionError [ERR_ASSERTION]: private routes evaluated while entering Home
+通过 L2 wcc-wcsc-100 
+通过 F1 C sx-and-ack-schedules 
+通过 F1 C sx-encoder 
+通过 F1 C scene-rust 
+通过 S3 external-runtime 
+通过 N1 N2 page-dialects 
+失败 S1 S3 L1 chromium-dispatch-1.0-to-1.1 AssertionError [ERR_ASSERTION]: chromium-dispatch-1.0-to-1.1 failed, see stdout and stderr
+通过 S1 S3 L1 webkit-dispatch-1.0-to-1.1 
+通过 S1 S3 L1 orders-webkit-png 
+通过 R C router-hook-form-query 
+通过 R C restyle 
+通过 R rn-facade 
+通过 P recorded-emulator-only 
+┌─────────┬──────────────────┬──────────┬────────┬──────────┬──────────┬──────────┬──────────┬────────────┬──────────┬─────────────┬──────────┐
+│ (index) │ title            │ priority │ local  │ replay   │ build    │ web      │ vendor   │ screenshot │ device   │ performance │ release  │
+├─────────┼──────────────────┼──────────┼────────┼──────────┼──────────┼──────────┼──────────┼────────────┼──────────┼─────────────┼──────────┤
+│ N1      │ '多实例栈与拒绝' │ 'P0'     │ '失败' │ '失败'   │ '未验证' │ '通过'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '失败'   │
+│ N2      │ '冷暖深链与授权' │ 'P0'     │ '失败' │ '通过'   │ '未验证' │ '失败'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '失败'   │
+│ S1      │ '工单往返与重建' │ 'P0'     │ '失败' │ '通过'   │ '未验证' │ '失败'   │ '未验证' │ '未验证'   │ '未验证' │ '未验证'    │ '失败'   │
+│ S2      │ '双层弹窗与返回' │ 'P0'     │ '失败' │ '未验证' │ '未验证' │ '失败'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '失败'   │
+│ S3      │ '异步隔离与回收' │ 'P0'     │ '失败' │ '失败'   │ '未验证' │ '失败'   │ '未验证' │ '未验证'   │ '未验证' │ '未验证'    │ '失败'   │
+│ V1      │ '窗口化与命中'   │ 'P0'     │ '通过' │ '通过'   │ '未验证' │ '通过'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '未验证' │
+│ V2      │ '常驻混合树'     │ 'P0'     │ '通过' │ '通过'   │ '未验证' │ '通过'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '未验证' │
+│ F1      │ '增量与背压'     │ 'P0'     │ '失败' │ '失败'   │ '未验证' │ '未验证' │ '未验证' │ '未验证'   │ '未验证' │ '未验证'    │ '失败'   │
+│ L1      │ '首批与故障恢复' │ 'P0'     │ '失败' │ '未验证' │ '未验证' │ '失败'   │ '未验证' │ '未验证'   │ '未验证' │ '未验证'    │ '失败'   │
+│ L2      │ '路由分包与回退' │ 'P1'     │ '失败' │ '未验证' │ '失败'   │ '未验证' │ '通过'   │ '未验证'   │ '未验证' │ '未验证'    │ '失败'   │
+│ X1      │ '标签与动态行高' │ 'P1'     │ '失败' │ '通过'   │ '未验证' │ '失败'   │ '未验证' │ '通过'     │ '未验证' │ '未验证'    │ '失败'   │
+└─────────┴──────────────────┴──────────┴────────┴──────────┴──────────┴──────────┴──────────┴────────────┴──────────┴─────────────┴──────────┘
+{
+  claims: { ecosystem: '未验证', consistency: '失败', sota: '未验证' },
+  pr: '失败',
+  releaseGate: '失败',
+  exit: 1,
+  evidence: './test-results/complex-Sh7iWa'
+}

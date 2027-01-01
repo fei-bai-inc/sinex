@@ -1,0 +1,48 @@
+{
+  "started": "2027-01-01T06:45:14.611Z",
+  "finished": "2027-01-01T06:46:48.542Z",
+  "platform": [
+    "darwin",
+    "27.2.0",
+    "arm64",
+    "Apple M2 Max"
+  ],
+  "node": "v26.11.1",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-reconciler": "0.34.0",
+    "react-hook-form": "7.94.0",
+    "react-router": "8.5.5",
+    "@tanstack/react-query": "5.109.0",
+    "@shopify/restyle": "2.4.5",
+    "zustand": "5.1.1",
+    "@playwright/test": "1.58.2"
+  },
+  "revision": "0a138ffb6025d4234f69b407826517b2ff86d35e",
+  "command": [
+    "npm",
+    "run",
+    "test:complex",
+    "--"
+  ],
+  "exit": 1,
+  "index": 106,
+  "result": {
+    "ids": [
+      "S1",
+      "S3",
+      "L1"
+    ],
+    "name": "dispatch-1.0-to-1.1",
+    "layer": "web",
+    "data": {
+      "command": "node scripts/test-orders.mjs",
+      "stdout": "Sinex private diagnostics → ./test-results/orders-BC3zoe/.sinex/releases/web/dev.sinex.orders-1.0.0-1-QKp8aU\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-X18y7b1T.js   227.29 kB │ gzip: 71.88 kB │ map: 1,084.14 kB\n\n✓ built in 91ms\n\nSinex · web → ./test-results/orders-BC3zoe/dist/web\nSinex private diagnostics → ./test-results/orders-BC3zoe/.sinex/releases/web/dev.sinex.orders-1.1.0-2-aa98zk\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-Cq6hd8cX.js   227.30 kB │ gzip: 71.88 kB │ map: 1,084.16 kB\n\n✓ built in 104ms\n\nSinex · web → ./test-results/orders-BC3zoe/dist/web\nchromium 145.0.7632.6 - main:\n  - text: FIELDWORK WORKSHOP / 1.1\n  - heading \"Dispatch\" [level=1]\n  - status: Up to date\n  - text: New work order\n  - textbox \"New work order\"\n  - button \"Send order\" [disabled]\n  - heading \"Confirmed orders\" [level=2]\n  - button \"Oldest first\"\n  - list:\n    - listitem:\n      - button \"Rebind atlas\"\n  - button \"Retry sync\"\nSinex private diagnostics → ./test-results/orders-FgOU1p/.sinex/releases/web/dev.sinex.orders-1.0.0-1-c0iyFp\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-X18y7b1T.js   227.29 kB │ gzip: 71.88 kB │ map: 1,084.14 kB\n\n✓ built in 108ms\n\nSinex · web → ./test-results/orders-FgOU1p/dist/web\nSinex private diagnostics → ./test-results/orders-FgOU1p/.sinex/releases/web/dev.sinex.orders-1.1.0-2-Nuce0M\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-Cq6hd8cX.js   227.30 kB │ gzip: 71.88 kB │ map: 1,084.16 kB\n\n✓ built in 76ms\n\nSinex · web → ./test-results/orders-FgOU1p/dist/web\nwebkit 26.0 - main:\n  - text: FIELDWORK WORKSHOP / 1.1\n  - heading \"Dispatch\" [level=1]\n  - status: Up to date\n  - text: New work order\n  - textbox \"New work order\"\n  - button \"Send order\" [disabled]\n  - heading \"Confirmed orders\" [level=2]\n  - button \"Oldest first\"\n  - list:\n    - listitem:\n      - button \"Rebind atlas\"\n  - button \"Retry sync\"\n",
+      "stderr": "",
+      "exit": 0
+    },
+    "status": "通过",
+    "elapsedMs": 23690.249416
+  }
+}

@@ -90,6 +90,25 @@ jobs:
       - run: npm run test:parity -- --web
       - run: npm run test:parity -- --canvas
 
+  complex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:complex -- --pr
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: complex-ui
+          path: test-results/complex-*/
+          if-no-files-found: error
+
   desktop:
     strategy:
       fail-fast: false
@@ -188,7 +207,7 @@ jobs:
       - run: npm run test:network -- --build=ios
 
   release-gate:
-    needs: [react, applications, web, desktop, android, ios]
+    needs: [react, applications, web, desktop, android, ios, complex]
     if: always()
     runs-on: ubuntu-24.04
     steps:

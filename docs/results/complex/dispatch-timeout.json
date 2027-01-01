@@ -1,0 +1,48 @@
+{
+  "started": "2027-01-01T06:52:05.334Z",
+  "finished": "2027-01-01T06:55:53.390Z",
+  "platform": [
+    "darwin",
+    "27.2.0",
+    "arm64",
+    "Apple M2 Max"
+  ],
+  "node": "v26.11.1",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-reconciler": "0.34.0",
+    "react-hook-form": "7.94.0",
+    "react-router": "8.5.5",
+    "@tanstack/react-query": "5.109.0",
+    "@shopify/restyle": "2.4.5",
+    "zustand": "5.1.1",
+    "@playwright/test": "1.58.2"
+  },
+  "revision": "249392daedfc1f0c25fd700c43778f865a864a8a",
+  "command": [
+    "npm",
+    "run",
+    "test:complex"
+  ],
+  "exit": 1,
+  "index": 115,
+  "result": {
+    "ids": [
+      "S1",
+      "S3",
+      "L1"
+    ],
+    "name": "dispatch-1.0-to-1.1",
+    "layer": "web",
+    "data": {
+      "command": "node scripts/test-orders.mjs",
+      "stdout": "Sinex private diagnostics → ./test-results/orders-tSOhlt/.sinex/releases/web/dev.sinex.orders-1.0.0-1-uEc8Ov\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-X18y7b1T.js   227.29 kB │ gzip: 71.88 kB │ map: 1,084.14 kB\n\n✓ built in 89ms\n\nSinex · web → ./test-results/orders-tSOhlt/dist/web\nSinex private diagnostics → ./test-results/orders-tSOhlt/.sinex/releases/web/dev.sinex.orders-1.1.0-2-wiQTxg\nvite v8.4.6 building client environment for production...\ntransforming...\n✓ 22 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/web/index.html                   0.46 kB │ gzip:  0.29 kB\ndist/web/assets/index-DjEMwCFV.css    1.07 kB │ gzip:  0.59 kB\ndist/web/sinex-fonts.css             76.84 kB │ gzip: 57.89 kB\ndist/web/assets/index-Cq6hd8cX.js   227.30 kB │ gzip: 71.88 kB │ map: 1,084.16 kB\n\n✓ built in 75ms\n\nSinex · web → ./test-results/orders-tSOhlt/dist/web\n",
+      "stderr": "node:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\npage.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:63719/\", waiting until \"load\"\n\n    at ./scripts/test-orders.mjs:119:16 {\n  name: 'TimeoutError'\n}\n\nNode.js v26.11.1\n",
+      "exit": 1
+    },
+    "status": "失败",
+    "error": "AssertionError [ERR_ASSERTION]: dispatch-1.0-to-1.1 failed, see stdout and stderr\n\n1 !== 0\n\n    at file://./scripts/test-complex.mjs:129:14\n    at run (file://./scripts/test-complex.mjs:87:11)\n    at command (file://./scripts/test-complex.mjs:103:10)\n    at file://./scripts/test-complex.mjs:190:24",
+    "elapsedMs": 62899.58225000001
+  }
+}

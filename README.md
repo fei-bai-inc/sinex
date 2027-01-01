@@ -19,6 +19,7 @@
 | [公共 API](docs/api.md)                      | 控件、布局、资源、平台能力、无界面测试                        |
 | [渲染与扩展](docs/architecture.md)           | 新小程序、新渲染器、构建插件与二进制协议                      |
 | [性能与验证](docs/performance.md)            | 测量方法、原始样本、设备覆盖范围、回归测试                    |
+| [复杂场景门禁](docs/complex-ui-gates.md)     | 11 条可复跑轨迹、三态基线与真机放行条件                       |
 | [框架性能对照](docs/results/peers/README.md) | Flutter、React Native、Android 原生及微信和抖音原生小程序     |
 
 ## 性能对照

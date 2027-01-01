@@ -19,6 +19,7 @@
     "test": "npm run build:lib && node --test tests/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
     "test:orders": "npm run build:lib && node scripts/test-orders.mjs",
+    "test:complex": "npm run build:lib && node scripts/test-complex.mjs",
     "test:dev": "npm run build:lib && node scripts/test-dev.mjs",
     "test:pack": "node scripts/test-pack.mjs",
     "release:check": "npm run check && npm run test:pack && npm run test:pack -- --react-native && node scripts/npm-release.mjs",

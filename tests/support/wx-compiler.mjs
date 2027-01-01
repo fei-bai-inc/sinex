@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
 
-const compiler =
+export const compiler =
   process.env.SINEX_WCC_DIR ??
   '/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/node_modules/wcc-exec'
 

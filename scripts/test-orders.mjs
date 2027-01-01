@@ -2,13 +2,21 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { copyFile, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { parseArgs } from 'node:util'
 import { chromium, expect, webkit } from '@playwright/test'
 import { preview } from 'vite'
 import { readConfig } from '../packages/cli/dist/config.js'
 import { viteOptions } from '../packages/cli/dist/web.js'
 
+const { values } = parseArgs({
+  options: { browser: { type: 'string' }, screens: { type: 'string', default: 'test-results' } },
+})
+const engines = [chromium, webkit].filter(
+  (engine) => values.browser === undefined || engine.name() === values.browser,
+)
+assert.ok(engines.length, `Unknown browser ${values.browser}`)
 await mkdir('test-results', { recursive: true })
-for (const engine of [chromium, webkit]) {
+for (const engine of engines) {
   const root = await mkdtemp(resolve('test-results/orders-'))
   // Chromium's headless shell cannot restore a frozen document from the back/forward cache.
   const browser = await engine.launch(
@@ -121,7 +129,7 @@ for (const engine of [chromium, webkit]) {
     await expect(page.getByRole('listitem')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Rebind atlas' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Oldest first' })).toBeVisible()
-    await page.screenshot({ path: 'test-results/orders-' + engine.name() + '.png' })
+    await page.screenshot({ path: join(values.screens, 'orders-' + engine.name() + '.png') })
     console.log(engine.name(), browser.version(), await page.locator('main').ariaSnapshot())
   } finally {
     await browser.close()

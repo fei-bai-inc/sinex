@@ -39,6 +39,8 @@ test('a missing cell never compensates for failure or becomes a pass', async () 
   const sample = measurements()
   sample.first.pop()
   assert.equal(race('low', sample).status, unknown)
+  sample.first[1].b.bytes = 1024 ** 2 + 1
+  assert.equal(race('low', sample).status, fail)
   const duplicate = measurements()
   duplicate.repeat = duplicate.first
   assert.equal(race('low', duplicate).status, unknown)
@@ -58,6 +60,7 @@ test('bind field decisions to the build and recordings and reject a single wrong
   const device = {
     tier: 'low',
     physical: true,
+    deviceId: 'e'.repeat(64),
     revision: 'v',
     build,
     ramGiB: 4,
@@ -82,18 +85,53 @@ test('bind field decisions to the build and recordings and reject a single wrong
       .split(' ')
       .map((name, ms) => ({ name, ms })),
   }))
-  const score = async () => {
-    const events = await store({ attempts, tier: 'low', id: 'N1', build, video, revision: 'v' })
+  const score = async (measurements) => {
+    const events = await store({
+      attempts,
+      tier: 'low',
+      deviceId: device.deviceId,
+      id: 'N1',
+      build,
+      video,
+      revision: 'v',
+      measurements,
+    })
     device.scenarios.N1 = { events, video }
-    return (await field('low', 'N1', device, 'v', dir)).status
+    return field('low', 'N1', device, 'v', dir)
   }
-  assert.equal(await score(), pass)
+  const sample = measurements()
+  sample.workload = await store('order data and steps')
+  sample.reference = await store('reference package')
+  for (const phase of ['first', 'repeat']) {
+    for (const [round, block] of sample[phase].entries()) {
+      for (const name of ['a', 'aa', 'b']) {
+        block[name] = await store({
+          ...block[name],
+          name,
+          tier: 'low',
+          id: 'N1',
+          phase,
+          round,
+          deviceId: device.deviceId,
+          build: name === 'b' ? build : sample.reference,
+          workload: sample.workload,
+        })
+      }
+      for (const peer of ['nativeview', 'reactnative', 'flutter']) delete block[peer]
+    }
+  }
+  const result = await score(sample)
+  assert.equal(result.status, pass)
+  assert.equal(race('low', result.raw).status, pass)
+  assert.equal(race('low', result.raw, true).status, unknown)
+  sample.repeat[0].b = sample.first[0].b
+  assert.equal(race('low', (await score(sample)).raw).status, unknown)
   attempts[9].steps.pop()
-  assert.equal(await score(), unknown)
+  assert.equal((await score()).status, unknown)
   attempts[0].wrongPage++
-  assert.equal(await score(), fail)
+  assert.equal((await score()).status, fail)
   await writeFile(join(dir, build), 'unrelated package')
-  assert.equal(await score(), unknown)
+  assert.equal((await score()).status, unknown)
 })
 
 test('use measured AA noise, require independent confirmation, keep slow outliers', () => {

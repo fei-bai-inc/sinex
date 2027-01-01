@@ -117,6 +117,23 @@ function Inbox() {
   )
 }
 
+function WindowOrders() {
+  const [selected, select] = useState(null)
+  return (
+    <WindowList
+      count={100000}
+      rowHeight={48}
+      blockSize={6}
+      overscan={6}
+      renderRow={(i) => (
+        <Button style={{ height: 48 }} onPress={() => select(i)}>
+          {(selected === i ? 'Selected ' : 'Order ') + i}
+        </Button>
+      )}
+    />
+  )
+}
+
 function Columns() {
   const [loaded, show] = useState(false)
   const layout = createRowLayout(1000, (i) => (loaded && i === 99 ? 128 : 40))
@@ -144,6 +161,9 @@ function Columns() {
 }
 
 switch (params.get('test')) {
+  case 'window':
+    mount(root, <WindowOrders />)
+    break
   case 'columns':
     mount(root, <Columns />)
     break

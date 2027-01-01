@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { createReadStream } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { median, quantile } from '../peers/stats.mjs'
@@ -89,6 +90,22 @@ export function race(tier, sample, competitors = false) {
   if (!positive(sample?.period) || Math.abs(sample.period - 1000 / 60) > 1 || !digest(sample?.workload))
     return incomplete
   const campaigns = []
+  // A missing reference cannot excuse a measured violation of a hard candidate limit.
+  for (const blocks of [sample.first, sample.repeat]) {
+    if (!Array.isArray(blocks)) continue
+    for (const [round, pair] of blocks.entries()) {
+      const trial = pair?.b
+      if (!digest(trial?.trace)) continue
+      const over = [
+        ['cold', Array.isArray(trial.cold) && trial.cold.some((v) => positive(v) && v > limits.ready)],
+        ['peak', positive(trial.peak) && trial.peak > limits.peak],
+        ['bytes', positive(trial.bytes) && trial.bytes > frameLimit],
+      ]
+        .filter(([, failed]) => failed)
+        .map(([key]) => key)
+      if (over.length) return { status: fail, round, trace: trial.trace, over }
+    }
+  }
   const traces = new Set()
   for (const blocks of [sample.first, sample.repeat]) {
     if (!blocks) break
@@ -160,29 +177,28 @@ const checkpoints = {
   X1: 'tabs columns image font evict restore',
 }
 
-// Manifest references are content-addressed siblings. Never rely on a supplied verdict.
-async function artifact(dir, sha) {
+// Check recordings and packages incrementally. Only the small JSON records need decoding.
+async function artifact(dir, sha, json = false) {
   if (!dir || !digest(sha)) return
   try {
-    const bytes = await readFile(join(dir, sha))
-    if (bytes.length && createHash('sha256').update(bytes).digest('hex') === sha) return bytes
+    const path = join(dir, sha)
+    const hash = createHash('sha256')
+    if (json) {
+      const bytes = await readFile(path)
+      if (hash.update(bytes).digest('hex') === sha) return JSON.parse(bytes)
+      return
+    }
+    const stream = createReadStream(path)
+    for await (const chunk of stream) hash.update(chunk)
+    if (hash.digest('hex') === sha) return stream.bytesRead
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error
+    if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error
   }
 }
 
-async function record(dir, sha) {
-  const bytes = await artifact(dir, sha)
-  if (!bytes) return
-  try {
-    return JSON.parse(bytes)
-  } catch {
-    return undefined
-  }
-}
-
-async function trials(dir, sample, tier, id, build) {
-  if (!digest(sample?.workload) || !digest(sample.reference)) return
+async function trials(dir, sample, tier, id, device) {
+  if (!digest(sample?.workload) || !digest(sample.reference) || !(await artifact(dir, sample.workload)))
+    return
   const measurements = { period: sample.period, workload: sample.workload }
   for (const phase of ['first', 'repeat']) {
     if (!Array.isArray(sample[phase])) continue
@@ -191,12 +207,17 @@ async function trials(dir, sample, tier, id, build) {
       const block = {}
       for (const name of ['a', 'aa', 'b', ...tiers[tier].peers]) {
         const trace = row?.[name]
-        const raw = await record(dir, trace)
+        const raw = await artifact(dir, trace, true)
         const expected =
-          name === 'b' ? build : name === 'a' || name === 'aa' ? sample.reference : sample.peers?.[name]
+          name === 'b'
+            ? device.build
+            : name === 'a' || name === 'aa'
+              ? sample.reference
+              : sample.peers?.[name]
         if (
           raw &&
           raw.tier === tier &&
+          raw.deviceId === device.deviceId &&
           raw.id === id &&
           raw.phase === phase &&
           raw.round === round &&
@@ -221,6 +242,7 @@ export async function field(tier, id, device, revision, dir) {
     device.physical !== true ||
     device.tier !== tier ||
     device.revision !== revision ||
+    !digest(device.deviceId) ||
     !positive(device.ramGiB) ||
     (tier === 'low' ? device.ramGiB > 4 : device.ramGiB < 6) ||
     ![device.model, device.os, device.host, device.network, device.cache].every(
@@ -230,10 +252,11 @@ export async function field(tier, id, device, revision, dir) {
   )
     return missing
   const { video, events } = device.scenarios?.[id] ?? {}
-  const log = await record(dir, events)
+  const log = await artifact(dir, events, true)
   if (
     !log ||
     log.tier !== tier ||
+    log.deviceId !== device.deviceId ||
     log.id !== id ||
     log.revision !== revision ||
     log.build !== device.build ||
@@ -241,7 +264,7 @@ export async function field(tier, id, device, revision, dir) {
     !Array.isArray(log.attempts)
   )
     return missing
-  const packageBytes = (await artifact(dir, device.build))?.length
+  const packageBytes = await artifact(dir, device.build)
   if (!packageBytes) return missing
   const counts = ['wrongPage', 'wrongWrite', 'duplicate', 'late', 'missing', 'leaks', 'mismatch']
   const failed = log.attempts.findIndex((run) => counts.some((k) => run?.[k] > 0))
@@ -278,7 +301,7 @@ export async function field(tier, id, device, revision, dir) {
         }
     }
   }
-  const raw = await trials(dir, log.measurements, tier, id, device.build)
+  const raw = await trials(dir, log.measurements, tier, id, device)
   return { status: pass, runs: log.attempts.length, events, video, packageBytes, raw }
 }
 

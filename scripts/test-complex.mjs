@@ -12,6 +12,7 @@ import {
   race,
   majority,
   tiers,
+  panel,
   scenarios,
   p0,
   pass,
@@ -42,7 +43,12 @@ const inputs = [
 const evidence = {
   started: new Date().toISOString(),
   revision,
-  command: ['npm', 'run', 'test:complex', '--', ...process.argv.slice(2)],
+  command: [
+    'npm',
+    'run',
+    'test:complex',
+    ...(process.argv.length > 2 ? ['--', ...process.argv.slice(2)] : []),
+  ],
   inputs: Object.fromEntries(
     await Promise.all(inputs.map(async (path) => [path, await fingerprint(path)])),
   ),
@@ -150,7 +156,7 @@ async function group(ids, name, fn) {
 try {
   await command('G', 'scoring-edges', ['node', '--test', 'tests/complex/gates.test.mjs'])
   await group('V1 V2 F1 C', 'render', () => rendering(run))
-  await group('N1 N2 S1 S2 S3 L1 V2 X1', 'web', () => web(run, temp, out))
+  await group('N1 N2 S1 S2 S3 L1 V1 V2 X1', 'web', () => web(run, temp, out))
   await group('L2', 'routes', () => packages(run, temp))
   await command('F1 C', 'sx-and-ack-schedules', [
     'node',
@@ -224,6 +230,17 @@ const cases = (id, layer) =>
 const status = (rows) => all(rows.map((r) => r.status))
 const verdicts = {}
 const devices = {}
+const screenshots = {
+  N1: ['history'],
+  N2: ['guarded-link', 'dispatch-link'],
+  S1: ['orders'],
+  S2: ['layers-tab', 'layers-return'],
+  S3: ['orders'],
+  V1: ['window-tail'],
+  V2: ['mount-10000'],
+  L1: ['batch-many', 'orders'],
+  X1: ['independent-column-scroll', 'late-image-font-anchor'],
+}
 for (const [id, title] of Object.entries(scenarios)) {
   const lab = cases(id).filter((r) => r.layer !== 'vendor')
   const vendor = cases(id, 'vendor')
@@ -242,7 +259,15 @@ for (const [id, title] of Object.entries(scenarios)) {
   devices[id] = measurements
   const device = all(Object.values(measurements).map((m) => m.proof.status))
   const performance = all(Object.values(measurements).map((m) => m.budgets.status))
-  const local = status(lab)
+  const screenshot = all(
+    (screenshots[id] ?? []).flatMap((label) =>
+      ['chromium', 'webkit'].map((engine) => {
+        const name = label === 'orders' ? `orders-${engine}` : `${engine}-${label}`
+        return status(cases(id, 'screenshot').filter((r) => r.name === name + '-png'))
+      }),
+    ),
+  )
+  const local = all([status(lab), ...(screenshots[id] ? [screenshot] : [])])
   verdicts[id] = {
     title,
     priority: p0.includes(id) ? 'P0' : 'P1',
@@ -251,7 +276,7 @@ for (const [id, title] of Object.entries(scenarios)) {
     build: status(cases(id, 'build')),
     web: status(cases(id, 'web')),
     vendor: status(vendor),
-    screenshot: status(cases(id, 'screenshot')),
+    screenshot,
     device,
     performance,
     release: all([local, device, performance, ...(id === 'L2' ? [status(vendor)] : [])]),
@@ -268,7 +293,7 @@ const tested = {
     ]),
   ),
 }
-const ecosystem = { ...majority(tested), tested }
+const ecosystem = { ...majority(tested), tested, panel }
 const claims = {
   ecosystem: ecosystem.status,
   consistency: all([status(cases('C')), ...Object.values(verdicts).map((v) => v.device)]),
@@ -305,6 +330,8 @@ const report = [
   '',
   `PR 门禁 **${pr}**，全场景放行 **${releaseGate}**。`,
   '',
+  `共 ${evidence.results.length} 条独立记录。${[pass, fail, unknown].map((s) => `${s} ${evidence.results.filter((r) => r.status === s).length}`).join('，')}。这些记录包含截图、编译和计分器自检，不能按通过比例放行。`,
+  '',
   '| 场景 | 回放 | 产物 | Web | 厂商编译 | 工具截图 | 真机交互 | 设备预算 | 本地 | 放行 |',
   '|---|---|---|---|---|---|---|---|---|---|',
   ...Object.entries(verdicts).map(
@@ -313,6 +340,19 @@ const report = [
   ),
   '',
   `React 样本多数 **${claims.ecosystem}**，跨端一致性 **${claims.consistency}**，性能 SOTA **${claims.sota}**。`,
+  '',
+  '## 真机证据与预算',
+  '',
+  '每格依次列交互、设备预算、同档对照。原始索引为 `devices[场景][档位]`。',
+  '',
+  '|场景|低档 Android|中档 Android|微信|',
+  '|---|---|---|---|',
+  ...Object.entries(devices).map(
+    ([id, entries]) =>
+      `|${id}|${Object.values(entries)
+        .map(({ proof, budgets, peers }) => [proof.status, budgets.status, peers.status].join(' / '))
+        .join('|')}|`,
+  ),
   '',
   '## 负载边界',
   '',
@@ -334,7 +374,9 @@ const report = [
   '|---|---|---|---|---|',
   ...ecosystem.groups.map((g) => `|${g.group}|${g.yes}|${g.no}|${g.missing}|${g.status}|`),
   '',
-  '工具截图仅指本次 Playwright 浏览器 PNG。厂商列仅指本次微信 WCC/WCSC。缺少对应层记录的单元格显示未验证。各门禁必需项、测量边界和重跑方法见[规程](../../complex-ui-gates.md)。',
+  '工具截图仅指本次 Playwright 浏览器 PNG。厂商列仅指本次微信 WCC/WCSC。缺少对应层记录的单元格显示未验证。各门禁必需项、测量边界和重跑方法见[规程](https://github.com/fei-bai-inc/sinex/blob/' +
+    revision +
+    '/docs/complex-ui-gates.md)。',
   '',
   '## 原始结果索引',
   '',
@@ -347,11 +389,11 @@ const report = [
         : error
           ? error.split('\n')[0].replaceAll('|', '\\|')
           : ''
-    return `|${ids.join(' ')}|\`${name}\`|${layer}|${status}|[results[${i}]](raw.json) ${link}|`
+    return `|${ids.join(' ')}|\`${name}\`|${layer}|${status}|[\`results[${i}]\`](raw.json) ${link}|`
   }),
   '',
 ].join('\n')
 await writeFile(join(out, 'README.md'), report)
 console.table(verdicts)
-console.log({ claims, pr, releaseGate, exit, evidence: out })
+console.log({ claims, pr, releaseGate, exit, evidence: clean(out) })
 process.exitCode = exit

@@ -118,6 +118,7 @@ async function roundTrips(data, origin, rebuild) {
     },
     navigateBack({ delta, success }) {
       next = delta
+      data.returns = (data.returns ?? 0) + 1
       success()
     },
     request({ url, method, data, header, success, fail }) {
@@ -237,6 +238,7 @@ async function roundTrips(data, origin, rebuild) {
         remove = i % 4 >= 2
       const delta = 7,
         y = 112 + 44 * ((anchor - 1) / 2) + delta
+      const backBefore = data.returns ?? 0
       const title = '工单 ' + anchor,
         draft = 'Draft ' + i
       const target = orderId(anchor)
@@ -269,6 +271,7 @@ async function roundTrips(data, origin, rebuild) {
       tap(editor, c, action)
       await pending
       assert.equal(next, 2)
+      assert.equal(data.returns, backBefore + 1)
       editor.onUnload.call(c)
       detail.onUnload.call(b)
       if (saved) expected.push({ id: target, title })
@@ -308,6 +311,7 @@ async function roundTrips(data, origin, rebuild) {
     assert.equal(rows.length, start + 50)
     assert.deepEqual(rows.slice(0, 50), expected.reverse())
     data.serverRecords = rows.length - start
+    data.persisted = rows.slice(0, 50)
   } finally {
     if (c) editor.onUnload.call(c)
     if (b) detail.onUnload.call(b)

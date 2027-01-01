@@ -214,10 +214,12 @@ async function engineCases(run, dir, site, engine) {
       await expect(visits).toHaveText('0')
       await page.getByText('Continue').click()
       await expect(heading).toHaveText(text)
+      await expect(visits).toHaveText('1')
       await page.getByText('Redeliver').click()
       await expect(visits).toHaveText('1')
       await page.goto(url.replace('42?', 'bad?'))
       await expect(heading).toHaveText('Orders')
+      await expect(visits).toHaveText('1')
       await page.goto(url.replace('42?', '43?'))
       await expect(heading).toHaveText(text)
       await expect(visits).toHaveText('2')
@@ -241,7 +243,7 @@ async function engineCases(run, dir, site, engine) {
         `expected detail for ${order.id}, got ${data.headings}`,
       )
     })
-    await check('S2', 'layers', async (page, data, shot) => {
+    async function openLayers(page) {
       await page.goto(fixture + 'layers')
       const edit = page.getByRole('button', { name: 'Edit' })
       const input = page.getByRole('textbox', { name: 'Draft' })
@@ -254,8 +256,20 @@ async function engineCases(run, dir, site, engine) {
       await page.setViewportSize({ width: 844, height: 390 })
       await page.mouse.click(12, 10)
       await page.getByRole('button', { name: 'Cancel' }).focus()
+      return { edit, input, review, confirm }
+    }
+    await check('S2', 'layers-tab', async (page, data, shot) => {
+      await openLayers(page)
       await page.keyboard.press('Tab')
+      data.focus = await page.evaluate(() => {
+        const el = document.activeElement
+        return { tag: el.tagName, text: el.textContent, dialog: el.closest('dialog')?.ariaLabel }
+      })
+      await shot()
       await expect(page.getByRole('button', { name: 'Send' })).toBeFocused()
+    })
+    await check('S2', 'layers-return', async (page, data, shot) => {
+      const { edit, input, review, confirm } = await openLayers(page)
       data.aria = await page.locator('body').ariaSnapshot()
       await shot()
       if (engine === chromium) {
@@ -311,6 +325,32 @@ async function engineCases(run, dir, site, engine) {
         },
       )
     }
+    await check('V1', 'window-tail', async (page, data, shot) => {
+      await page.goto(fixture + 'window')
+      await expect(page.getByText('Order 0', { exact: true })).toBeInViewport()
+      await page.mouse.move(42, 325)
+      await page.mouse.wheel(0, 4800000)
+      const last = page.getByText('Order 99999', { exact: true })
+      await expect(last).toBeInViewport()
+      const rows = page.locator('[data-sx-id]')
+      data.mounted = await rows.count()
+      data.visible = await rows.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => {
+            const rect = node.getBoundingClientRect()
+            return rect.bottom > 0 && rect.top < innerHeight
+          })
+          .map((node) => [node.textContent, node.getBoundingClientRect().top]),
+      )
+      assert.ok(data.mounted <= 37)
+      assert.deepEqual(
+        data.visible,
+        Array.from({ length: 18 }, (_, i) => ['Order ' + (99982 + i), i * 48 - 20]),
+      )
+      await last.click()
+      await expect(page.getByText('Selected 99999')).toBeInViewport()
+      await shot()
+    })
     for (const n of [100, 1000, 5000, 10000]) {
       await check('V2', `mount-${n}`, async (page, data, shot) => {
         await page.goto(fixture + 'resident&n=' + n)
@@ -437,7 +477,7 @@ export async function web(run, root, dir) {
         await engineCases(run, dir, site, engine)
       } catch (error) {
         await run(
-          'N1 N2 S2 V2 L1 X1',
+          'N1 N2 S2 V1 V2 L1 X1',
           engine.name() + '-setup',
           () => {
             throw error

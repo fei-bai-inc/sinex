@@ -10,22 +10,34 @@ const serial = process.env.SINEX_ANDROID_EMULATOR
 if (target === 'android') assert.match(serial ?? '', /^emulator-\d+$/)
 else if (target === 'ios') assert.match(process.env.SINEX_IOS_SIMULATOR ?? '', /^[0-9a-f-]{36}$/i)
 else throw Error('Expected android or ios')
-const work = resolve('test-results/workflow')
+const resident = process.argv.includes('--resident')
+const app = resident ? 'resident' : 'workflow'
+const work = resolve('test-results', app)
 await mkdir(work, { recursive: true })
 process.env.SINEX_CARGO_TARGET_DIR ??= resolve('packages/cli/native/target')
-const config = validate({
-  name: 'Workflow',
-  id: 'dev.sinex.workflow',
-  nativeScheme: 'sinexwork',
-  entry: resolve('tests/fixtures/Workflow.tsx'),
-})
+const config = validate(
+  resident
+    ? {
+        name: 'Resident',
+        id: 'dev.sinex.resident',
+        entry: resolve('tests/fixtures/ResidentScreen.jsx'),
+        assets: { stamp: resolve('examples/studio/assets/mark.png') },
+        fontPreset: 'zh-Hans',
+      }
+    : {
+        name: 'Workflow',
+        id: 'dev.sinex.workflow',
+        nativeScheme: 'sinexwork',
+        entry: resolve('tests/fixtures/Workflow.tsx'),
+      },
+)
 const binary = await portable(work, config, target, false, false)
 if (target === 'ios') {
   const simulator = process.env.SINEX_IOS_SIMULATOR
   const installed = execFileSync('xcrun', ['simctl', 'listapps', simulator], { encoding: 'utf8' })
   if (installed.includes(`"${config.id}" =`))
     execFileSync('xcrun', ['simctl', 'uninstall', simulator, config.id])
-  execFileSync(process.execPath, ['scripts/test-ios.mjs', '--workflow'], { stdio: 'inherit' })
+  execFileSync(process.execPath, ['scripts/test-ios.mjs', '--' + app], { stdio: 'inherit' })
 } else {
   const adb = (...args) =>
     execFileSync('adb', ['-s', serial, ...args.map(String)], {
@@ -41,15 +53,21 @@ if (target === 'ios') {
       : ['-n', id + '/dev.sinex.MainActivity']
     assert.match(shell('am', 'start', '-W', ...args), /Status: ok/)
   }
-  function scene(label) {
+  function controls() {
     shell('uiautomator', 'dump', path)
     const xml = adb('exec-out', 'cat', path).toString()
-    const nodes = [...xml.matchAll(/<node ([^>]+)>/g)]
+    return [...xml.matchAll(/<node ([^>]+)>/g)]
       .map((match) =>
         Object.fromEntries([...match[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((v) => [v[1], v[2]])),
       )
       .filter((n) => n.package === id)
+  }
+  function scene(label) {
+    const deadline = performance.now() + (resident ? 12000 : 0)
+    let nodes = controls()
     const find = (name) => nodes.find((n) => n.text === name || n['content-desc'] === name)
+    // A large reorder commits asynchronously. Observe its destination without replaying the tap.
+    while (!find(label) && performance.now() < deadline) nodes = controls()
     const texts = nodes.map((n) => n.text || n['content-desc']).filter(Boolean)
     assert.ok(find(label), `Expected ${label}, received ${JSON.stringify(texts)}`)
     console.log('Android', texts)
@@ -64,10 +82,23 @@ if (target === 'ios') {
     }
   }
   const back = () => shell('input', 'keyevent', 'KEYCODE_BACK')
-  assert.match(adb('install', '-r', binary).toString(), /Success/)
-  try {
-    // Only the dedicated fixture on an emulator has its state reset.
-    assert.match(shell('pm', 'clear', id), /Success/)
+  async function reverse() {
+    launch()
+    scene('工单 0').tap('工单 0')
+    shell('input', 'keyevent', 'KEYCODE_MOVE_END')
+    shell('input', 'text', '88')
+    scene('工单 088')
+    if (/mInputShown=true/.test(shell('dumpsys', 'input_method'))) back()
+    scene('工单 088').tap('Reverse')
+    const flipped = scene('工单 9999')
+    assert.equal(flipped.find('工单 0'), undefined)
+    await writeFile(join(work, 'android-reversed.png'), adb('exec-out', 'screencap', '-p'))
+    flipped.tap('Reverse')
+    const field = scene('工单 088').find('工单 0')
+    assert.equal(field.text, '工单 088')
+    await writeFile(join(work, 'android-edited.png'), adb('exec-out', 'screencap', '-p'))
+  }
+  async function routes() {
     const link = 'sinexwork://app/order/42'
     launch(link)
     scene('Order 42')
@@ -109,6 +140,13 @@ if (target === 'ios') {
     scene('Orders')
     back()
     assert.ok(!shell('dumpsys window | grep mCurrentFocus').includes(id + '/'))
+  }
+  assert.match(adb('install', '-r', binary).toString(), /Success/)
+  try {
+    // Only the dedicated fixture on an emulator has its state reset.
+    assert.match(shell('pm', 'clear', id), /Success/)
+    if (resident) await reverse()
+    else await routes()
   } finally {
     shell('rm', '-f', path)
   }

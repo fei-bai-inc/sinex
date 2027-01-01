@@ -7,9 +7,11 @@ if (!udid || !/^([0-9A-F-]{36})$/i.test(udid))
   throw new Error('Set SINEX_IOS_SIMULATOR to your test simulator UUID')
 const stride = process.argv.includes('--restyle')
 const workflow = process.argv.includes('--workflow')
-const app = workflow ? 'workflow' : stride ? 'restyle' : 'studio'
-const cwd = resolve(workflow ? 'test-results' : 'examples', app, '.sinex/gpu/ios/simulator')
-const output = resolve('test-results', workflow || stride ? app : 'native')
+const resident = process.argv.includes('--resident')
+const app = resident ? 'resident' : workflow ? 'workflow' : stride ? 'restyle' : 'studio'
+const root = resident || workflow ? 'test-results' : 'examples'
+const cwd = resolve(root, app, '.sinex/gpu/ios/simulator')
+const output = resolve('test-results', app === 'studio' ? 'native' : app)
 mkdirSync(output, { recursive: true })
 const tmp = mkdtempSync(join(output, 'xctest-'))
 const result = join(tmp, 'Studio.xcresult')
@@ -36,14 +38,8 @@ spec.schemes = {
     test: { targets: ['StudioUITests'] },
   },
 }
-copyFileSync(
-  workflow
-    ? 'tests/native/WorkflowUITests.swift'
-    : stride
-      ? 'tests/native/StrideUITests.swift'
-      : 'tests/native/StudioUITests.swift',
-  join(cwd, 'StudioUITests.swift'),
-)
+const suite = resident ? 'Resident' : workflow ? 'Workflow' : stride ? 'Stride' : 'Studio'
+copyFileSync(`tests/native/${suite}UITests.swift`, join(cwd, 'StudioUITests.swift'))
 writeFileSync(join(cwd, 'ui.json'), JSON.stringify(spec, null, 2))
 execFileSync('xcodegen', ['generate', '--spec', 'ui.json'], { cwd, stdio: 'inherit' })
 execFileSync(
@@ -80,23 +76,28 @@ execFileSync(
 const images = JSON.parse(readFileSync(join(files, 'manifest.json'), 'utf8')).flatMap(
   (test) => test.attachments,
 )
-for (const [key, name] of workflow
-  ? [['workflow-restored', 'ios-restored.png']]
-  : stride
-    ? [
-        ['stride-home', 'ios-home.png'],
-        ['stride-units', 'ios-units.png'],
-        ['stride-filter', 'ios-filter.png'],
-      ]
-    : [
-        ['sinex-english', 'ios.png'],
-        ['sinex-chinese', 'ios-zh.png'],
-        ['sinex-dark', 'ios-dark.png'],
-        ['sinex-list', 'ios-list.png'],
-        ['sinex-scroll', 'ios-scroll.png'],
-        ['sinex-edit', 'ios-edit.png'],
-        ['sinex-wrap', 'ios-wrap.png'],
-      ]) {
+const captures = {
+  resident: [
+    ['resident-reversed', 'ios-reversed.png'],
+    ['resident-edited', 'ios-edited.png'],
+  ],
+  workflow: [['workflow-restored', 'ios-restored.png']],
+  restyle: [
+    ['stride-home', 'ios-home.png'],
+    ['stride-units', 'ios-units.png'],
+    ['stride-filter', 'ios-filter.png'],
+  ],
+  studio: [
+    ['sinex-english', 'ios.png'],
+    ['sinex-chinese', 'ios-zh.png'],
+    ['sinex-dark', 'ios-dark.png'],
+    ['sinex-list', 'ios-list.png'],
+    ['sinex-scroll', 'ios-scroll.png'],
+    ['sinex-edit', 'ios-edit.png'],
+    ['sinex-wrap', 'ios-wrap.png'],
+  ],
+}
+for (const [key, name] of captures[app]) {
   const image = images.find((file) => file.suggestedHumanReadableName.includes(key))
   if (!image) throw new Error('Missing screenshot ' + key + ' in ' + files)
   copyFileSync(join(files, image.exportedFileName), join(output, name))

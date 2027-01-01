@@ -121,9 +121,19 @@ for (const engine of [chromium, webkit]) {
     assert.equal(saved.schema, 2)
     assert.equal(saved.data.pending, null)
     assert.deepEqual(saved.data.orders, [request.postDataJSON()])
+    if (engine === chromium) {
+      // Stop the worker while its last client still exists. Closing that client during
+      // debugger detach can stall Chromium's next navigation. Keep the registration,
+      // cache and origin storage, then require a cold worker to serve the new document.
+      const session = await context.newCDPSession(page)
+      await session.send('ServiceWorker.enable')
+      await session.send('ServiceWorker.stopAllWorkers')
+      await session.detach()
+    }
     await page.close()
     page = await context.newPage()
-    await page.goto(url)
+    const reopened = await page.goto(url)
+    if (engine === chromium) assert.equal(reopened.fromServiceWorker(), true)
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await expect(page.getByRole('status')).toHaveText('Up to date')
     await expect(page.getByRole('listitem')).toHaveCount(1)

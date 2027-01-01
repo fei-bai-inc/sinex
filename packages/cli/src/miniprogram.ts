@@ -297,6 +297,7 @@ export async function buildMini(
     if (!groups.has(group)) groups.set(group, [])
     groups.get(group)!.push(page)
   }
+  const split = groups.size > 1
   const entries = new Map<string, string>()
   const scripts = new Map<string, string>()
   let files = new Map<string, Uint8Array>()
@@ -319,21 +320,26 @@ export async function buildMini(
     files = await bundle.pages(entries, dataFormat, generated.trimEnd())
     for (const [group, list] of groups) {
       const module = posix.join(group, 'sinex-pages.js')
-      const source = files.get(module)!
-      // A stale module cannot initialize a private screen from another build.
-      const token =
-        'v' + createHash('sha256').update(source).digest('base64url').slice(0, 8).replaceAll('-', '$')
-      files.set(
-        module,
-        Buffer.concat([source, Buffer.from(`\nmodule.exports.${token}=module.exports.page;\n`)]),
-      )
+      // Only independently loaded packages need a version guard and recovery UI.
+      let token = 'page'
+      if (split) {
+        const source = files.get(module)!
+        const hash = createHash('sha256').update(source).digest('base64url')
+        token = 'v' + hash.slice(0, 8).replaceAll('-', '$')
+        files.set(
+          module,
+          Buffer.concat([source, Buffer.from(`\nmodule.exports.${token}=module.exports.page;\n`)]),
+        )
+      }
       for (const [index, page] of list.entries()) {
         const path = posix.relative(posix.dirname(page.path), module)
         const id = JSON.stringify(path.startsWith('.') ? path : './' + path)
-        // The recovery action lives in the template, usable even without the SDK.
+        const register = `Page(require(${id}).${token}(${index}))`
         scripts.set(
           page.path,
-          `${shim}try{Page(require(${id}).${token}(${index}))}catch(e){Page({onLoad(){this.setData({err:"Retry"})},onUnload(){}})}`,
+          split
+            ? `${shim}try{${register}}catch(e){Page({onLoad(){this.setData({err:"Retry"})},onUnload(){}})}`
+            : shim + register,
         )
       }
     }
@@ -346,7 +352,7 @@ export async function buildMini(
   }
   const fonts = await miniFontCss(root, c, d.name, js)
   const regular = markup(d, dataFormat)
-  const recovery = multi
+  const recovery = split
     ? `\n<navigator ${d.directive}${d.separator ?? ':'}if="{{err}}" open-type="reLaunch" url="/${home}" style="${recoveryStyle}">{{err}}</navigator>`
     : ''
   const template = (parts ? rowTemplateMarkup(d, regular, parts) : regular) + recovery

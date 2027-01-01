@@ -45,6 +45,7 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
       define: {
         ...(template ? { SINEX_FLAT: JSON.stringify(template === 'rows') } : {}),
         ...(template && !c.mini?.[name]?.rowTemplate ? { __sinex_static__: 'true' } : {}),
+        ...(template && c.mini?.[name]?.setDataMode !== 'coalesce' ? { __sinex_direct__: 'true' } : {}),
         'process.env.NODE_ENV': '"production"',
         'import.meta.env.SINEX_TARGET': JSON.stringify(name),
         'import.meta.env.SINEX_RELEASE': JSON.stringify(c.release?.id ?? ''),

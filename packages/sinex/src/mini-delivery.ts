@@ -4,6 +4,8 @@ import type { Frame } from './portable/protocol.js'
 
 type Patch = Record<string, unknown>
 const limit = 1024 * 1024
+// Only generated direct-delivery pages can omit the frame queue at bundle time.
+declare const __sinex_direct__: true | undefined
 
 // Most indexed updates fit without an extra JSON serialization. Count an
 // upper bound including escapes, then check the exact UTF-8 length if needed.
@@ -59,7 +61,11 @@ export function miniDelivery(page: MiniHost, options: MiniOptions, projection: M
   let timer: ReturnType<typeof setTimeout> | undefined
   let revision = 0
   let closed = false
-  let direct = options.setDataMode !== 'coalesce'
+  const queue =
+    typeof __sinex_direct__ === 'undefined' && options.setDataMode === 'coalesce'
+      ? createFrameQueue(send)
+      : undefined
+  let direct = !queue
   let reset = false
   let attempt = 0
   function write(patch: Patch, done?: () => void, delta = false) {
@@ -133,7 +139,6 @@ export function miniDelivery(page: MiniHost, options: MiniOptions, projection: M
     reset = false
     write(full ? projection.full() : delta, done, !full)
   }
-  const queue = direct ? undefined : createFrameQueue(send)
   return {
     commit(frame: Frame) {
       if (closed) throw new Error('Mini delivery is closed')

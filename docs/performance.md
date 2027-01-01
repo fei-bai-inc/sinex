@@ -151,6 +151,8 @@ macOS 以独立进程运行生产构建，各项负载分开计时。下表列�
 
 这项检查还会核对文字的墨迹面积、输入内容和移动端光标。仅看原生与 DOM，矩形最大偏差为 0.476 逻辑像素。画布需要显式将两种字重绑定至同一中文字体资源，以免宿主合成粗体改变文字宽度。两种浏览器画布的文字、图标边界及三行段落最大偏差均为 1 逻辑像素。测试没有要求不同设备的整屏截图完全相同。系统的字体栅格化、圆角和输入法面板仍可能不同。
 
+Linux Chromium 默认的字体微调会把字形前进宽度取整，误差在长行上累积。例如 `Entry for the mobile and desktop layout` 在 15px Manrope 下的共享排版宽度为 269.16 逻辑像素，Ubuntu 24.04 上 Chromium 145 的默认 DOM 和 Canvas 宽度均为 273。Web 节点及支持 `textRendering` 的 Canvas 上下文使用 `geometricPrecision` 保留小数精度，同一行分别测得 269.172 和 269.158。运行 `npm run test:e2e` 生成截图，再运行 `npm run test:parity -- --web` 与 `npm run test:parity -- --canvas` 检查文字边界。
+
 在原生 GPU 上，`npm run test:gpu` 用 640 × 576 物理像素的 Metal 离屏纹理，比较 1、2、2.625、3 倍比例及超过五百万逻辑像素的列表坐标。[128 组读回](results/gpu-readback.json)中，使用相同缓存策略的 push constants 与 uniform 结果逐字节相同。再把启用缓存的路径和强制逐帧重绘比较，47,185,920 个像素中有 893 个不同，最大单通道偏差为 1 / 255。128 帧里有 76 帧实际复用了网格。另有[单通道与 RGBA 字形对照](results/glyph-format.json)，16 对读回共比较 23,592,960 字节，差异为 0。
 
 ## 第三方组件与列表更新

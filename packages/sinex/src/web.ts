@@ -72,8 +72,12 @@ export function mount(element: HTMLElement, children: ReactNode, runtime?: Runti
       if (node.firstChild?.nodeType === 3) node.firstChild.nodeValue = p.text
       else if (p.text) node.textContent = p.text
     }
-    if (!prev || !sameStyle(p, prev))
-      node.style.cssText = css(p) + 'font-family:inherit;appearance:none;touch-action:manipulation;'
+    if (!prev || !sameStyle(p, prev)) {
+      // Keep fractional advances from the shared font metrics on hinted Linux fonts.
+      node.style.cssText =
+        css(p) +
+        'font-family:inherit;text-rendering:geometricPrecision;appearance:none;touch-action:manipulation;'
+    }
     if (!prev || !!prev.label !== !!p.label) {
       if (!p.label) node.setAttribute('aria-hidden', 'true')
       else if (prev) node.removeAttribute('aria-hidden')

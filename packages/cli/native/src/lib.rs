@@ -2,6 +2,9 @@
 mod access;
 #[cfg(target_os = "android")]
 mod android;
+mod diagnostics;
+pub use diagnostics::set_error_hook;
+use diagnostics::Fault;
 mod editor;
 #[cfg(any(target_os = "android", target_os = "ios", test))]
 mod field_peers;
@@ -42,7 +45,8 @@ use winit::{
 use worker::Input;
 // Profiled runs mark when JS has finished encoding and Rust has decoded a
 // transaction. Production runs do not read a clock on the worker.
-type Commit = (Result<Frame, String>, Option<Instant>);
+type Commit = (Result<Frame, Fault>, Option<Instant>);
+type Restart = Box<dyn FnOnce() -> Option<Sender<Input>>>;
 
 fn physical(window: &Window) -> PhysicalSize<u32> {
     if cfg!(target_os = "ios") {
@@ -99,6 +103,7 @@ struct Host {
     gpu: Option<Gpu>,
     font: Option<ab_glyph::FontArc>,
     tx: Sender<Input>,
+    restart: Option<Restart>,
     scene: Scene,
     scale: f32,
     safe: Rect,
@@ -447,7 +452,10 @@ impl Host {
                     }
                 }
                 Err(wgpu::SurfaceError::Lost | wgpu::SurfaceError::Outdated) => self.resize(),
-                Err(wgpu::SurfaceError::OutOfMemory) => el.exit(),
+                Err(wgpu::SurfaceError::OutOfMemory) => {
+                    Fault::Memory.report("exit");
+                    el.exit()
+                }
                 Err(_) => self.redraw(),
             }
         }
@@ -479,10 +487,14 @@ impl ApplicationHandler<Commit> for Host {
         } else {
             attributes.with_inner_size(LogicalSize::new(960, 760))
         };
-        let window = self
-            .window
-            .get_or_insert_with(|| Arc::new(el.create_window(attributes).expect("native window")))
-            .clone();
+        if self.window.is_none() {
+            let Ok(window) = el.create_window(attributes) else {
+                Fault::Gpu.report("exit");
+                return el.exit();
+            };
+            self.window = Some(Arc::new(window));
+        }
+        let window = self.window.as_ref().unwrap().clone();
         #[cfg(target_os = "android")]
         android::attach(&window);
         #[cfg(any(target_os = "ios", target_os = "android"))]
@@ -493,15 +505,25 @@ impl ApplicationHandler<Commit> for Host {
         if self.profile.is_some() {
             println!("window_us={}", self.start.elapsed().as_micros())
         }
-        self.gpu = Some(
+        let open = |fallback| {
             pollster::block_on(Gpu::new(
                 window.clone(),
                 physical(&window),
                 self.font.clone(),
                 self.images.clone(),
+                fallback,
             ))
-            .expect("Sinex GPU"),
-        );
+        };
+        self.gpu = match open(false).or_else(|_| {
+            Fault::Gpu.report("fallback-adapter");
+            open(true)
+        }) {
+            Ok(gpu) => Some(gpu),
+            Err(_) => {
+                Fault::Gpu.report("exit");
+                return el.exit();
+            }
+        };
         if let Some(profile) = &self.profile {
             self.gpu.as_mut().unwrap().core.reuse = profile.reuse();
             println!("device_us={}", self.start.elapsed().as_micros())
@@ -520,7 +542,7 @@ impl ApplicationHandler<Commit> for Host {
         if self.profile.is_some() && self.scene.revision == 0 {
             println!("received_us={}", self.start.elapsed().as_micros())
         }
-        match event.and_then(|f| self.scene.apply(f).map_err(str::to_owned)) {
+        match event.and_then(|f| self.scene.apply(f).map_err(|_| Fault::Frame)) {
             Ok(()) => {
                 if let (Some(profile), Some(ready)) = (&mut self.profile, ready) {
                     if self.scene.covers(self.offset) {
@@ -544,8 +566,36 @@ impl ApplicationHandler<Commit> for Host {
                 self.notify_scroll(true);
                 self.redraw()
             }
-            Err(e) => {
-                eprintln!("Sinex failed: {e}");
+            Err(fault) => {
+                // Only a terminal worker error guarantees no further commits from
+                // that generation. Never replay input or restart a failed boot.
+                if matches!(fault, Fault::Script(_))
+                    && self.scene.revision > 0
+                    && self.gpu.is_some()
+                {
+                    if let Some(tx) = self.restart.take().and_then(|restart| restart()) {
+                        fault.report("restart");
+                        self.tx = tx;
+                        self.scene = Scene::default();
+                        self.desktop_focus(None, false);
+                        self.pressed = None;
+                        self.origin = None;
+                        self.velocity = 0.;
+                        self.offset = 0.;
+                        self.last_notified = None;
+                        self.safe = Rect::NOTHING;
+                        #[cfg(any(target_os = "ios", target_os = "android"))]
+                        {
+                            mobile_fields::dismiss();
+                            self.fields = mobile_fields::Fields::default();
+                            access::detach();
+                            access::attach(self.tx.clone(), self.window.as_ref().unwrap());
+                        }
+                        self.resize();
+                        return;
+                    }
+                }
+                fault.report("exit");
                 el.exit()
             }
         }
@@ -665,19 +715,29 @@ impl ApplicationHandler<Commit> for Host {
 
 fn run(
     event_loop: EventLoop<Commit>,
-    script: Vec<u8>,
+    load: impl Fn() -> Option<Vec<u8>> + 'static,
     font: Option<Vec<u8>>,
     data: Option<PathBuf>,
     images: images::Source,
 ) {
+    if diagnostics::RELEASE.is_some() {
+        std::panic::set_hook(Box::new(|_| Fault::Panic.report("abort")));
+    }
     let start = Instant::now();
     let proxy = event_loop.create_proxy();
     let profile = Profile::requested(data.as_deref());
     let timed = profile.is_some();
     let data = if profile.is_some() { None } else { data };
-    let tx = worker::start(script, data, move |frame| {
-        let _ = proxy.send_event((frame, timed.then(Instant::now)));
-    });
+    let spawn = move || {
+        let proxy = proxy.clone();
+        Some(worker::start(load()?, data.clone(), move |frame| {
+            let _ = proxy.send_event((frame, timed.then(Instant::now)));
+        }))
+    };
+    let Some(tx) = spawn() else {
+        Fault::Script(None).report("exit");
+        return;
+    };
     let mut app = Host {
         editor: editor::Editor::default(),
         modifiers: winit::keyboard::ModifiersState::empty(),
@@ -696,6 +756,7 @@ fn run(
             }
         }),
         tx,
+        restart: (!timed).then(|| Box::new(spawn) as Restart),
         scene: Scene::default(),
         scale: 1.,
         safe: Rect::NOTHING,
@@ -717,7 +778,6 @@ fn run(
 
 #[cfg(not(target_os = "android"))]
 pub fn launch(path: &Path) {
-    let script = std::fs::read(path).expect("app.js");
     let font = std::fs::read(path.with_file_name("fallback.ttf")).ok();
     let event_loop = EventLoop::<Commit>::with_user_event()
         .build()
@@ -725,7 +785,15 @@ pub fn launch(path: &Path) {
     let dir = path.with_file_name("sinex-assets");
     let images: images::Source =
         Arc::new(move |key| std::fs::read(dir.join(format!("{key}.png"))).ok());
-    run(event_loop, script, font, storage::directory(path), images)
+    let data = storage::directory(path);
+    let path = path.to_owned();
+    run(
+        event_loop,
+        move || std::fs::read(&path).ok(),
+        font,
+        data,
+        images,
+    )
 }
 
 #[cfg(target_os = "ios")]
@@ -740,16 +808,16 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
     use std::io::Read;
     use winit::platform::android::EventLoopBuilderExtAndroid;
     let manager = app.asset_manager();
-    let read = |name: &std::ffi::CStr| {
+    let read = move |name: &std::ffi::CStr| {
         let mut asset = manager.open(name)?;
         let mut bytes = vec![0; asset.length()];
         asset.read_exact(&mut bytes).ok()?;
         Some(bytes)
     };
-    let script = read(c"app.js").expect("app.js");
     let font = read(c"fallback.ttf");
     let data = app.internal_data_path().map(|p| p.join("sinex-v1"));
     android::editors(Some(app.clone()));
+    let manager = app.asset_manager();
     let event_loop = EventLoop::<Commit>::with_user_event()
         .with_android_app(app)
         .build()
@@ -761,7 +829,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         asset.read_exact(&mut bytes).ok()?;
         Some(bytes)
     });
-    run(event_loop, script, font, data, images);
+    run(event_loop, move || read(c"app.js"), font, data, images);
     android::editors(None);
 }
 

@@ -66,7 +66,7 @@ async function checkDev(cwd, restyle) {
 try {
   const files = new Set()
   for (const line of readFileSync(join(out, 'SHA256SUMS'), 'utf8').trim().split('\n')) {
-    const matched = line.match(/^([0-9a-f]{64})  (sinex-[a-z0-9-]+\.(?:zip|html|apk))$/)
+    const matched = line.match(/^([0-9a-f]{64})  (sinex-[a-z0-9.-]+\.(?:zip|html|apk))$/)
     assert.ok(matched, 'Invalid manifest')
     const [, hash, name] = matched
     assert.ok(!files.has(name))
@@ -89,6 +89,21 @@ try {
     'sinex-peers.html',
   ])
     assert.ok(files.has(name))
+  const sdk = [...files].find((file) => file.startsWith('sinex-sdk-') && file.endsWith('.zip'))
+  assert.ok(sdk, 'Missing versioned SDK')
+  const kit = join(temp, sdk.slice(0, -4))
+  const manifest = JSON.parse(readFileSync(join(kit, 'manifest.json'), 'utf8'))
+  assert.match(manifest.revision, /^[a-f0-9]{40}$/)
+  assert.deepEqual(
+    manifest.packages.map((pkg) => pkg.name),
+    ['sinex', '@sinex/cli'],
+  )
+  for (const { file, integrity } of manifest.packages) {
+    const archive = join(kit, file)
+    const hash = createHash('sha512').update(readFileSync(archive)).digest('base64')
+    assert.equal('sha512-' + hash, integrity)
+    assert.equal(digest(archive), digest(join(temp, 'sinex-starter/vendor', file)))
+  }
   if (files.has('sinex-bench-arm64.zip')) {
     const dir = join(temp, 'sinex-bench-arm64')
     run(dir, process.execPath, ['verify.mjs'])
@@ -157,6 +172,34 @@ try {
       assert.match(output, /presses=100 .*changed=\d+/)
       console.log(relative, output.trim().split('\n').at(-1))
     }
+  }
+  if (process.env.SINEX_PREVIOUS) {
+    const base = process.env.SINEX_PREVIOUS
+    const app = join(temp, 'upgrade')
+    run(base, process.execPath, ['packages/cli/bin.mjs', 'create', app, '--local'])
+    const install = ['--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund']
+    npm(app, 'install', ...install)
+    npm(app, 'run', 'build')
+    const lock = digest(join(app, 'package-lock.json'))
+    npm(
+      app,
+      'install',
+      ...install,
+      '--no-save',
+      ...manifest.packages.map(({ file }) => join(kit, file)),
+    )
+    for (const { name, version } of manifest.packages) {
+      const pkg = JSON.parse(readFileSync(join(app, 'node_modules', name, 'package.json'), 'utf8'))
+      assert.equal(pkg.version, version)
+    }
+    npm(app, 'run', 'build')
+    npm(app, 'run', 'sinex', '--', 'sync', 'android', '--release')
+    assert.ok(statSync(join(app, '.sinex/releases/android')).isDirectory())
+    assert.equal(digest(join(app, 'package-lock.json')), lock)
+    npm(app, 'ci', ...install)
+    npm(app, 'run', 'build')
+    await checkDev(app, false)
+    console.log('Base SDK → candidate → locked base rollback passed')
   }
   for (const name of ['sinex-starter', 'sinex-restyle', 'sinex']) {
     const dir = join(temp, name)

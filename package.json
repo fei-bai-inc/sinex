@@ -2,6 +2,7 @@
   "name": "sinex-workspace",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "workspaces": [
     "packages/*",
     "examples/*"
@@ -17,8 +18,11 @@
     "check": "tsc -b && tsc --noEmit -p tests",
     "test": "npm run build:lib && node --test tests/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
+    "test:orders": "npm run build:lib && node scripts/test-orders.mjs",
     "test:dev": "npm run build:lib && node scripts/test-dev.mjs",
     "test:pack": "node scripts/test-pack.mjs",
+    "release:check": "npm run check && npm run test:pack && npm run test:pack -- --react-native && node scripts/npm-release.mjs",
+    "release:public": "npm run release:check && node scripts/npm-release.mjs --publish",
     "package:local": "npm run build:lib && node scripts/package-local.mjs",
     "test:distribution": "node scripts/test-distribution.mjs",
     "test:network": "npm run build:lib && node scripts/test-network.mjs",

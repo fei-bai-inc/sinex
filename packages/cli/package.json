@@ -1,7 +1,17 @@
 {
   "name": "@sinex/cli",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Build one React application for web, iOS, Android and desktop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fei-bai-inc/sinex.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "sideEffects": [
     "./bin.mjs"

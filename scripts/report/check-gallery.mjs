@@ -21,7 +21,20 @@ for (const engine of [chromium, webkit]) {
         errors.push(r.request().url())
         return r.abort()
       })
-      await page.goto(gallery)
+      const start = Date.now()
+      try {
+        await page.goto(gallery, { waitUntil: 'domcontentloaded', timeout: 60000 })
+        await page.locator('#hostShots img').first().waitFor()
+      } catch (cause) {
+        console.error('Gallery navigation failed', {
+          browser: engine.name(),
+          width,
+          url: page.url(),
+          elapsedMs: Date.now() - start,
+          errors,
+        })
+        throw cause
+      }
       const click = (root, key) => page.locator('#' + root + ' [data-key="' + key + '"]').click()
       const plate = page.locator('#plate')
       const fullset = new Set()

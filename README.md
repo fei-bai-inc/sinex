@@ -76,7 +76,7 @@ Studio 产物写入 `examples/studio/dist/<target>/`。色谱、训练日志分�
 
 ## 创建独立应用
 
-本仓库没有对外发布 npm 包。使用 `--local` 将 SDK 和 CLI 打包到新项目的 `vendor/`，生成的项目不依赖 monorepo 链接。
+首次公开发布前，使用 `--local` 将 SDK 和 CLI 打包到新项目的 `vendor/`，生成的项目不依赖 monorepo 链接。待两个包公开发布后，可改用 `npm exec --package=@sinex/cli@0.1.0 -- sinex create my-app`，生成项目会精确匹配 SDK 和 CLI 版本。
 
 ```sh
 npm run create -- ../my-app --local
@@ -146,13 +146,29 @@ npm run bench -- --headless
 
 `npm run bench -- --compare --runs=6` 会交替运行 GPU 几何复用与强制重绘，打开真实桌面窗口并在跑完后退出。其余命令和原始结果见[验证说明](docs/performance.md)。
 
+### 公开 npm 发布
+
+`npm run release:check` 检查类型、普通与 React Native 两种独立安装、双包名称和版本、模板依赖、锁文件、导出文件和 MIT 许可。根目录与两个包的 `LICENSE` 必须一致。预检对两个实际 tarball 执行 `npm publish --dry-run`，CI 不会发布。
+
+确认拥有 `sinex` 和 `@sinex/cli` 的公开发布权限、登录 npm 并配置双因素认证后，从通过验收的干净提交执行 `npm run release:public`。该命令会实际公开发布，先 SDK 后 CLI。两个包无法原子发布。中断后仅当已发布 tarball 的完整性摘要匹配才会跳过该包，否则停止。发布后用 `npm view sinex@0.1.0 dist.integrity` 和 `npm view @sinex/cli@0.1.0 dist.integrity` 对照预检输出。
+
 ### 导出给其他开发者
 
 使用安装了 `zip` 和 `unzip` 的 macOS 或 Linux 主机，运行 `npm run package:local`。`dist/` 包含完整工作区 `sinex-source.zip`、普通起步项目 `sinex-starter.zip`、带 Restyle 的独立应用 `sinex-restyle.zip`、离线测试报告和校验清单 `SHA256SUMS`。两个独立项目都包含本地 SDK 和 CLI，解压后进入项目运行 `npm ci` 和 `npm run dev`。首次安装需要 npm 依赖源。
 
+`sinex-sdk-<版本>-<提交前缀>.zip` 提供配套的 SDK 和 CLI 本地包、`manifest.json`、Rust 工具链和 Cargo 锁文件。先通过可信渠道核对 `SHA256SUMS`，再校验清单里的 npm SHA-512。首次安装仍需第三方依赖源。升级时把两个包一起放进新版本目录，更新项目中对应的 `file:` 依赖，保留上一版清单、包和锁文件以便用 `npm ci` 回退。PR 的 `test:distribution` 会从基线起步应用试装候选双包并回退。版本号相同时用提交与完整性摘要区分构建。
+
+`npm run test:orders` 在 Chromium 和 WebKit 上运行 [Dispatch 工单示例](examples/orders/main.tsx)。从仓库根目录运行 `npm run build:lib`，再进入 `examples/orders` 执行 `node ../../packages/cli/bin.mjs dev`。本机 SQLite 服务仅用于验收，未接用户认证，请保持回环地址。版本迁移、真机边界和签名步骤见[目标说明](docs/targets.md#候选版本验收)。
+
 在 Mac 上构建完示例和检测页后，运行 `npm run package:local -- --apps` 可附上已检查的示例应用。`sinex-mini-programs.zip` 包含三个示例各五套目录，另有五个独立检测页。每个 `dist/<目标>` 或 `dist/_probe/<目标>` 都是独立导入的项目。`sinex-stride.zip` 包含训练日志的 Web、macOS、iOS 和 Android 产物。iOS 应用用于模拟器，Android APK 使用调试签名，macOS 应用是 Apple Silicon 本地构建。脚本不会上传或发布任何内容。
 
 安装 Playwright Chromium 后，用 `npm run test:distribution` 对本机刚生成的包做校验。它会解压并运行所含代码，在空目录安装三个项目，打开开发服务器实际操作两个独立应用，再复核源码测试与报告。对照本次截图使用的项目时，可以在带应用的分发包上运行 `npm run test:distribution -- --verify-files`，逐个核对微信和抖音六个示例目录里的文件名和 SHA-256。请只对可信的本地构建运行。
+
+### 许可
+
+Sinex 自有代码、SDK、CLI 和起步模板采用 [MIT 许可](LICENSE)，允许商用、修改和再分发。软件副本或实质性部分须保留版权声明和许可声明。`sinex create` 在新项目中附带 `LICENSE` 并默认声明 `MIT`。应用作者可为自己的新增代码选择条款。
+
+第三方依赖和字体沿用各自的许可。Manrope、Noto Emoji 和 Noto Sans SC 的声明见[字体目录](packages/cli/templates/fonts)。分发前按[目标说明](docs/targets.md#分发许可)复核实际包含的依赖和资源。
 
 ### 工程结构
 

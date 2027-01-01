@@ -336,11 +336,9 @@ impl Stream {
             let m = mesh(j);
             let begin = i;
             let end = i + m.indices.len();
-            for (dest, index) in index_bytes[i * 4..end * 4]
-                .chunks_exact_mut(4)
-                .zip(&m.indices)
-            {
-                dest.copy_from_slice(&(v as u32 + index).to_ne_bytes());
+            let (indices, _) = index_bytes[i * 4..end * 4].as_chunks_mut::<4>();
+            for (dest, index) in indices.iter_mut().zip(&m.indices) {
+                *dest = (v as u32 + index).to_ne_bytes();
             }
             i = end;
             let start = v * size_of::<Vertex>();

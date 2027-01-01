@@ -1,8 +1,18 @@
 import type { HostProps } from './components.js'
-import type { Adapter, Align, Color, Paint, ScrollRange, Style, Viewport } from './protocol.js'
+import type {
+  Adapter,
+  Align,
+  Color,
+  Paint,
+  ScrollColumn,
+  ScrollRange,
+  Style,
+  Viewport,
+} from './protocol.js'
 
 const clear: Color = '#00000000'
-const geometry = [
+const emptyStyle: Style = {}
+const layoutKeys: (keyof Style)[] = [
   'width',
   'height',
   'minHeight',
@@ -16,8 +26,8 @@ const geometry = [
   'align',
   'flex',
   'fontSize',
-] as const
-const visual = [
+]
+const paintKeys: (keyof Style)[] = [
   'background',
   'color',
   'borderColor',
@@ -28,7 +38,11 @@ const visual = [
   'fontSize',
   'transitionMs',
   'animateLayout',
-] as const
+]
+function styleChanged(a: Style, b: Style, keys: readonly (keyof Style)[]) {
+  for (const key of keys) if (a[key] !== b[key]) return true
+  return false
+}
 const finite = (value: number | undefined, fallback = 0) =>
   Number.isFinite(value) ? Math.max(0, value!) : fallback
 const adjust = (space: number, align?: Align | 'between') =>
@@ -43,7 +57,34 @@ function validColor(value: Color | undefined, fallback: Color): Color {
 }
 
 export class Item {
-  readonly children: Item[] = []
+  first?: Item
+  last?: Item
+  next?: Item
+  previous?: Item
+  // React can issue one placement per sibling on a reversal. Keep each
+  // mutation constant time, including removals from the middle of a wide row.
+  detach() {
+    const parent = this.parent
+    if (!parent) return
+    if (this.previous) this.previous.next = this.next
+    else parent.first = this.next
+    if (this.next) this.next.previous = this.previous
+    else parent.last = this.previous
+    this.parent = this.next = this.previous = undefined
+    parent.invalidate()
+  }
+  insert(child: Item, before?: Item) {
+    if (child === before) return
+    if (child.parent) child.detach()
+    child.parent = this
+    child.next = before
+    child.previous = before ? before.previous : this.last
+    if (child.previous) child.previous.next = child
+    else this.first = child
+    if (before) before.previous = child
+    else this.last = child
+    if (!this.needsMeasure) this.invalidate()
+  }
   hidden = false
   editSequence = 0
   // Local positions survive movement of an ancestor. Paint coordinates are absolute.
@@ -74,7 +115,7 @@ export class Item {
     this.id = ++scene.lastId
   }
   get style(): Style {
-    return this.props.style ?? {}
+    return this.props.style ?? emptyStyle
   }
   get role(): Paint['role'] {
     if (this.type === 'sx-input') return 'input'
@@ -133,13 +174,17 @@ export class Item {
     if (
       visible !== this.visible ||
       old.layoutLines !== next.layoutLines ||
-      geometry.some((key) => prev[key] !== style[key]) ||
-      a?.top !== b?.top ||
-      a?.offset !== b?.offset ||
-      a?.rangeStart !== b?.rangeStart ||
-      a?.rangeEnd !== b?.rangeEnd ||
-      a?.earliest !== b?.earliest ||
-      a?.latest !== b?.latest
+      (prev !== style && styleChanged(prev, style, layoutKeys)) ||
+      (a !== b &&
+        (!a ||
+          !b ||
+          a.top !== b.top ||
+          a.column !== b.column ||
+          a.offset !== b.offset ||
+          a.rangeStart !== b.rangeStart ||
+          a.rangeEnd !== b.rangeEnd ||
+          a.earliest !== b.earliest ||
+          a.latest !== b.latest))
     )
       this.invalidate()
     if (
@@ -154,7 +199,7 @@ export class Item {
       (this.type === 'sx-input' &&
         (prev.paddingX !== style.paddingX || prev.padding !== style.padding)) ||
       next.disabled !== old.disabled ||
-      visual.some((key) => prev[key] !== style[key])
+      (prev !== style && styleChanged(prev, style, paintKeys))
     )
       this.scene.dirty.add(this)
   }
@@ -175,24 +220,33 @@ export class Item {
     // Reuse line ids across reflow, so unchanged lines produce no host patch.
     if (this.props.layoutLines) {
       const lines = this.props.layoutLines(inner)
-      for (const [i, props] of lines.entries()) {
-        const old = this.children[i]
+      this.needsMeasure = true
+      let old = this.first
+      for (const props of lines) {
         if (old) {
           old.props = props
           old.needsMeasure = true
           this.scene.dirty.add(old)
+          old = old.next
         } else {
-          const child = new Item(this.scene, 'sx-text', props)
-          child.parent = this
-          this.children.push(child)
+          this.insert(new Item(this.scene, 'sx-text', props))
         }
       }
-      this.children.length = lines.length
+      while (old) {
+        const next = old.next
+        old.detach()
+        old = next
+      }
+      // Paragraph children are updated inside this measurement pass.
+      this.needsMeasure = false
     }
     const row = s.direction === 'row'
-    const children = this.children.filter((child) => !child.hidden)
-    const gutters = finite(s.gap) * Math.max(0, children.length - 1)
+    const intrinsic = this.type === 'sx-text' ? Math.ceil(finite(s.fontSize, 15) * 1.4) : 0
     const fixedHeight = s.height ?? availableHeight
+    if (!this.first) {
+      this.h = Math.max(finite(s.minHeight), finite(fixedHeight, 2 * py + intrinsic))
+      return
+    }
     const space = row ? inner : fixedHeight === undefined ? null : Math.max(0, fixedHeight - 2 * py)
     const weight = (child: Item) =>
       row
@@ -202,9 +256,12 @@ export class Item {
         : space !== null && child.style.height === undefined
           ? finite(child.style.flex)
           : 0
-    let allocated = gutters
+    let allocated = 0
+    let count = 0
     let total = 0
-    for (const child of children) {
+    for (let child: Item | undefined = this.first; child; child = child.next) {
+      if (child.hidden) continue
+      count++
       const flex = weight(child)
       if (flex) {
         total += flex
@@ -213,10 +270,12 @@ export class Item {
       child.measure(row ? 0 : inner)
       allocated += row ? child.w : child.h
     }
+    allocated += finite(s.gap) * Math.max(0, count - 1)
     const rest = Math.max(0, (space ?? 0) - allocated)
     let occupied = allocated,
       cross = 0
-    for (const child of children) {
+    for (let child: Item | undefined = this.first; child; child = child.next) {
+      if (child.hidden) continue
       const flex = weight(child)
       if (flex) {
         const part = (rest * flex) / total
@@ -225,7 +284,6 @@ export class Item {
       }
       cross = Math.max(cross, row ? child.h : child.w)
     }
-    const intrinsic = this.type === 'sx-text' ? Math.ceil(finite(s.fontSize, 15) * 1.4) : 0
     this.h = Math.max(
       finite(s.minHeight),
       finite(fixedHeight, 2 * py + Math.max(intrinsic, row ? cross : occupied)),
@@ -235,9 +293,9 @@ export class Item {
     const slack = (row ? inner : Math.max(0, this.h - 2 * py)) - occupied
     let pos = adjust(slack, s.justify)
     const gap =
-      finite(s.gap) +
-      (s.justify === 'between' && children.length > 1 ? Math.max(0, slack) / (children.length - 1) : 0)
-    for (const child of children) {
+      finite(s.gap) + (s.justify === 'between' && count > 1 ? Math.max(0, slack) / (count - 1) : 0)
+    for (let child: Item | undefined = this.first; child; child = child.next) {
+      if (child.hidden) continue
       child.x = px + (row ? pos : adjust(inner - child.w, s.align))
       child.y = py + (row ? adjust(this.h - 2 * py - child.h, s.align) : pos)
       pos += (row ? child.w : child.h) + gap
@@ -275,8 +333,11 @@ export class Scene {
     readonly adapter: Adapter,
     public size: Viewport,
     private readonly onWindowMove?: () => void,
-  ) {}
+  ) {
+    if (adapter.nodeIds) this.lastId = Math.max(this.lastId, adapter.nodeIds.last)
+  }
   commit() {
+    if (this.adapter.nodeIds) this.adapter.nodeIds.last = this.lastId
     this.measured = 0
     let painted = 0
     const changed: Paint[] = [],
@@ -295,6 +356,7 @@ export class Scene {
       this.live.clear()
       this.root.measure(width)
       const next: number[] = []
+      let columns: ScrollColumn[] | undefined
       let start = 0,
         end = Infinity,
         earliest = 0,
@@ -305,7 +367,9 @@ export class Scene {
         node.left = x + node.x
         node.top = y + node.y
         const list = node.props.window
-        if (list) {
+        const column = list?.column
+        const first = next.length
+        if (list && !column) {
           hasWindow = true
           if (list.offset === undefined && list.top.current !== node.top) moved = true
           list.top.current = node.top
@@ -329,9 +393,25 @@ export class Scene {
           )
             paint(node)
         }
-        for (const child of node.children) visit(child, node.left, node.top)
+        for (let child = node.first; child; child = child.next) visit(child, node.left, node.top)
+        if (column) {
+          columns ??= []
+          columns.push({
+            id: node.id,
+            start: first,
+            end: next.length,
+            x: round(node.left),
+            y: round(node.top),
+            w: round(node.w),
+            h: round(node.h),
+            contentHeight: column.contentHeight,
+            offset: column.offset,
+            scroll: column.scroll,
+          })
+        }
       }
       visit(this.root, 0, 0)
+      this.adapter.columns?.(columns ?? [])
       // A moving header can temporarily leave no shared interval. An empty
       // range requests an immediate offset refresh from the host.
       this.scrollRange = hasWindow

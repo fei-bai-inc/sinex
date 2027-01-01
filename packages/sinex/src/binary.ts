@@ -50,7 +50,7 @@ export function createFrameWriter(sink: (buffer: ArrayBuffer, length: number) =>
     for (const p of frame.changed)
       capacity +=
         56 +
-        ((p.source ?? p.text).length + p.label.length) * 3 +
+        ((p.source ?? p.text).length + (p.label === p.text ? 0 : p.label.length)) * 3 +
         (p.role === 'input' ? 12 + (p.placeholder?.length ?? 0) * 3 : 0)
     if (capacity > bytes.length) {
       bytes = new Uint8Array(Math.max(capacity, Math.min(1024 * 1024, bytes.length * 2)))
@@ -115,7 +115,8 @@ export function createFrameWriter(sink: (buffer: ArrayBuffer, length: number) =>
           (!p.label ? 1 << 26 : 0) |
           (p.animateLayout ? 1 << 27 : 0) |
           (p.role === 'input' ? 1 << 28 : 0) |
-          (p.autoCorrect === false ? 1 << 29 : 0),
+          (p.autoCorrect === false ? 1 << 29 : 0) |
+          (p.role === 'text' && !p.text ? 1 << 30 : 0),
       )
       string(p.source ?? p.text)
       string(p.label === p.text ? '' : p.label)

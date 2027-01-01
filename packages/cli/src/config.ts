@@ -44,6 +44,13 @@ export function validate(config: SinexConfig) {
   }
   if (config.nativeHttp !== undefined && typeof config.nativeHttp !== 'boolean')
     throw new Error('Expected a boolean nativeHttp')
+  if (
+    config.nativeScheme !== undefined &&
+    (typeof config.nativeScheme !== 'string' ||
+      !/^[a-z][a-z0-9+.-]{1,63}$/.test(config.nativeScheme) ||
+      /^(https?|file|content|javascript|data|intent)$/.test(config.nativeScheme))
+  )
+    throw new Error('Expected a private lowercase nativeScheme')
   const buildNumber = config.buildNumber ?? 1
   if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version))
     throw new Error('Expected a numeric version like 1.0.0')

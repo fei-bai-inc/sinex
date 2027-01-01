@@ -1,6 +1,7 @@
 package dev.sinex;
 
 import android.app.NativeActivity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,6 +19,8 @@ public final class MainActivity extends NativeActivity {
     static native void editChanged(int id, int sequence, String text);
     static native void editPreview(int id, String text, int start, int end, int markedStart, int markedEnd);
     private static native void setInsets(int left, int top, int right, int bottom);
+    private static native boolean systemBack();
+    private static native void openLink(String url);
     private EditorLayer editors;
 
     // The GPU clears behind transparent system bars on API 30+. Older
@@ -56,8 +59,31 @@ public final class MainActivity extends NativeActivity {
         });
     }
 
+    private void dispatchLink(Intent intent) {
+        if (Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null)
+            openLink(intent.getDataString());
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        dispatchLink(intent);
+    }
+
+    @Override public void onBackPressed() {
+        if (!systemBack()) super.onBackPressed();
+    }
+
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState == null) dispatchLink(getIntent());
+        if (Build.VERSION.SDK_INT >= 33) {
+            // Default priority leaves IME dismissal to the system.
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
+                    if (!systemBack() && !moveTaskToBack(false)) finish();
+                });
+        }
         addContentView(new SemanticsView(this), new android.view.ViewGroup.LayoutParams(-1, -1));
         editors = new EditorLayer(this);
         addContentView(editors, new android.view.ViewGroup.LayoutParams(-1, -1));

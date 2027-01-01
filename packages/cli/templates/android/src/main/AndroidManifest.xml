@@ -2,6 +2,7 @@
   <application android:label="@string/app_name" android:icon="@drawable/icon"
                android:allowBackup="false" android:theme="@style/Theme.Sinex">
     <activity android:name="dev.sinex.MainActivity" android:exported="true"
+              android:launchMode="singleTop"
               android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode">
       <meta-data android:name="android.app.lib_name" android:value="sinex" />
       <intent-filter>

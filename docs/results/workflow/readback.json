@@ -1,0 +1,94 @@
+{
+  "wechat": {
+    "snapshots": [
+      {
+        "stage": "mount",
+        "count": 10000,
+        "first": "工单 0",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "edited",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "reversed",
+        "count": 10000,
+        "first": "工单 9999",
+        "last": "工单 088"
+      },
+      {
+        "stage": "returned",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      }
+    ],
+    "patchBytes": [
+      686726,
+      53,
+      686178,
+      686178
+    ]
+  },
+  "chromium": {
+    "browser": "145.0.7632.6",
+    "snapshots": [
+      {
+        "stage": "mount",
+        "count": 10000,
+        "first": "工单 0",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "edited",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "reversed",
+        "count": 10000,
+        "first": "工单 9999",
+        "last": "工单 088"
+      },
+      {
+        "stage": "returned",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      }
+    ]
+  },
+  "webkit": {
+    "browser": "26.0",
+    "snapshots": [
+      {
+        "stage": "mount",
+        "count": 10000,
+        "first": "工单 0",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "edited",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      },
+      {
+        "stage": "reversed",
+        "count": 10000,
+        "first": "工单 9999",
+        "last": "工单 088"
+      },
+      {
+        "stage": "returned",
+        "count": 10000,
+        "first": "工单 088",
+        "last": "工单 9999"
+      }
+    ]
+  }
+}

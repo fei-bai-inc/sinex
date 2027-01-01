@@ -7,6 +7,9 @@ extern char *sinex_access_snapshot(uint32_t previous);
 extern void sinex_access_free(char *pointer);
 extern bool sinex_access_activate(int32_t identifier);
 extern void sinex_attach_fields(UIView *view);
+extern void sinex_link(const char *url);
+extern bool sinex_can_back(void);
+extern bool sinex_back(void);
 
 // winit creates the window after UIApplication becomes active. UIKit can
 // connect (or later reconnect) the scene before or after that callback.
@@ -55,6 +58,11 @@ static void bindWindow(void) {
       options:(UISceneConnectionOptions *)options {
     connectedScene = (UIWindowScene *)scene;
     bindWindow();
+    [self scene:scene openURLContexts:options.URLContexts];
+}
+- (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)contexts {
+    if (scene != connectedScene) return;
+    for (UIOpenURLContext *context in contexts) sinex_link(context.URL.absoluteString.UTF8String);
 }
 - (void)sceneDidDisconnect:(UIScene *)scene {
     if (scene != connectedScene) return;
@@ -72,12 +80,22 @@ static void bindWindow(void) {
 @end
 
 // The transparent container is a sibling of painted content. UIKit never draws a control tree.
-@interface SinexAccessibility : UIView
+@interface SinexAccessibility : UIView <UIGestureRecognizerDelegate>
 @property(nonatomic) uint32_t revision;
 @property(nonatomic,copy) NSArray<SinexElement *> *visible;
 @end
 
 @implementation SinexAccessibility
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gesture {
+    return sinex_can_back();
+}
+- (void)swipeBack:(UIScreenEdgePanGestureRecognizer *)gesture {
+    if (gesture.state != UIGestureRecognizerStateEnded) return;
+    CGFloat dx = [gesture translationInView:gesture.view].x;
+    if (dx > gesture.view.bounds.size.width / 3 || [gesture velocityInView:gesture.view].x > 600)
+        sinex_back();
+}
+- (BOOL)accessibilityPerformEscape { return sinex_back(); }
 - (BOOL)isAccessibilityElement { return NO; }
 - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event { return nil; }
 - (NSArray *)accessibilityElements {
@@ -141,6 +159,11 @@ void sinex_attach_accessibility(void *pointer) {
     container.opaque = NO;
     view.isAccessibilityElement = NO;
     [view addSubview:container];
+    UIScreenEdgePanGestureRecognizer *back = [[UIScreenEdgePanGestureRecognizer alloc]
+        initWithTarget:container action:@selector(swipeBack:)];
+    back.edges = UIRectEdgeLeft;
+    back.delegate = container;
+    [view addGestureRecognizer:back];
     sinex_attach_fields(view);
 }
 

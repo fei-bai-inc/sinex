@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SinexProvider, useAppState, useRuntime } from 'sinex/dom'
+import { createNavigation, usePath } from 'sinex/navigation'
 import './orders.css'
 
 declare const __ORDERS_V1__: boolean
@@ -9,13 +10,16 @@ type State = { orders: Order[]; pending: Order | null; newest: boolean; draft: s
 const initial: State = { orders: [], pending: null, newest: true, draft: '' }
 const key = 'dispatch.orders'
 const api = new URL('/api/orders', location.origin).href
+const navigation = createNavigation()
 
 function Dispatch() {
   const runtime = useRuntime()
   const { online, active } = useAppState()
   const [state, setState] = useState<State>()
   const current = useRef(initial)
-  const [selected, select] = useState<Order>()
+  const path = usePath(navigation)
+  const id = /^\/orders\/([a-f0-9-]{36})$/i.exec(path)?.[1]
+  const selected = id ? state?.orders.find((order) => order.id === id) : undefined
   const [message, announce] = useState('Opening workshop…')
   const [busy, setBusy] = useState(false)
   const [attempt, retry] = useState(0)
@@ -127,7 +131,13 @@ function Dispatch() {
                 {selected.title}
               </h2>
               <p>Confirmed · {selected.id}</p>
-              <button onClick={() => select(undefined)}>Back to orders</button>
+              <button
+                onClick={() =>
+                  opener.current === selected.id ? navigation.back() : navigation.replace('/')
+                }
+              >
+                Back to orders
+              </button>
             </section>
           ) : (
             <>
@@ -156,7 +166,7 @@ function Dispatch() {
                       id={order.id}
                       onClick={() => {
                         opener.current = order.id
-                        select(order)
+                        navigation.push('/orders/' + order.id)
                       }}
                     >
                       {order.title}

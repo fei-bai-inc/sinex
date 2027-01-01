@@ -15,10 +15,16 @@ mod images;
 #[cfg(any(target_os = "android", target_os = "ios"))]
 mod mobile_fields;
 mod motion;
+#[cfg(any(target_os = "android", target_os = "ios", test))]
+mod navigation;
 mod profile;
 #[cfg(any(target_os = "android", test))]
 mod release_frame;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+mod replay;
 use profile::{Profile, Step};
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+pub use replay::probe_trace;
 mod scene;
 mod storage;
 mod text;
@@ -501,6 +507,8 @@ impl ApplicationHandler<Commit> for Host {
         if self.scene.revision == 0 {
             access::attach(self.tx.clone(), &window);
         }
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        navigation::attach(self.tx.clone());
         self.resize();
         if self.profile.is_some() {
             println!("window_us={}", self.start.elapsed().as_micros())
@@ -590,6 +598,8 @@ impl ApplicationHandler<Commit> for Host {
                             self.fields = mobile_fields::Fields::default();
                             access::detach();
                             access::attach(self.tx.clone(), self.window.as_ref().unwrap());
+                            navigation::detach();
+                            navigation::attach(self.tx.clone());
                         }
                         self.resize();
                         return;
@@ -687,6 +697,12 @@ impl ApplicationHandler<Commit> for Host {
                 }
                 if let Key::Named(key) = event.logical_key {
                     match key {
+                        // Android also forwards the NDK key to the Activity's back dispatcher.
+                        // Only the latter knows whether the IME consumed this press.
+                        #[cfg(not(target_os = "android"))]
+                        NamedKey::Escape | NamedKey::BrowserBack if !event.repeat => {
+                            let _ = self.tx.send(Input::Back);
+                        }
                         NamedKey::Tab => self.focus_next(),
                         NamedKey::Enter | NamedKey::Space => {
                             if let Some(id) = self.focus {
@@ -709,6 +725,8 @@ impl ApplicationHandler<Commit> for Host {
     fn exiting(&mut self, _: &ActiveEventLoop) {
         #[cfg(any(target_os = "ios", target_os = "android"))]
         access::detach();
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        navigation::detach();
         let _ = self.tx.send(Input::Close);
     }
 }

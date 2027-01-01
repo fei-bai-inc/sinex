@@ -375,6 +375,41 @@ test('mini preferences support positional and options APIs including empty strin
   }
 })
 
+test('indexed input admits exactly 1 MiB of escaped JSON and recovers after one byte over', () => {
+  const limit = 1024 ** 2
+  const errors = []
+  let patch
+  const host = {
+    setData(value) {
+      patch = value
+      assert.ok(Buffer.byteLength(JSON.stringify(value)) <= limit)
+    },
+  }
+  const adapter = miniAdapter(host, 'wechat', undefined, {
+    compact: true,
+    dataFormat: 'indexed',
+    onDeliveryError: (error) => errors.push(error),
+  })
+  const root = createSurface(adapter, { width: 390, height: 844, scale: 2 })
+  const render = (placeholder) => root.render(h(TextInput, { label: 'Code', value: '', placeholder }))
+  render('start')
+  const mixed = '订单"\\\ud800x\ud840\udc00'
+  render(mixed)
+  const path = `nodes[0][${columns.extra}]`
+  assert.deepEqual(patch, { [path]: mixed })
+  const exact = mixed + 'a'.repeat(limit - Buffer.byteLength(JSON.stringify(patch)))
+  render(exact)
+  assert.equal(patch[path], exact)
+  assert.deepEqual(errors, [])
+  render(exact + 'b')
+  assert.equal(errors.length, 1)
+  assert.ok(errors[0] instanceof RangeError)
+  assert.equal(patch.nodes[0][columns.text], 'Page update exceeds 1 MiB')
+  render('recovered')
+  assert.equal(patch.nodes[patch.order[0]][columns.extra], 'recovered')
+  root.unmount()
+})
+
 test('indexed mini patches preserve CSS under recycling and bound storage with unique item styles', async () => {
   const { WindowList, Text, View } = await import('sinex')
   const plain = pageState(),

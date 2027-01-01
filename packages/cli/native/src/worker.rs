@@ -14,6 +14,8 @@ pub enum Input {
     Edit(u32, String, u32),
     Submit(u32),
     Scroll(f32),
+    Back,
+    Link(String),
     Pause,
     Resume,
     Reply(u32, bool, Option<String>),
@@ -45,6 +47,11 @@ pub fn start(
                 let result = (|| -> rquickjs::Result<()> {
                     let globals = ctx.globals();
                     globals.set("__sxPlatform", std::env::consts::OS)?;
+                    #[cfg(any(target_os = "ios", target_os = "android"))]
+                    globals.set(
+                        "__sxCanBack",
+                        Function::new(ctx.clone(), crate::navigation::set_can_back)?,
+                    )?;
                     globals.set(
                         "__sxNow",
                         Function::new(ctx.clone(), move || start.elapsed().as_secs_f64() * 1000.)?,
@@ -170,7 +177,19 @@ fn pump<'js>(
                     event.call::<_, ()>(("close",))?;
                     break;
                 }
-                Ok(Input::Pause) => (),
+                // Hardware input captured while suspended has no current target.
+                Ok(
+                    Input::Pause
+                    | Input::Press(_)
+                    | Input::Edit(..)
+                    | Input::Submit(_)
+                    | Input::Back,
+                ) => (),
+                Ok(next @ (Input::Resize(..) | Input::Scroll(_) | Input::Link(_))) => {
+                    backlog
+                        .retain(|old| std::mem::discriminant(old) != std::mem::discriminant(&next));
+                    backlog.push_back(next);
+                }
                 Ok(other) => backlog.push_back(other),
             }
             continue;
@@ -216,9 +235,18 @@ fn pump<'js>(
             Input::Resume => (),
             Input::Reply(id, ok, data) => {
                 let reply: Function = ctx.globals().get("__sxReply")?;
-                reply.call::<_, ()>((id, ok, data))?;
+                // Option::None converts to undefined, but a missing preference is JS null.
+                match data {
+                    Some(value) => reply.call::<_, ()>((id, ok, value))?,
+                    None => reply.call::<_, ()>((id, ok, rquickjs::Null))?,
+                }
             }
             Input::Resize(w, h, dpr) => event.call::<_, ()>(("size", w, h, dpr))?,
+            Input::Back => event.call::<_, ()>(("back",))?,
+            Input::Link(url) => {
+                let link: Function = ctx.globals().get("__sxLink")?;
+                link.call::<_, ()>((url,))?;
+            }
             Input::Press(id) => event.call::<_, ()>(("press", id))?,
             Input::Edit(id, text, sequence) => {
                 let edit: Function = ctx.globals().get("__sxInput")?;

@@ -10,6 +10,11 @@ fn main() {
         exe.parent().unwrap().join("../Resources/app.js")
     };
     let command = args.next();
+    #[cfg(not(target_os = "ios"))]
+    if command.as_deref() == Some("--probe-trace") {
+        let path = args.next().expect("script path");
+        return sinex::probe_trace(path.as_ref());
+    }
     if command.as_deref() == Some("--probe-until") {
         let path = args.next().expect("script path");
         let label = args.next().expect("expected label");

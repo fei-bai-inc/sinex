@@ -17,6 +17,8 @@ export default defineConfig({
     douyin: { extension: 'src/clipboard.ts' },
     kuaishou: { extension: 'src/clipboard.ts' },
     wechat: {
+      // This fixture compares one shared module across all five dialects.
+      splitPages: false,
       maxBytes: 350_000,
       verify: compiler
         ? ({ outDir, pages }) => {

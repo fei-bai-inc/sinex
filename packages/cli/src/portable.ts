@@ -1,8 +1,8 @@
-import { build } from 'esbuild'
+import { build, transform, type BuildOptions } from 'esbuild'
 import type { MiniDataFormat } from 'sinex/mini-schema'
 import { mkdir, writeFile, copyFile, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import type { Config } from './config.js'
 import { miniPrograms, nativeTargets, targets, type NativeTarget } from './index.js'
 import { copyAssets } from './assets.js'
@@ -14,23 +14,14 @@ import { platformModules } from './variants.js'
 export function bundleFor(root: string, c: Config, name: string, watch?: (path: string) => void) {
   const entry = resolve(root, c.entry ?? 'src/App.tsx')
   const modules = platformModules(root, c, name)
-  return async (bootstrap: string, format: 'iife' | 'cjs' = 'iife', template?: MiniDataFormat) => {
+  const archive = c.release?.dir
+  function options(template?: MiniDataFormat): BuildOptions {
     watch?.(entry)
     if (!existsSync(entry)) throw new Error('Missing portable app entry: ' + entry)
-    const archive = c.release?.dir
-    const multi = format === 'cjs' && template !== undefined
-    const file = multi ? 'sinex-pages.js' : 'app.js'
-    const result = await build({
+    return {
       absWorkingDir: root,
-      stdin: {
-        contents: 'import App from ' + JSON.stringify(entry) + ';\n' + bootstrap,
-        resolveDir: root,
-        loader: 'tsx',
-      },
       write: false,
-      ...(archive ? { outfile: join(archive, file), sourcemap: 'external' as const } : {}),
       bundle: true,
-      format,
       platform: 'neutral',
       target: 'es2018',
       mainFields: ['module', 'main'],
@@ -54,31 +45,102 @@ export function bundleFor(root: string, c: Config, name: string, watch?: (path: 
       define: {
         ...(template ? { SINEX_FLAT: JSON.stringify(template === 'rows') } : {}),
         ...(template && !c.mini?.[name]?.rowTemplate ? { __sinex_static__: 'true' } : {}),
+        ...(template && c.mini?.[name]?.setDataMode !== 'coalesce' ? { __sinex_direct__: 'true' } : {}),
         'process.env.NODE_ENV': '"production"',
         'import.meta.env.SINEX_TARGET': JSON.stringify(name),
         'import.meta.env.SINEX_RELEASE': JSON.stringify(c.release?.id ?? ''),
       },
-    })
-    for (const input of Object.keys(result.metafile.inputs)) {
-      if (input !== '<stdin>') watch?.(resolve(root, input))
+    }
+  }
+  function inputs(files: Record<string, unknown>) {
+    for (const input of Object.keys(files)) {
+      if (input !== '<stdin>' && !input.startsWith('sinex-page:')) watch?.(resolve(root, input))
       if (/(?:^|\/)react-dom\//.test(input))
         throw new Error(
           'Portable targets cannot import react-dom. Use a web-only entry for DOM components.',
         )
     }
+  }
+  async function bundle(bootstrap: string, format: 'iife' | 'cjs' = 'iife', template?: MiniDataFormat) {
+    const result = await build({
+      ...options(template),
+      stdin: {
+        contents: 'import App from ' + JSON.stringify(entry) + ';\n' + bootstrap,
+        resolveDir: root,
+        loader: 'tsx',
+      },
+      format,
+      ...(archive ? { outfile: join(archive, 'app.js'), sourcemap: 'external' as const } : {}),
+      write: false,
+      metafile: true,
+    })
+    inputs(result.metafile.inputs)
     if (archive) {
       const map = result.outputFiles.find((f) => f.path.endsWith('.map'))!
       const js = result.outputFiles.find((f) => f.path.endsWith('.js'))!
-      // Multi-page mini-programs prepend one generated marker line after bundling.
-      if (multi) {
-        const data = JSON.parse(map.text)
-        data.mappings = ';' + data.mappings
-        await writeFile(map.path, JSON.stringify(data))
-      } else await writeFile(map.path, map.contents)
+      await writeFile(map.path, map.contents)
       return js.contents
     }
     return result.outputFiles[0]!.contents
   }
+
+  // Link all groups together so React, the reconciler and the application's
+  // shared stores stay singletons. Vendor loaders only accept CommonJS.
+  async function pages(sources: Map<string, string>, template: MiniDataFormat, banner: string) {
+    const settings = options(template)
+    const split = sources.size > 1
+    const outdir = archive ?? join(root, 'dist', name)
+    const result = await build({
+      ...settings,
+      entryPoints: Object.fromEntries([...sources.keys()].map((file) => [file, 'sinex-page:' + file])),
+      plugins: [
+        ...settings.plugins!,
+        {
+          name: 'sinex-pages',
+          setup(builder) {
+            builder.onResolve({ filter: /^sinex-page:/ }, ({ path }) => ({
+              namespace: 'sinex-page',
+              path: path.slice('sinex-page:'.length),
+            }))
+            builder.onLoad({ filter: /.*/, namespace: 'sinex-page' }, ({ path }) => ({
+              contents: sources.get(path)!,
+              resolveDir: root,
+            }))
+          },
+        },
+      ],
+      outdir,
+      splitting: split,
+      format: split ? 'esm' : 'cjs',
+      chunkNames: 'sinex-shared/[hash]',
+      sourcemap: archive ? (split ? 'inline' : 'external') : false,
+      banner: split ? undefined : { js: banner },
+      write: false,
+      metafile: true,
+    })
+    inputs(result.metafile.inputs)
+    const files = new Map<string, Uint8Array>()
+    for (const output of result.outputFiles) {
+      const file = relative(outdir, output.path).split(sep).join('/')
+      if (archive) await mkdir(dirname(output.path), { recursive: true })
+      if (file.endsWith('.map')) await writeFile(output.path, output.contents)
+      else if (split) {
+        const js = await transform(output.text, {
+          format: 'cjs',
+          target: 'es2018',
+          charset: 'utf8',
+          minify: true,
+          banner,
+          sourcefile: file,
+          sourcemap: archive ? 'external' : false,
+        })
+        if (archive) await writeFile(output.path + '.map', js.map)
+        files.set(file, Buffer.from(js.code))
+      } else files.set(file, output.contents)
+    }
+    return files
+  }
+  return Object.assign(bundle, { pages })
 }
 
 export function validateTargets(c: Config) {
@@ -97,6 +159,9 @@ export function validateTargets(c: Config) {
       (!Number.isSafeInteger(settings.maxBytes) || settings.maxBytes < 1)
     )
       throw new Error('Expected a positive integer maxBytes for ' + name)
+    for (const amount of Object.values(settings.packageBudgets ?? {}))
+      if (!Number.isSafeInteger(amount) || amount < 1)
+        throw new Error('Expected a positive integer package budget for ' + name)
     if (settings.verify !== undefined && typeof settings.verify !== 'function')
       throw new Error('Expected a verify callback for ' + name)
   }

@@ -114,9 +114,27 @@ for (const engine of [chromium, webkit]) {
     await expect(page.getByRole('heading', { name: 'Rebind atlas' })).toBeFocused()
     await page.getByRole('button', { name: 'Back to orders' }).press('Enter')
     await expect(order).toBeFocused()
+    await expect(page).toHaveURL(url)
+    await expect(page.getByRole('status')).toHaveText('Order confirmed')
+    // Read the durable acknowledgement after the history traversal, before closing its last client.
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('sinex:dispatch.orders')))
+    assert.equal(saved.schema, 2)
+    assert.equal(saved.data.pending, null)
+    assert.deepEqual(saved.data.orders, [request.postDataJSON()])
+    if (engine === chromium) {
+      // Stop the worker while its last client still exists. Closing that client during
+      // debugger detach can stall Chromium's next navigation. Keep the registration,
+      // cache and origin storage, then require a cold worker to serve the new document.
+      const session = await context.newCDPSession(page)
+      await session.send('ServiceWorker.enable')
+      await session.send('ServiceWorker.stopAllWorkers')
+      await session.detach()
+    }
     await page.close()
     page = await context.newPage()
-    await page.goto(url)
+    const reopened = await page.goto(url)
+    if (engine === chromium) assert.equal(reopened.fromServiceWorker(), true)
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await expect(page.getByRole('status')).toHaveText('Up to date')
     await expect(page.getByRole('listitem')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Rebind atlas' })).toBeVisible()

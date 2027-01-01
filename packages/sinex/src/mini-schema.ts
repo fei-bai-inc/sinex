@@ -26,3 +26,7 @@ export type MiniTuple = [
 ]
 /** Rows bind the paint array directly and replace it when the tree changes order. */
 export type MiniDataFormat = 'plain' | 'indexed' | 'rows'
+
+/** Static reLaunch control available when the page module cannot be loaded. */
+export const recoveryStyle =
+  'position:absolute;left:0px;top:0px;width:240px;height:44px;line-height:44px;'

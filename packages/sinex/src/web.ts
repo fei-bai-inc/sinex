@@ -1,7 +1,9 @@
 import type { Runtime } from './runtime.js'
-import type { ReactNode } from 'react'
+import { createElement, type ReactNode } from 'react'
+import { RouteViewport } from './system-navigation.js'
 import { createSurface, type Paint, type Surface } from './renderer.js'
 import { css, sameStyle } from './portable/css.js'
+import type { ScrollColumn } from './portable/protocol.js'
 
 /** Mount in a sized, empty element. Can coexist with React DOM or another SPA root. */
 export function mount(element: HTMLElement, children: ReactNode, runtime?: Runtime): Surface {
@@ -16,6 +18,64 @@ export function mount(element: HTMLElement, children: ReactNode, runtime?: Runti
   const composing = new WeakSet<HTMLInputElement>()
   let fieldStyle = false
   let contentHeight = 0
+  const columns = new Map<number, { box: HTMLElement; content: HTMLElement }>()
+  let layout: readonly ScrollColumn[] | undefined
+  let order: readonly number[] = []
+  function place(parent: HTMLElement, start: number, end: number, cursor = parent.firstChild) {
+    for (let i = start; i < end; i++) {
+      const node = nodes.get(order[i]!)!.element
+      if (node !== cursor) parent.insertBefore(node, cursor)
+      else cursor = node.nextSibling
+    }
+    return cursor
+  }
+  function placeColumns(regions: readonly ScrollColumn[]) {
+    for (const [id, { box }] of columns) {
+      if (!regions.some((r) => r.id === id)) {
+        box.remove()
+        columns.delete(id)
+      }
+    }
+    let cursor = canvas.firstChild
+    let start = 0
+    for (const r of regions) {
+      cursor = place(canvas, start, r.start, cursor)
+      let view = columns.get(r.id)
+      if (!view) {
+        const box = document.createElement('div')
+        const content = document.createElement('div')
+        box.append(content)
+        columns.set(r.id, (view = { box, content }))
+      }
+      const { box, content } = view
+      box.style.cssText =
+        'position:absolute;overflow-x:hidden;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;' +
+        'left:' +
+        r.x +
+        'px;top:' +
+        r.y +
+        'px;width:' +
+        r.w +
+        'px;height:' +
+        r.h +
+        'px;'
+      content.style.cssText =
+        'position:absolute;left:' +
+        -r.x +
+        'px;top:' +
+        -r.y +
+        'px;height:' +
+        (r.contentHeight + r.y) +
+        'px;'
+      if (cursor !== box) canvas.insertBefore(box, cursor)
+      else cursor = box.nextSibling
+      place(content, r.start, r.end)
+      box.onscroll = () => r.scroll(Math.max(0, box.scrollTop))
+      if (box.scrollTop !== r.offset) box.scrollTop = r.offset
+      start = r.end
+    }
+    place(canvas, start, order.length, cursor)
+  }
   const size = () => ({
     width: Math.max(1, viewport.clientWidth),
     height: Math.max(1, viewport.clientHeight),
@@ -103,6 +163,9 @@ export function mount(element: HTMLElement, children: ReactNode, runtime?: Runti
     {
       platform: 'web',
       runtime,
+      columns(next) {
+        layout = next
+      },
       commit(frame) {
         if (contentHeight !== frame.contentHeight) {
           contentHeight = frame.contentHeight
@@ -113,19 +176,17 @@ export function mount(element: HTMLElement, children: ReactNode, runtime?: Runti
           nodes.delete(id)
         }
         for (const p of frame.changed) upsert(p)
-        if (frame.order) {
-          let cursor = canvas.firstChild
-          for (const id of frame.order) {
-            const node = nodes.get(id)!.element
-            if (node !== cursor) canvas.insertBefore(node, cursor)
-            else cursor = node.nextSibling
-          }
-        }
+        if (frame.order) order = frame.order
+        if (layout && (layout.length || columns.size)) placeColumns(layout)
+        else if (frame.order) place(canvas, 0, order.length)
+        layout = undefined
       },
       dispose() {
         observer.disconnect()
         viewport.remove()
         nodes.clear()
+        columns.clear()
+        order = []
       },
     },
     size(),
@@ -162,6 +223,22 @@ export function mount(element: HTMLElement, children: ReactNode, runtime?: Runti
   })
   viewport.addEventListener('scroll', () => surface.scroll(viewport.scrollTop), { passive: true })
   observer.observe(viewport)
-  surface.render(children)
+  const routes = {
+    capture() {
+      const top = viewport.scrollTop
+      const active = document.activeElement
+      const id =
+        active instanceof HTMLElement && canvas.contains(active) ? active.dataset.sxId : undefined
+      return () => {
+        viewport.scrollTop = top
+        if (id) nodes.get(Number(id))?.element.focus({ preventScroll: true })
+      }
+    },
+    enter(modal: boolean) {
+      viewport.scrollTop = 0
+      if (modal) canvas.querySelector<HTMLElement>('button:enabled,input:enabled')?.focus()
+    },
+  }
+  surface.render(createElement(RouteViewport.Provider, { value: routes }, children))
   return surface
 }

@@ -105,12 +105,30 @@ export interface PageLocation {
   readonly query: Readonly<Record<string, string>>
 }
 
+/** Host-owned scrolling within one contiguous run of display-list entries. */
+export interface ScrollColumn {
+  id: number
+  start: number
+  end: number
+  x: number
+  y: number
+  w: number
+  h: number
+  contentHeight: number
+  offset: number
+  scroll(y: number): void
+}
+
 export interface Adapter {
   readonly platform: string
   /** Immutable entry location for this surface. */
   readonly page?: PageLocation
   /** Per-surface capabilities. Custom hosts can implement their own typed transport. */
   readonly runtime?: import('../runtime.js').Runtime
+  /** Preserve node identity boundaries when the host reuses a mount point. */
+  readonly nodeIds?: { last: number }
+  /** Optional independent scroll containers, published immediately before a layout commit. */
+  columns?(columns: readonly ScrollColumn[]): void
   commit(frame: Frame): void
   trace?(metrics: CommitMetrics): void
   dispose?(): void

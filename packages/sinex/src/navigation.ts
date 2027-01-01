@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react'
+export { createRouteStack, RouteStack, type RouteController, type RouteEntry } from './route-stack.js'
+export { useSystemNavigation, type SystemNavigation } from './system-navigation.js'
 
 export interface Navigation {
   getSnapshot(): string
@@ -38,7 +40,7 @@ export function createNavigation({
     }
   }
   function navigate(path: string, replace: boolean) {
-    if (check(path) === getSnapshot()) return
+    if (check(path) === getSnapshot() && replace) return
     if (target) {
       const url = '#' + path
       if (replace) target.history.replaceState(target.history.state, '', url)

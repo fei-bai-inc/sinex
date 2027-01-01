@@ -5,12 +5,20 @@ import type { Frame } from './portable/protocol.js'
 type Patch = Record<string, unknown>
 const limit = 1024 * 1024
 
-// JSON numbers never need more than 24 bytes. Strings need at most six per
-// UTF-16 code unit, including isolated surrogates. Avoid encoding typical
-// sparse edits twice, but count the actual UTF-8 bytes near the boundary.
+// Most indexed updates fit without an extra JSON serialization. Count an
+// upper bound including escapes, then check the exact UTF-8 length if needed.
 function bound(value: unknown): number {
-  if (typeof value === 'string') return 2 + 6 * value.length
-  if (!value || typeof value !== 'object') return 24
+  if (value == null) return 4
+  if (typeof value === 'boolean') return 5
+  if (typeof value === 'number') {
+    if (!Number.isSafeInteger(value) || value < 0) return 24
+    return value < 10 ? 1 : value < 1000 ? 3 : value < 1000000 ? 6 : 16
+  }
+  if (typeof value === 'string') {
+    if (/^[\x20-\x21\x23-\x5b\x5d-\x7e]*$/.test(value)) return 2 + value.length
+    return 2 + value.length * (/["\\\x00-\x1f\ud800-\udfff]/.test(value) ? 6 : 3)
+  }
+  if (typeof value !== 'object') return 24
   let total = 2
   if (Array.isArray(value)) {
     for (const part of value) {
@@ -19,7 +27,8 @@ function bound(value: unknown): number {
     }
   } else {
     for (const key in value) {
-      total += 4 + key.length * 6 + bound((value as Patch)[key])
+      // The projection emits only ASCII identifiers, dots and slot indices.
+      total += 4 + key.length + bound((value as Patch)[key])
       if (total > limit) break
     }
   }
@@ -53,17 +62,33 @@ export function miniDelivery(page: MiniHost, options: MiniOptions, projection: M
   let direct = options.setDataMode !== 'coalesce'
   let reset = false
   let attempt = 0
-  function write(patch: Patch, done?: () => void) {
+  function write(patch: Patch, done?: () => void, delta = false) {
     if (!Object.keys(patch).length) return done?.()
     if (oversized(patch)) {
+      // A long list of individual paths can be larger than a dense snapshot.
+      if (delta && !patch.nodes) return write(projection.full(), done)
       reset = true
       const message = 'Page update exceeds 1 MiB'
       const css = 'left:0px;top:0px;width:280px;height:44px;'
       patch = {
-        nodes: [options.dataFormat === 'indexed'
-          ? [0, 0, 0, 'text', message, null, false, false]
-          : { id: 0, text: message, label: message, role: 'text', css, checked: false, disabled: false }],
-        order: [0], height: 44, rowFields: [], rowValues: [], 'styles[0]': css,
+        nodes: [
+          options.dataFormat === 'indexed'
+            ? [0, 0, 0, 'text', message, null, false, false]
+            : {
+                id: 0,
+                text: message,
+                label: message,
+                role: 'text',
+                css,
+                checked: false,
+                disabled: false,
+              },
+        ],
+        order: [0],
+        height: 44,
+        rowFields: [],
+        rowValues: [],
+        'styles[0]': css,
       }
       options.onDeliveryError?.(new RangeError(message))
     }
@@ -94,16 +119,19 @@ export function miniDelivery(page: MiniHost, options: MiniOptions, projection: M
     } catch (error) {
       clearTimeout(timer)
       reset = true
-      if (!options.onDeliveryError) throw error
+      if (!options.onDeliveryError) {
+        closed = true
+        throw error
+      }
       options.onDeliveryError(error)
       acknowledge()
     }
   }
   function send(frame: Frame, done?: () => void) {
     const delta = projection.diff(frame)
-    const patch = reset ? projection.full() : delta
+    const full = reset
     reset = false
-    write(patch, done)
+    write(full ? projection.full() : delta, done, !full)
   }
   const queue = direct ? undefined : createFrameQueue(send)
   return {

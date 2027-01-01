@@ -1,6 +1,6 @@
 import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import { verifyMiniPage } from 'sinex/mini-testing'
@@ -9,13 +9,22 @@ import { miniPrograms, type MiniProgram, type MiniProjectCheck } from './index.j
 import type { Config } from './config.js'
 import { portable, validateTargets } from './portable.js'
 
-async function inspect(outDir: string, d: MiniProgram) {
-  const { pages } = JSON.parse(await readFile(join(outDir, 'app.json'), 'utf8')) as { pages: string[] }
+async function inspect(outDir: string, d: MiniProgram, rows: boolean) {
+  const { pages, subPackages = [] } = JSON.parse(await readFile(join(outDir, 'app.json'), 'utf8')) as {
+    pages: string[]
+    subPackages?: { root: string; pages: string[] }[]
+  }
+  const packageBytes: Record<string, number> = { main: 0 }
+  for (const { root, pages: paths } of subPackages) {
+    packageBytes[root] = 0
+    pages.push(...paths.map((p) => root + '/' + p))
+  }
   const report: MiniProjectCheck = {
     outDir,
     target: d.name,
     pages: Object.freeze(pages),
     bytes: 0,
+    packageBytes,
     scriptBytes: 0,
     styleBytes: 0,
   }
@@ -23,15 +32,19 @@ async function inspect(outDir: string, d: MiniProgram) {
     if (!file.isFile()) continue
     const { size } = await stat(join(file.parentPath, file.name))
     report.bytes += size
+    const path = relative(outDir, join(file.parentPath, file.name)).split(sep).join('/')
+    const group = subPackages.find(({ root }) => path.startsWith(root + '/'))?.root ?? 'main'
+    packageBytes[group]! += size
     if (file.name.endsWith('.js')) report.scriptBytes += size
     if (file.name.endsWith('.' + d.stylesheet)) report.styleBytes += size
   }
   const prefix = d.directive + (d.separator ?? ':')
+  const source = rows ? 'nodes' : 'order'
   for (const page of pages) {
     const base = join(outDir, page)
     const template = await readFile(base + '.' + d.markup, 'utf8')
     for (const token of [
-      prefix + 'for="' + (d.loop === 'in' ? 'item in order' : '{{order}}') + '"',
+      prefix + 'for="' + (d.loop === 'in' ? 'item in ' + source : '{{' + source + '}}') + '"',
       prefix + 'if=',
       'data-id=',
       d.tap + '="tap"',
@@ -45,6 +58,7 @@ async function inspect(outDir: string, d: MiniProgram) {
       if (!(await stat(base + '.' + ext)).size)
         throw new Error('Empty mini page file ' + page + '.' + ext)
   }
+  Object.freeze(packageBytes)
   return Object.freeze(report)
 }
 
@@ -108,10 +122,15 @@ export async function verifyMiniTargets(root: string, c: Config, target?: string
     try {
       const out = join(dir, 'application')
       await portable(root, c, d.name, false, true, { out, watch: () => {} })
-      const project = await inspect(out, d)
       const settings = c.mini?.[d.name]
+      const project = await inspect(out, d, settings?.dataFormat === 'rows')
       if (settings?.maxBytes !== undefined && project.bytes > settings.maxBytes)
         throw new Error('Output ' + project.bytes + ' bytes exceeds maxBytes ' + settings.maxBytes)
+      for (const [group, limit] of Object.entries(settings?.packageBudgets ?? {})) {
+        if (!Object.hasOwn(project.packageBytes, group)) throw new Error('Unknown package ' + group)
+        const bytes = project.packageBytes[group]!
+        if (bytes > limit) throw new Error(`Package ${group} ${bytes} bytes exceeds budget ${limit}`)
+      }
       const probe = await replay(root, c, d, join(dir, 'probe'))
       let checks = 0
       for (const verify of [d.verify, settings?.verify]) {

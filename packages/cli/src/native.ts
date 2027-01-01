@@ -321,9 +321,7 @@ async function ios(root: string, c: Config, out: string, dir: string, release: b
           path: 'Info.plist',
           properties: {
             CADisableMinimumFrameDurationOnPhone: true,
-            ...(c.nativeScheme
-              ? { CFBundleURLTypes: [{ CFBundleURLSchemes: [c.nativeScheme] }] }
-              : {}),
+            ...(c.nativeScheme ? { CFBundleURLTypes: [{ CFBundleURLSchemes: [c.nativeScheme] }] } : {}),
             UIApplicationSceneManifest: {
               UIApplicationSupportsMultipleScenes: false,
               UISceneConfigurations: {

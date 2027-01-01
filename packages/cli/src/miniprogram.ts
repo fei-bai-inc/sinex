@@ -1,9 +1,11 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import type { bundleFor } from './portable.js'
 import { join, posix, resolve } from 'node:path'
 import type { Config } from './config.js'
 import type { MiniPage, MiniProgram } from './index.js'
 import { miniFontCss, licenses } from './fonts.js'
-import { columns, type MiniDataFormat } from 'sinex/mini-schema'
+import { columns, recoveryStyle, type MiniDataFormat } from 'sinex/mini-schema'
 import { validateRowTemplate, type RowPart } from 'sinex/mini-repeat'
 
 export function validateDialect(d: MiniProgram) {
@@ -126,6 +128,7 @@ page {margin:0;font-family:SinexManrope,SinexFallback,sans-serif}
 `
 const home = 'pages/home/index'
 const generated = '/* sinex:generated-page */\n'
+const shim = '/*sx*/'
 const pagePath = /^pages(?:\/[a-zA-Z0-9_-]+)+$/
 
 function pagesFor(c: Config, name: string) {
@@ -136,7 +139,49 @@ function pagesFor(c: Config, name: string) {
       throw new Error('Invalid or duplicate mini-program page: ' + p?.path)
     if (p.entry !== undefined && (typeof p.entry !== 'string' || !p.entry.trim()))
       throw new Error('Invalid mini-program entry for ' + p.path)
+    if (
+      p.subpackage !== undefined &&
+      (name !== 'wechat' ||
+        typeof p.subpackage !== 'string' ||
+        !pagePath.test(p.subpackage) ||
+        !p.path.startsWith(p.subpackage + '/') ||
+        !p.entry)
+    )
+      throw new Error('Expected a WeChat subpackage root and private entry for ' + p.path)
     seen.add(p.path.toLowerCase())
+  }
+  // A mixed stack with aliases of the main App, tab-bar pages or explicit
+  // assignments needs the developer's package boundaries. Never mutate config.
+  const settings = c.mini?.[name]
+  const infer =
+    name === 'wechat' &&
+    settings?.splitPages !== false &&
+    !settings?.app?.tabBar &&
+    !settings?.app?.subPackages &&
+    !settings?.app?.subpackages &&
+    pages
+      .slice(1)
+      .every(
+        (p) =>
+          p.entry &&
+          !p.subpackage &&
+          p.path.split('/').length >= 3 &&
+          !p.path.toLowerCase().startsWith('pages/home/'),
+      )
+  if (infer) {
+    for (let i = 1; i < pages.length; i++) {
+      const page = pages[i]!
+      pages[i] = { ...page, subpackage: page.path.slice(0, page.path.indexOf('/', 'pages/'.length)) }
+    }
+  }
+  const roots = new Set(pages.map((p) => p.subpackage).filter((r): r is string => !!r))
+  for (const p of pages) {
+    for (const root of roots) {
+      if (p.subpackage !== root && p.path.toLowerCase().startsWith(root.toLowerCase() + '/'))
+        throw new Error('Overlapping mini-program packages at ' + p.path)
+    }
+    if (p.path === (p.subpackage ? p.subpackage + '/sinex-pages' : 'sinex-pages'))
+      throw new Error('Reserved mini-program path ' + p.path)
   }
   return pages
 }
@@ -155,14 +200,38 @@ async function previous(path: string) {
 async function prunePages(out: string, paths: string[], d: MiniProgram) {
   let entries: unknown
   try {
-    entries = JSON.parse((await previous(join(out, 'app.json'))) || '{}').pages
+    const app = JSON.parse((await previous(join(out, 'app.json'))) || '{}')
+    entries = app.pages
+    if (Array.isArray(entries) && Array.isArray(app.subPackages)) {
+      for (const group of app.subPackages) {
+        if (
+          typeof group?.root !== 'string' ||
+          !pagePath.test(group.root) ||
+          !Array.isArray(group.pages)
+        )
+          continue
+        for (const page of group.pages) entries.push(group.root + '/' + page)
+        const file = join(out, group.root, 'sinex-pages.js')
+        if ((await previous(file)).startsWith(generated)) await rm(file)
+      }
+    }
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error
+  }
+  const shared = join(out, 'sinex-shared')
+  const chunks = await readdir(shared).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') throw error
+    return []
+  })
+  for (const chunk of chunks) {
+    const file = join(shared, chunk)
+    if (/^[A-Z0-9]+\.js$/.test(chunk) && (await previous(file)).startsWith(generated)) await rm(file)
   }
   if (Array.isArray(entries))
     for (const old of entries) {
       if (typeof old !== 'string' || !pagePath.test(old) || paths.includes(old)) continue
-      if ((await previous(join(out, old + '.js'))).startsWith(generated)) {
+      const source = await previous(join(out, old + '.js'))
+      if (source.startsWith(shim) || source.startsWith(generated)) {
         await Promise.all(
           ['js', 'json', d.markup, d.stylesheet].map((ext) =>
             rm(join(out, old + '.' + ext), { force: true }),
@@ -182,7 +251,7 @@ export async function buildMini(
   out: string,
   c: Config,
   d: MiniProgram,
-  bundle: (source: string, format?: 'iife' | 'cjs', template?: MiniDataFormat) => Promise<Uint8Array>,
+  bundle: ReturnType<typeof bundleFor>,
   mode: 'app' | 'device-probe' = 'app',
 ) {
   const settings = c.mini?.[d.name]
@@ -222,49 +291,97 @@ export async function buildMini(
     (parts ? "import {withRowTemplate} from 'sinex/mini-repeat';" : '')
   const chosen = path ? `{...${config},extension}` : config
   const settingsJs = parts ? `{...${chosen},adapter:withRowTemplate(${JSON.stringify(parts)})}` : chosen
-  let modules = ''
-  const views = pages.map((p, i) => {
-    if (!p.entry) return 'App'
-    modules += 'import Screen' + i + ' from ' + JSON.stringify(resolve(root, p.entry)) + ';'
-    return 'Screen' + i
-  })
-  const js = multi
-    ? await bundle(
-        `${imports}${modules}
-    const screens=[${views.join(',')}], paths=${JSON.stringify(routes)};
-    export function page(i) {
-      return createMiniPage(screens[i],${host}{...${settingsJs},path:'/'+paths[i]})
-    }`,
-        'cjs',
-        dataFormat,
+  const groups = new Map<string, MiniPage[]>([['', []]])
+  for (const page of pages) {
+    const group = page.subpackage ?? ''
+    if (!groups.has(group)) groups.set(group, [])
+    groups.get(group)!.push(page)
+  }
+  const entries = new Map<string, string>()
+  const scripts = new Map<string, string>()
+  let files = new Map<string, Uint8Array>()
+  let js: Uint8Array
+  if (multi) {
+    for (const [group, list] of groups) {
+      const views = list.map((p) => {
+        const file = resolve(root, p.entry ?? c.entry ?? 'src/App.tsx')
+        return `()=>require(${JSON.stringify(file)}).default`
+      })
+      entries.set(
+        posix.join(group, 'sinex-pages'),
+        `${imports}
+        const screens=[${views.join(',')}],paths=${JSON.stringify(list.map((p) => '/' + p.path))};
+        export function page(i){
+          return createMiniPage(screens[i](),${host}{...${settingsJs},path:paths[i]})
+        }`,
       )
-    : mode === 'device-probe'
-      ? await bundle(`Page(App(${d.api},${JSON.stringify(d.name)},${config}));`)
-      : await bundle(`${imports}Page(createMiniPage(App,${host}${settingsJs}));`, 'iife', dataFormat)
+    }
+    files = await bundle.pages(entries, dataFormat, generated.trimEnd())
+    for (const [group, list] of groups) {
+      const module = posix.join(group, 'sinex-pages.js')
+      const source = files.get(module)!
+      // A stale module cannot initialize a private screen from another build.
+      const token =
+        'v' + createHash('sha256').update(source).digest('base64url').slice(0, 8).replaceAll('-', '$')
+      files.set(
+        module,
+        Buffer.concat([source, Buffer.from(`\nmodule.exports.${token}=module.exports.page;\n`)]),
+      )
+      for (const [index, page] of list.entries()) {
+        const path = posix.relative(posix.dirname(page.path), module)
+        const id = JSON.stringify(path.startsWith('.') ? path : './' + path)
+        // The recovery action lives in the template, usable even without the SDK.
+        scripts.set(
+          page.path,
+          `${shim}try{Page(require(${id}).${token}(${index}))}catch(e){Page({onLoad(){this.setData({err:"Retry"})},onUnload(){}})}`,
+        )
+      }
+    }
+    js = Buffer.concat([...files.values()])
+  } else {
+    js =
+      mode === 'device-probe'
+        ? await bundle(`Page(App(${d.api},${JSON.stringify(d.name)},${config}));`)
+        : await bundle(`${imports}Page(createMiniPage(App,${host}${settingsJs}));`, 'iife', dataFormat)
+  }
   const fonts = await miniFontCss(root, c, d.name, js)
   const regular = markup(d, dataFormat)
-  const template = parts ? rowTemplateMarkup(d, regular, parts) : regular
+  const recovery = multi
+    ? `\n<navigator ${d.directive}${d.separator ?? ':'}if="{{err}}" open-type="reLaunch" url="/${home}" style="${recoveryStyle}">{{err}}</navigator>`
+    : ''
+  const template = (parts ? rowTemplateMarkup(d, regular, parts) : regular) + recovery
   const window = { ...(d.window?.(c.name) ?? { navigationBarTitleText: c.name }), ...settings?.window }
-  const app = { ...settings?.app, pages: routes, window }
+  const subPackages = [...groups]
+    .filter(([root]) => root)
+    .map(([root, list]) => ({
+      root,
+      pages: list.map((p) => p.path.slice(root.length + 1)),
+    }))
+  if (subPackages.length && (settings?.app?.subPackages || settings?.app?.subpackages))
+    throw new Error('Declare subpackages on MiniPage only')
+  const app = {
+    ...settings?.app,
+    pages: groups.get('')!.map((p) => p.path),
+    window,
+    ...(subPackages.length ? { subPackages } : {}),
+  }
   const project = d.project || settings?.project ? { ...d.project, ...settings?.project } : undefined
   const file = (path: string, data: string | Uint8Array) => writeFile(join(out, path), data)
   const json = (path: string, data: object) => file(path, JSON.stringify(data, null, 2) + '\n')
   await prunePages(out, routes, d)
   if (multi) {
-    await file('sinex-pages.js', Buffer.concat([Buffer.from(generated), js]))
+    for (const [path, source] of files) {
+      await mkdir(join(out, posix.dirname(path)), { recursive: true })
+      await file(path, source)
+    }
     await file('app.' + d.stylesheet, generated + fonts)
   }
   await Promise.all(
-    pages.map(async ({ path: page, config }, index) => {
-      const directory = posix.dirname(page)
-      const shared = JSON.stringify(posix.relative(directory, 'sinex-pages.js'))
-      await mkdir(join(out, directory), { recursive: true })
+    pages.map(async ({ path: page, config }) => {
+      await mkdir(join(out, posix.dirname(page)), { recursive: true })
       await Promise.all([
         json(page + '.json', { ...settings?.page, ...config }),
-        file(
-          page + '.js',
-          multi ? generated + 'Page(require(' + shared + ').page(' + index + '))\n' : js,
-        ),
+        file(page + '.js', scripts.get(page) ?? js),
         file(page + '.' + d.markup, template),
         file(page + '.' + d.stylesheet, (multi ? '' : fonts) + common),
       ])

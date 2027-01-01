@@ -1,5 +1,12 @@
-import { Activity, useSyncExternalStore, type ReactNode } from 'react'
-import { useSystemNavigation, type SystemNavigation } from './system-navigation.js'
+import {
+  Activity,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
+import { RouteViewport, useSystemNavigation, type SystemNavigation } from './system-navigation.js'
 
 export interface RouteEntry<State> {
   readonly key: number
@@ -119,13 +126,17 @@ export function createRouteStack<State, Result = never>(
     pending = undefined
     previous.abort()
     notify()
-    if (result !== undefined && current() === next[next.length - 1]) done?.(result)
+    if (!closed && result !== undefined && current().key === next[next.length - 1]!.key) done?.(result)
   }
   function open(
     from: number,
     path: string,
     state: State,
-    { modal = false, replace = false, onResult }: {
+    {
+      modal = false,
+      replace = false,
+      onResult,
+    }: {
       modal?: boolean
       replace?: boolean
       onResult?: (result: Result) => void
@@ -140,8 +151,12 @@ export function createRouteStack<State, Result = never>(
     if (browser) {
       const history = browser.history
       const data = { ...history.state, sinex: { scope, key: next.key } }
-      if (replace) history.replaceState(data, '', '#' + path)
-      else history.pushState(data, '', '#' + path)
+      try {
+        if (replace) history.replaceState(data, '', '#' + path)
+        else history.pushState(data, '', '#' + path)
+      } catch {
+        return false
+      }
     }
     serial++
     if (replace) results.delete(from)
@@ -156,7 +171,7 @@ export function createRouteStack<State, Result = never>(
     return local(url.slice(origin.length))
   }
   function local(path: string) {
-    if (!options.resolve || current().path === path) return false
+    if (closed || pending || !options.resolve || current().path === path) return false
     let route: { path: string; query: Record<string, string> }
     try {
       route = parse(path)
@@ -168,15 +183,23 @@ export function createRouteStack<State, Result = never>(
   }
   function back(from = current().key, result?: Result) {
     if (
-      closed || pending || stack.length === 1 || from !== current().key ||
+      closed ||
+      pending ||
+      stack.length === 1 ||
+      from !== current().key ||
       options.beforeBack?.(current()) === false
     )
       return false
     if (browser) {
-      browser.history.back()
       pending = { key: from, result }
+      try {
+        browser.history.back()
+      } catch {
+        pending = undefined
+        return false
+      }
     } else {
-      entries.pop()
+      entries.length = stack.length - 1
       move(entries.slice(), result)
     }
     return true
@@ -206,15 +229,26 @@ export function createRouteStack<State, Result = never>(
         try {
           local(path)
         } finally {
-          browser = target
-          history.replaceState({ ...history.state, sinex: { scope, key: current().key } }, '', '#' + current().path)
+          if (!closed) {
+            browser = target
+            history.replaceState(
+              { ...history.state, sinex: { scope, key: current().key } },
+              '',
+              '#' + current().path,
+            )
+          }
         }
         return
       }
       const steps = index + 1 - stack.length
-      if (!steps) return
-      if ((!pending && steps < 0 && options.beforeBack?.(current()) === false) ||
-          (steps > 0 && !entries.slice(stack.length, index + 1).every(e => accept(e.path, e.state)))) {
+      if (!steps) {
+        pending = undefined
+        return
+      }
+      if (
+        (!pending && steps < 0 && options.beforeBack?.(current()) === false) ||
+        (steps > 0 && !entries.slice(stack.length, index + 1).every((e) => accept(e.path, e.state)))
+      ) {
         history.go(-steps)
         return
       }
@@ -222,7 +256,13 @@ export function createRouteStack<State, Result = never>(
       move(entries.slice(0, index + 1), result)
     }
     function escape(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented && !event.isComposing && back())
+      if (
+        event.key === 'Escape' &&
+        !event.repeat &&
+        !event.defaultPrevented &&
+        !event.isComposing &&
+        back()
+      )
         event.preventDefault()
     }
     target.addEventListener('popstate', pop)
@@ -238,15 +278,23 @@ export function createRouteStack<State, Result = never>(
     return detach
   }
   return {
-    open, back, current, link, bindHistory,
+    open,
+    back,
+    current,
+    link,
+    bindHistory,
     canBack: () => !closed && stack.length > 1,
     getSnapshot: () => stack,
     subscribe(listener: () => void) {
       if (closed) throw new Error('Route stack is closed')
       listeners.add(listener)
-      return () => { listeners.delete(listener) }
+      return () => {
+        listeners.delete(listener)
+      }
     },
-    get signal() { return active.signal },
+    get signal() {
+      return active.signal
+    },
     update(from: number, state: State) {
       if (closed || current().key !== from || pending || !accept(current().path, state)) return false
       entries[stack.length - 1] = { ...current(), state }
@@ -267,6 +315,20 @@ export function createRouteStack<State, Result = never>(
   }
 }
 
+function RouteLayer({ modal, children }: { modal: boolean; children: ReactNode }) {
+  const host = useContext(RouteViewport)
+  const restore = useRef<(() => void) | undefined>(undefined)
+  useLayoutEffect(() => {
+    if (!host) return
+    if (restore.current) restore.current()
+    else host.enter(modal)
+    return () => {
+      restore.current = host.capture()
+    }
+  }, [host, modal])
+  return children
+}
+
 /** React hides inactive subtrees from the host, including hit testing and accessibility. */
 export function RouteStack<State, Result>({
   stack,
@@ -283,7 +345,7 @@ export function RouteStack<State, Result>({
     const visible = i === entries.length - 1
     return visible || keepAlive ? (
       <Activity key={entry.key} mode={visible ? 'visible' : 'hidden'}>
-        {children(entry)}
+        <RouteLayer modal={entry.modal}>{children(entry)}</RouteLayer>
       </Activity>
     ) : null
   })

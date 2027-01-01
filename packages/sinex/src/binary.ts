@@ -115,7 +115,8 @@ export function createFrameWriter(sink: (buffer: ArrayBuffer, length: number) =>
           (!p.label ? 1 << 26 : 0) |
           (p.animateLayout ? 1 << 27 : 0) |
           (p.role === 'input' ? 1 << 28 : 0) |
-          (p.autoCorrect === false ? 1 << 29 : 0),
+          (p.autoCorrect === false ? 1 << 29 : 0) |
+          (p.role === 'text' && !p.text ? 1 << 30 : 0),
       )
       string(p.source ?? p.text)
       string(p.label === p.text ? '' : p.label)

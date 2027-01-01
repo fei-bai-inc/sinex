@@ -1,6 +1,7 @@
 import {
   createContext,
   createElement,
+  isValidElement,
   useContext,
   useSyncExternalStore,
   type ReactElement,
@@ -9,12 +10,13 @@ import {
   memo,
   useRef,
 } from 'react'
-import type { Style, Viewport, Color, ImageFit, PageLocation } from './protocol.js'
+import type { Style, Viewport, Color, ImageFit, PageLocation, ScrollColumn } from './protocol.js'
 import type { RowLayout } from './row-layout.js'
 
 export interface HostContext {
   viewport: Viewport
   platform: string
+  columns?: boolean
   page?: PageLocation
   runtime: import('../runtime.js').Runtime
   getScroll: () => number
@@ -82,6 +84,7 @@ export interface HostProps extends ViewProps {
   layoutLines?: (width: number) => HostProps[]
   window?: {
     top: { current: number }
+    column?: Pick<ScrollColumn, 'contentHeight' | 'offset' | 'scroll'>
     offset?: number
     rangeStart: number | null
     rangeEnd: number | null
@@ -96,8 +99,28 @@ export interface HostProps extends ViewProps {
 export function View(props: ViewProps): ReactElement {
   return createElement('sx-view', props)
 }
-export function Row({ style, ...props }: ViewProps): ReactElement {
-  return createElement('sx-view', { ...props, style: { direction: 'row', align: 'center', ...style } })
+const Independent = createContext(false)
+export function Row({
+  style,
+  children,
+  sharedScroll,
+  ...props
+}: ViewProps & { sharedScroll?: boolean }): ReactElement {
+  const screen = useContext(ScreenContext)
+  if (
+    screen?.columns &&
+    !sharedScroll &&
+    Array.isArray(children) &&
+    children.length > 1 &&
+    children.every((child) => isValidElement(child) && child.type === WindowList)
+  ) {
+    children = <Independent.Provider value={true}>{children}</Independent.Provider>
+  }
+  return createElement('sx-view', {
+    ...props,
+    children,
+    style: { direction: 'row', align: 'center', ...style },
+  })
 }
 export interface ImageProps {
   /** Key in sinex.config.ts assets. */
@@ -249,15 +272,74 @@ export type WindowListProps = (
 
 /** Root scrolling is handled by the host. React only sees block crossings. */
 export function WindowList(props: WindowListProps) {
+  const independent = useContext(Independent) && !props.window && props.offset === undefined
+  return independent ? <ColumnList {...props} /> : <ListWindow {...props} />
+}
+
+type Column = NonNullable<NonNullable<HostProps['window']>['column']> & {
+  subscribe: HostContext['subscribeScroll']
+  read: () => number
+}
+
+function ColumnList(props: WindowListProps) {
+  const { height } = useViewport()
+  const { layout } = props
+  const count = layout ? layout.count : props.count!
+  const pitch = props.rowHeight ?? 0
+  const contentHeight = layout ? layout.height : count * pitch
+  // Store a logical anchor. Replacing the layout after a font or image loads
+  // then recomputes the physical offset without disturbing the other column.
+  const anchor = useRef({ index: 0, inset: 0, notify: undefined as (() => void) | undefined })
+  function read() {
+    if (!count) return 0
+    const index = Math.min(count - 1, anchor.current.index)
+    const top = layout ? layout.offsetAt(index) : index * pitch
+    const row = layout ? layout.heightAt(index) : pitch
+    return Math.max(
+      0,
+      Math.min(contentHeight - height, top + Math.min(row - 1 / 64, anchor.current.inset)),
+    )
+  }
+  const column: Column = {
+    contentHeight,
+    get offset() {
+      return read()
+    },
+    read,
+    subscribe(notify) {
+      anchor.current.notify = notify
+      return () => {
+        anchor.current.notify = undefined
+      }
+    },
+    scroll(y) {
+      if (!count) return
+      const index = layout ? layout.indexAt(y) : Math.min(count - 1, Math.floor(y / pitch))
+      anchor.current.index = index
+      anchor.current.inset = y - (layout ? layout.offsetAt(index) : index * pitch)
+      anchor.current.notify?.()
+    },
+  }
+  return (
+    <Independent.Provider value={false}>
+      <ListWindow {...props} column={column} />
+    </Independent.Provider>
+  )
+}
+
+function ListWindow(props: WindowListProps & { column?: Column }) {
   const { layout, renderRow, itemKey, offset, blockSize = 12 } = props
   const count = layout ? layout.count : props.count!
   const controlled = props.window
   const rowHeight = layout ? 0 : props.rowHeight!
   const { viewport, getScroll, subscribeScroll } = useScreen()
+  const { column } = props
   if (
     (controlled &&
-      (!Number.isSafeInteger(controlled.first) || controlled.first < 0 ||
-        !Number.isFinite(controlled.height) || controlled.height <= 0)) ||
+      (!Number.isSafeInteger(controlled.first) ||
+        controlled.first < 0 ||
+        !Number.isFinite(controlled.height) ||
+        controlled.height <= 0)) ||
     !Number.isSafeInteger(count) ||
     count < 0 ||
     (layout
@@ -284,11 +366,11 @@ export function WindowList(props: WindowListProps) {
   const last = layout ? Math.max(0, Math.floor((count - 1) / blockSize)) : Math.ceil(limit / blockSize)
   const boundary = (n: number) => (layout ? layout.offsetAt(n * blockSize) : n * pitch)
   const block = useSyncExternalStore(
-    subscribeScroll,
+    column?.subscribe ?? subscribeScroll,
     () => {
       if (controlled) return 0
-      const y = getScroll(),
-        origin = offset ?? top.current
+      const y = column ? column.read() : getScroll(),
+        origin = column ? 0 : (offset ?? top.current)
       if (last === 0) return 0
       const current = layout
         ? Math.floor(layout.indexAt(y - origin) / blockSize)
@@ -345,6 +427,7 @@ export function WindowList(props: WindowListProps) {
     {
       window: {
         top,
+        column,
         offset,
         rangeStart: block === 0 ? null : boundary(block),
         rangeEnd: block === last ? null : boundary(block + 1),
@@ -353,7 +436,7 @@ export function WindowList(props: WindowListProps) {
         earliest: start === 0 ? null : before,
         latest: end === count ? null : after - viewport.height,
       },
-      style: { height: layout ? layout.height : count * rowHeight },
+      style: { height: column ? viewport.height : layout ? layout.height : count * rowHeight },
     },
     <View style={{ height: before }} />,
     <View>{rows}</View>,

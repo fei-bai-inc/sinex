@@ -8,10 +8,19 @@ export interface RowAnchor<Key> {
 
 /** Mutable, keyed height index. Submit measurements after image/font layout,
  * then render WindowList again with the corrected scroll position. */
-export function createMeasuredRows<Key extends string | number>(keys: readonly Key[], estimate: number) {
+export function createMeasuredRows<Key extends string | number>(
+  input: readonly Key[],
+  estimate: number,
+) {
+  const keys = input.slice()
   const count = keys.length
   const step = Math.round(estimate * 64)
-  if (!Number.isSafeInteger(step) || step < 1 || !Number.isSafeInteger(step * count) || count >= 2 ** 31)
+  if (
+    !Number.isSafeInteger(step) ||
+    step < 1 ||
+    !Number.isSafeInteger(step * count) ||
+    count >= 2 ** 31
+  )
     throw new RangeError('Invalid row estimate')
   const positions = new Map<Key, number>()
   const changes = new Map<number, number>()
@@ -29,10 +38,13 @@ export function createMeasuredRows<Key extends string | number>(keys: readonly K
   }
   const layout: RowLayout = {
     count,
-    get height() { return total / 64 },
+    get height() {
+      return total / 64
+    },
     offsetAt,
     heightAt(index) {
-      if (!Number.isSafeInteger(index) || index < 0 || index >= count) throw new RangeError('Invalid row')
+      if (!Number.isSafeInteger(index) || index < 0 || index >= count)
+        throw new RangeError('Invalid row')
       return (heights.get(index) ?? step) / 64
     },
     indexAt(offset) {

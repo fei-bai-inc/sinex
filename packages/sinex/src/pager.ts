@@ -25,7 +25,8 @@ export function createPager<T>(
           const batch = await read(start, token.signal)
           if (token.signal.aborted) return
           if (batch.next !== null) {
-            if (typeof batch.next !== 'string' || seen.has(batch.next)) throw new Error('Invalid cursor')
+            if (typeof batch.next !== 'string' || seen.has(batch.next))
+              throw new Error('Invalid cursor')
             seen.add(batch.next)
           }
           cursor = batch.next
@@ -43,6 +44,8 @@ export function createPager<T>(
       controller = request = undefined
       previous?.abort()
     },
-    get done() { return cursor === null },
+    get done() {
+      return cursor === null
+    },
   }
 }

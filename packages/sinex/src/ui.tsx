@@ -126,6 +126,7 @@ export function Dialog({
   open,
   onDismiss,
   className,
+  onKeyDown,
   children,
   ...props
 }: Omit<Props<'dialog'>, 'open' | 'onCancel'> & {
@@ -144,6 +145,42 @@ export function Dialog({
       {...props}
       ref={ref}
       className={cls('sx-dialog', className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        // WebKit can skip buttons entirely when full keyboard access is off.
+        if (
+          event.defaultPrevented ||
+          event.key !== 'Tab' ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey
+        )
+          return
+        const dialog = event.currentTarget
+        const active = dialog.ownerDocument.activeElement
+        if (active?.closest('dialog') !== dialog) return
+        const controls = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button, input, select, textarea, a[href], [tabindex], [contenteditable], summary, iframe',
+          ),
+        ).filter(
+          (node) =>
+            node.tabIndex >= 0 &&
+            !node.matches(':disabled') &&
+            !node.closest('[inert]') &&
+            node.getClientRects().length &&
+            getComputedStyle(node).visibility === 'visible',
+        )
+        const index = controls.findIndex((node) => node === active)
+        if (
+          index < 0 ||
+          controls.some((node) => node.tabIndex > 0 || node.matches('input[type=radio]'))
+        )
+          return
+        const step = event.shiftKey ? -1 : 1
+        controls[(index + step + controls.length) % controls.length]!.focus()
+        event.preventDefault()
+      }}
       onCancel={(e) => {
         e.preventDefault()
         onDismiss()

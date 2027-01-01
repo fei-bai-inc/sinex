@@ -13,13 +13,26 @@ export function createOutbox(
       const stored = await runtime.invoke('storage.get', { key })
       if (stored !== null) {
         const pending = JSON.parse(stored)
-        if (!pending || typeof pending.id !== 'string' || !pending.id || typeof pending.body !== 'string')
+        if (
+          !pending ||
+          typeof pending.id !== 'string' ||
+          !pending.id ||
+          typeof pending.body !== 'string'
+        )
           throw new Error('Invalid outbox record')
-        if (id !== undefined && (pending.id !== id || pending.body !== body))
-          throw new Error('Another write is pending')
-        if (pending.confirmed === true) return
-        id = pending.id
-        body = pending.body
+        if (pending.confirmed === true) {
+          if (id === undefined) return
+          if (pending.id === id) {
+            if (pending.body !== body) throw new Error('Conflicting payload for a confirmed write')
+            return
+          }
+          await runtime.invoke('storage.set', { key, value: JSON.stringify({ id, body }) })
+        } else {
+          if (id !== undefined && (pending.id !== id || pending.body !== body))
+            throw new Error('Another write is pending')
+          id = pending.id
+          body = pending.body
+        }
       } else if (id !== undefined) {
         await runtime.invoke('storage.set', { key, value: JSON.stringify({ id, body }) })
       }

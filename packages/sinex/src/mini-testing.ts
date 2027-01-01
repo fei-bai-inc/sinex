@@ -1,6 +1,6 @@
 // Test-only entry point. Never import it from a deployed page.
 import { adapterTrace, assertAdapterState, type AdapterNode } from './conformance.js'
-import { columns, type MiniTuple } from './mini-schema.js'
+import { columns, recoveryStyle, type MiniTuple } from './mini-schema.js'
 import type { createMiniPage } from './mini.js'
 import type { Viewport } from './portable/protocol.js'
 
@@ -17,6 +17,7 @@ interface Row {
   source?: string
 }
 export interface MiniState {
+  err?: string
   rowFields?: { style: string; dy: number }[]
   rowValues?: { id: number; y: number; [column: string]: string | number }[]
   safeBar?: number
@@ -55,6 +56,16 @@ export function readMiniState(data: MiniState) {
     if (!raw) throw new Error('Missing mini slot ' + slot)
     return expand(data, raw)
   })
+  if (data.err)
+    ordered.push({
+      id: 0,
+      role: 'button',
+      label: data.err,
+      text: data.err,
+      css: recoveryStyle,
+      checked: false,
+      disabled: false,
+    })
   const rowIds = new Set<number>()
   for (const values of data.rowValues ?? []) {
     if (!data.rowFields?.length || rowIds.has(values.id)) throw new Error('Invalid repeated row')
@@ -104,6 +115,7 @@ const pattern =
   /^(nodes|styles)\[(0|[1-9]\d*)\](?:\[(\d)\]|\.(id|role|text|label|checked|disabled|css|placeholder|source|mode))?$/
 function apply(data: MiniState, path: string, value: unknown) {
   if (
+    path === 'err' ||
     path === 'rowFields' ||
     path === 'rowValues' ||
     path === 'order' ||

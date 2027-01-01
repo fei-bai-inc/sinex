@@ -179,7 +179,11 @@ fn pump<'js>(
                 }
                 // Hardware input captured while suspended has no current target.
                 Ok(
-                    Input::Pause | Input::Press(_) | Input::Edit(..) | Input::Submit(_) | Input::Back,
+                    Input::Pause
+                    | Input::Press(_)
+                    | Input::Edit(..)
+                    | Input::Submit(_)
+                    | Input::Back,
                 ) => (),
                 Ok(next @ (Input::Resize(..) | Input::Scroll(_) | Input::Link(_))) => {
                     backlog

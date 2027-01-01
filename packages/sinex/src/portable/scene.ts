@@ -1,5 +1,14 @@
 import type { HostProps } from './components.js'
-import type { Adapter, Align, Color, Paint, ScrollRange, Style, Viewport } from './protocol.js'
+import type {
+  Adapter,
+  Align,
+  Color,
+  Paint,
+  ScrollColumn,
+  ScrollRange,
+  Style,
+  Viewport,
+} from './protocol.js'
 
 const clear: Color = '#00000000'
 const emptyStyle: Style = {}
@@ -163,6 +172,7 @@ export class Item {
       old.layoutLines !== next.layoutLines ||
       (prev !== style && geometry.some((key) => prev[key] !== style[key])) ||
       a?.top !== b?.top ||
+      a?.column !== b?.column ||
       a?.offset !== b?.offset ||
       a?.rangeStart !== b?.rangeStart ||
       a?.rangeEnd !== b?.rangeEnd ||
@@ -276,8 +286,7 @@ export class Item {
     const slack = (row ? inner : Math.max(0, this.h - 2 * py)) - occupied
     let pos = adjust(slack, s.justify)
     const gap =
-      finite(s.gap) +
-      (s.justify === 'between' && count > 1 ? Math.max(0, slack) / (count - 1) : 0)
+      finite(s.gap) + (s.justify === 'between' && count > 1 ? Math.max(0, slack) / (count - 1) : 0)
     for (let child: Item | undefined = this.first; child; child = child.next) {
       if (child.hidden) continue
       child.x = px + (row ? pos : adjust(inner - child.w, s.align))
@@ -340,6 +349,7 @@ export class Scene {
       this.live.clear()
       this.root.measure(width)
       const next: number[] = []
+      let columns: ScrollColumn[] | undefined
       let start = 0,
         end = Infinity,
         earliest = 0,
@@ -350,7 +360,9 @@ export class Scene {
         node.left = x + node.x
         node.top = y + node.y
         const list = node.props.window
-        if (list) {
+        const column = list?.column
+        const first = next.length
+        if (list && !column) {
           hasWindow = true
           if (list.offset === undefined && list.top.current !== node.top) moved = true
           list.top.current = node.top
@@ -375,8 +387,24 @@ export class Scene {
             paint(node)
         }
         for (let child = node.first; child; child = child.next) visit(child, node.left, node.top)
+        if (column) {
+          columns ??= []
+          columns.push({
+            id: node.id,
+            start: first,
+            end: next.length,
+            x: round(node.left),
+            y: round(node.top),
+            w: round(node.w),
+            h: round(node.h),
+            contentHeight: column.contentHeight,
+            offset: column.offset,
+            scroll: column.scroll,
+          })
+        }
       }
       visit(this.root, 0, 0)
+      this.adapter.columns?.(columns ?? [])
       // A moving header can temporarily leave no shared interval. An empty
       // range requests an immediate offset refresh from the host.
       this.scrollRange = hasWindow

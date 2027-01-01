@@ -35,6 +35,7 @@ export interface Operations {
   'page.push': [PageTarget, null]
   'page.replace': [PageTarget, null]
   'page.back': [{ delta?: number }, null]
+  'page.prefetch': [{ root: string }, null]
   'http.request': [HttpRequest, HttpResponse]
   'clipboard.write': [{ text: string }, null]
   'share.text': [{ text: string }, null]
@@ -174,6 +175,10 @@ const web: Transport = {
 function validate(method: string, params: unknown) {
   if (!params || typeof params !== 'object' || Array.isArray(params)) throw bad()
   if (method === 'http.request' && !validRequest(params)) throw bad()
+  if (method === 'page.prefetch') {
+    const { root } = params as { root: string }
+    if (typeof root !== 'string' || !/^pages(?:\/[a-zA-Z0-9_-]+)+$/.test(root)) throw bad()
+  }
   if (method === 'page.push' || method === 'page.replace') {
     const { path, query } = params as PageTarget
     if (typeof path !== 'string' || !/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+$/.test(path)) throw bad()

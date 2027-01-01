@@ -116,6 +116,7 @@ export function createSurface(adapter: Adapter, size: Viewport): Surface {
     runtime,
     page: adapter.page,
     viewport: scene.size,
+    columns: !!adapter.columns,
     platform: adapter.platform,
     getScroll: () => offset,
     subscribeScroll: (fn: () => void) => {

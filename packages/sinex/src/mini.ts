@@ -314,6 +314,7 @@ export interface MiniAPI extends MiniHttp {
   navigateTo?: (options: Completion & { url: string }) => void
   redirectTo?: (options: Completion & { url: string }) => void
   navigateBack?: (options: Completion & { delta: number }) => void
+  loadSubpackage?: (options: Completion & { name: string }) => { abort?(): void } | void
   getStorageSync?: (key: string | { key: string }) => unknown
   setStorageSync?: (key: string | { key: string; data: string }, data?: string) => void
   removeStorageSync?: (key: string | { key: string }) => void
@@ -351,7 +352,10 @@ export function miniRuntime(
 ) {
   const options = storage === 'options'
   let navigating = false
-  function pageCall(signal: import('./runtime.js').Cancellation, start: (callbacks: Completion) => void) {
+  function pageCall(
+    signal: import('./runtime.js').Cancellation,
+    start: (callbacks: Completion) => void,
+  ) {
     if (navigating) throw new SinexError('BUSY', 'Page navigation already in progress')
     navigating = true
     return new Promise<null>((resolve, reject) => {
@@ -364,8 +368,14 @@ export function miniRuntime(
       signal.addEventListener('abort', release, { once: true })
       try {
         start({
-          success() { release(); resolve(null) },
-          fail(reason) { release(); reject(reason) },
+          success() {
+            release()
+            resolve(null)
+          },
+          fail(reason) {
+            release()
+            reject(reason)
+          },
         })
       } catch (error) {
         release()
@@ -410,13 +420,29 @@ export function miniRuntime(
     },
     {
       'page.push': api.navigateTo
-        ? (target, { signal }) => pageCall(signal, (cb) => api.navigateTo!({ url: pageUrl(target), ...cb }))
+        ? (target, { signal }) =>
+            pageCall(signal, (cb) => api.navigateTo!({ url: pageUrl(target), ...cb }))
         : undefined,
       'page.replace': api.redirectTo
-        ? (target, { signal }) => pageCall(signal, (cb) => api.redirectTo!({ url: pageUrl(target), ...cb }))
+        ? (target, { signal }) =>
+            pageCall(signal, (cb) => api.redirectTo!({ url: pageUrl(target), ...cb }))
         : undefined,
       'page.back': api.navigateBack
         ? ({ delta = 1 }, { signal }) => pageCall(signal, (cb) => api.navigateBack!({ delta, ...cb }))
+        : undefined,
+      'page.prefetch': api.loadSubpackage
+        ? ({ root }, { signal }) =>
+            new Promise<null>((resolve, reject) => {
+              const request = api.loadSubpackage!({
+                name: root,
+                success: () => resolve(null),
+                fail: reject,
+              })
+              if (request?.abort) {
+                if (signal.aborted) request.abort()
+                else signal.addEventListener('abort', () => request.abort!(), { once: true })
+              }
+            })
         : undefined,
       ...methods,
     },
@@ -474,16 +500,16 @@ export function createMiniPage<API extends MiniAPI>(
         const nodeIds = identifiers.get(this) ?? { last: 0 }
         identifiers.set(this, nodeIds)
         const adapter = ((typeof __sinex_static__ === 'undefined' && options.adapter) || miniAdapter)(
-            {
-              setData: (patch, complete) => {
-                if (instances.get(this)?.surface !== app) return
-                if (complete) this.setData(patch, complete)
-                else this.setData(patch)
-              },
+          {
+            setData: (patch, complete) => {
+              if (instances.get(this)?.surface !== app) return
+              if (complete) this.setData(patch, complete)
+              else this.setData(patch)
             },
-            platform,
-            runtime ?? owned,
-            { ...options, location },
+          },
+          platform,
+          runtime ?? owned,
+          { ...options, location },
         )
         const app: Surface = createSurface(
           { ...adapter, nodeIds },

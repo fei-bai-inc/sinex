@@ -57,6 +57,8 @@ export interface MiniSettings {
   maxBytes?: number
   /** Local file bytes, keyed by 'main' or a generated subpackage root. */
   packageBudgets?: Record<string, number>
+  /** WeChat infers packages for private screen directories. Set false to keep one bundle. */
+  splitPages?: boolean
   /** Add a check to any mini-program target, including built-in dialects. */
   verify?: (project: MiniProjectCheck) => void | Promise<void>
   /** Extra host pages included only on this platform. */

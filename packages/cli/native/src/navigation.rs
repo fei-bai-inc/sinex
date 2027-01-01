@@ -44,7 +44,11 @@ pub fn link(url: String) {
 #[no_mangle]
 pub extern "C" fn sinex_back() -> bool {
     let host = HOST.lock().unwrap();
-    host.can_back && host.tx.as_ref().is_some_and(|tx| tx.send(Input::Back).is_ok())
+    host.can_back
+        && host
+            .tx
+            .as_ref()
+            .is_some_and(|tx| tx.send(Input::Back).is_ok())
 }
 
 #[cfg(target_os = "ios")]

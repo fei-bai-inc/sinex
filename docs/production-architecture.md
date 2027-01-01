@@ -1,158 +1,379 @@
-# Sinex 商业产品级架构规划
+# Sinex 跨平台框架架构设计
 
-**评审草案 · 基线 [0.1.0 / ddfaacf2](https://github.com/fei-bai-inc/sinex/tree/ddfaacf250808e15fafbe58dbf392a9c63fc3f39)**
+**设计提案** · 现有实现以 [ddfaacf2](https://github.com/fei-bai-inc/sinex/tree/ddfaacf250808e15fafbe58dbf392a9c63fc3f39) 为准。文中的目标结构、接口草图和迁移步骤供评审，尚未实施。
 
-建议把首个交付目标定为**独立团队能在选定平台交付并持续维护同一款业务应用**。从空目录取得可信 SDK，完成签名或渠道部署，把上一版升级到候选版，定位一次生产故障并保住已确认的数据。每个平台分别交证据。当前 11 个内置构建目标可从 [CLI 目标表](../packages/cli/src/index.ts) 查到，支持等级见[现有平台记录](targets.md)与[历史样本](results/README.md)。
-
-[现有架构](architecture.md)介绍渲染细节和扩展用法。本提案沿用 `sinex` 和 `@sinex/cli` 两个包，在包内明确职责。先补契约测试和发布证据，再按宿主增加实现。下文的**已有**指基线代码，**改造**指沿用现有入口调整行为，**新建**指缺少的机制。新字段、错误码、目录和验收规则均为提议。并行推进的修复以候选提交上的实测结果为准。
-
-## 一、需要项目方决策的范围
-
-| 决策点         | 选项及影响                                                                                                                                                                                    | 何时需要结论                                             |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 首发平台与业务 | Web 需要浏览器、部署与缓存更新矩阵。iOS 或 Android 需要签名账号、渠道和原生设备。各家小程序需要各自的 AppID、基础库和审核。桌面需安装器、显卡、输入与辅助技术矩阵。组合首发需同时维护各端证据 | 确定试点前列明渠道、系统下限、机型、语言、账户及必需能力 |
-| SDK 来源       | 公开 npm 便于外部安装，需控制名称、发布权限和公开维护。私有 registry 支持客户准入，需认证和可用性保障。版本化归档便于隔离交付，离线安装还需镜像依赖和工具链                                   | 对外分发前明确包名、来源与访问权                         |
-| 许可与再分发   | 开源许可需确认兼容性、声明及再分发义务。商业合同需明确使用、嵌入和再分发范围。双许可需确认权属及两套条款适用边界                                                                              | 在授权审查完成前只做内部验证，字体许可单独核对           |
-| 运营责任       | 客户自签和自管诊断数据可减少托管范围，需提供接入流程。代管需要凭据隔离、审计、数据地域与删除机制。按版本维护或长期维护对应不同的回补成本                                                      | 渠道试发前确定签名主体、数据处理范围、支持窗口与响应目标 |
-
-## 二、模块边界和依赖方向
+设计前提原文
 
 ```text
-应用组件 → React reconciler → 共享场景与布局 → Frame → Adapter → 宿主呈现
-   ↑                                     Surface ← 按压、编辑、滚动、尺寸
-   └─ useRuntime → Operations → Transport → 权限检查 → 平台模块 → 异步回复
-
-构建时  应用配置 + 目标描述 + 模块声明 → CLI → 脚本、模板、资源、宿主工程
-发布时  候选产物 + 兼容清单 → 受控签名或部署 → 渠道 → 设备验收与版本记录
+1.全都兼容，方便扩展新平台  2.公开npm 3.开源可用 4.跟框架无关
 ```
 
-**渲染器与业务 UI**
+**架构决定**。一套 React 渲染器生成与平台无关的布局增量。每个平台提供构建驱动、宿主入口和系统能力实现。CLI 在构建时决定装配什么，运行时只加载当前目标的代码。新增平台可以单独发 npm 包，应用显式注册它。平台名不参与布局、事件分派或设备调用的核心逻辑。
 
-- **已有** [renderer.ts](../packages/sinex/src/renderer.ts) 在 React 提交后更新 [Scene](../packages/sinex/src/portable/scene.ts)，接受六种宿主标签。`edit` 用递增序号确认受控输入。[可移植组件](../packages/sinex/src/portable/components.tsx) 的输入为单行，图片使用本地 ID。[资源校验](../packages/cli/src/assets.ts) 接受每边 1–2048 像素的 PNG。
-- **改造** 保持布局、命中语义和事件顺序共用。多行输入需同步改掉编辑和提交处的 `singleLine` 约束，补组合输入、换行、选择区与撤销测试。密码输入在宿主编辑器遮蔽，禁止把明文回显到绘制、语义树或诊断记录。为复杂段落、嵌套滚动和手势明确测量、焦点及手势归属规则。按[RN 已支持子集](react-native.md)给出不支持的组件、属性和迁移位置。
-- **新建** 动态图片由宿主管理解码与有界缓存，帧只引用资源标识。文件上传下载用独立流式能力，支持取消、限额和临时文件清理。保留[现有 HTTP](../packages/cli/native/src/http.rs) 的 UTF-8 文本响应与 2 MiB 上限。
+## 1. 总体架构
 
-**协议与宿主**
+```mermaid
+flowchart TB
+  subgraph build[构建机 · Node]
+    C[sinex.config.ts] --> R[目标注册表]
+    P[内置与外部平台包] --> R
+    R --> B[编译计划 BuildPlan]
+    B --> D[所选目标的构建驱动]
+    A[应用源码与资源] --> D
+  end
+  D -->|脚本、模板、资源或原生工程| H[目标宿主入口]
+  subgraph run[目标设备 · 一个窗口或页面]
+    H -->|创建与释放| S[Surface]
+    H -->|注入| T[Runtime]
+    U[业务组件] -->|React| S
+    S --> L[Scene 测量与布局]
+    L -->|Frame| V[Adapter]
+    V -->|增量更新| W[平台视图]
+    W -->|输入和窗口事件| S
+    U -->|useRuntime| T
+    T -->|Transport| M[平台能力模块]
+    M -->|异步结果| T
+  end
+```
 
-- **已有** [Frame、Adapter、Surface](../packages/sinex/src/portable/protocol.ts) 把绘制增量和交互分开。[Web](../packages/sinex/src/web.ts)、[Canvas](../packages/sinex/src/canvas.ts)、[小程序](../packages/sinex/src/mini.ts) 消费布局结果。原生由 [QuickJS 工作线程](../packages/cli/native/src/worker.rs) 接收事件，[Rust 场景](../packages/cli/native/src/scene.rs) 应用增量，[wgpu](../packages/cli/native/src/gpu.rs) 绘制。
-- **改造** 将 React 内部接口限制在渲染器，平台 API 留在宿主。`sinex/dom` 只走 Web 入口，沿用 [portable.ts](../packages/cli/src/portable.ts) 的依赖图检查。文本编辑、系统返回和读屏由宿主交互层处理，反向调用 Surface。现有[移动端语义桥](../packages/cli/native/src/lib.rs#L488-L491)按焦点、角色、状态、边界与放大字体验收。桌面正式支持前新建对应系统语义桥和快捷键映射。
+图中箭头表示调用或构建产物的传递。代码依赖向内收敛。React 层只认识协议和 Runtime 接口，平台实现依赖这些接口。CLI 的 Node 依赖、编译器和其他目标的宿主不进入应用脚本。一个原生工程可以同时包含 JS 脚本和编译后的 Rust 宿主。
 
-**桥接、工具链与插件**
+### 1.1 模块落点与所有权
 
-- **已有** [Runtime](../packages/sinex/src/runtime.ts) 负责方法类型和调用生命周期。[TargetPlugin](../packages/cli/src/index.ts#L130-L143) 在构建机运行，写入目标目录，见 [panel](../examples/studio/targets/panel.ts)。Adapter 负责运行时呈现，MiniExtension 按页面注册方法。三者生命周期独立。
-- **改造** [config.ts](../packages/cli/src/config.ts) 校验声明，[portable.ts](../packages/cli/src/portable.ts) 选入口和收集依赖，[native.ts](../packages/cli/src/native.ts) 与 [miniprogram.ts](../packages/cli/src/miniprogram.ts) 生成工程。只把目标需要的实现编入包。构建插件是受信代码，签名环境与执行项目脚本的环境隔离。
-- **新建** 原生模块注册与权限检查放在宿主，构建期生成注册表。发布工具读取规范化清单，不在 reconciler 引入渠道、账号或密钥依赖。
+```text
+packages/
+  sinex/src/                         npm 包 sinex
+    index.ts, react-native.tsx       应用组件与 RN 子集入口
+    renderer.ts, portable/scene.ts   React 协调、场景树、测量、增量
+    portable/protocol.ts             Frame、Paint、Viewport、Adapter、Surface
+    runtime.ts, navigation.ts        能力调用与应用路由
+    web.ts, canvas.ts, mini.ts       JS 宿主入口与视图适配器
+    native.ts, binary.ts             原生宿主入口与 SX 编码
+    testing.ts, conformance.tsx      无界面测试与平台一致性验证
+  cli/src/                           npm 包 @sinex/cli
+    commands.ts, config.ts           解析命令与配置
+    registry.ts, plan.ts             新建，解析目标并生成不可变构建计划
+    variants.ts, assets.ts, fonts.ts 共用的依赖解析与资源处理
+    web.ts, miniprogram.ts, native.ts 内置驱动，改为消费同一份计划
+  cli/native/src/                    随 CLI 分发的 Rust 源码
+    worker.rs, scene.rs, gpu.rs      JS 执行、帧解码与呈现
+    modules.rs                       新建，静态模块注册、授权和回复
+框架仓库外/
+  平台包/build                       Node 构建驱动与目标声明
+  平台包/runtime                     设备入口、Adapter、Transport
+  平台包/host                        可选，平台工程模板与系统绑定
+```
 
-## 三、契约与版本演进
+| 模块       | 只拥有这些状态                                             | 对外边界                                                                                                                                     |
+| ---------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 应用       | 业务状态、路由和数据                                       | 使用 [sinex](../packages/sinex/src/index.ts)、[RN 子集](react-native.md) 或平台专属入口。共享页面用组件和 Hooks                              |
+| 渲染器     | 每个 Surface 的 React 根、活跃节点、脏集合、布局和提交序号 | [createSurface](../packages/sinex/src/renderer.ts#L112-L176) 接收 Adapter 和 Viewport。布局完成后只向外提交 Frame                            |
+| 视图适配器 | 每个 Surface 的宿主节点映射、绘制顺序和待确认帧            | [Adapter.commit](../packages/sinex/src/portable/protocol.ts#L108-L127) 接收帧。事件通过 Surface 回传。宿主保留像素、输入法、焦点和系统语义树 |
+| 能力桥     | 每个 Runtime 的请求编号、超时、取消和在途调用              | [Operations 与 Transport](../packages/sinex/src/runtime.ts#L34-L114) 传递调用和结果。实现负责授权与资源释放                                  |
+| 平台包     | 平台 SDK、工具链、模板和设备入口                           | 构建驱动生成入口并选择 Adapter 与 Transport。二者可以独立替换，例如沿用 Canvas 绘制，只新增设备存储                                          |
 
-**已有** [SDK](../packages/sinex/package.json) 声明 React `^19.3.0`、固定 reconciler `0.34.0`，[类型声明](../packages/sinex/src/reconciler.d.ts) 只描述部分接口。[CLI](../packages/cli/package.json) 精确依赖 SDK `0.1.0` 并携带 Rust 源码和锁文件。[脚手架](../packages/cli/templates/app/package.json) 固定两个包的版本。
+**边界约束**。`sinex` 不能导入 `@sinex/cli`。Node 只从公开子路径取协议、字段表和测试工具。平台包的 `/build` 与 `/runtime` 分开导出。运行时路径不得反向导入构建入口。`sinex/dom` 保留为浏览器专用入口。[portable.ts](../packages/cli/src/portable.ts#L57-L64) 已检查 react-dom，后续用同一份依赖图检查 Node 内置模块、重复的 React 和误打包的其他宿主。
 
-**改造与新建** 每个候选版生成一份兼容清单。CLI 在构建时查表，原生宿主在执行应用脚本前核对载荷要求。首批只承诺测试过的组合，支持应用从上一版升级与支持新旧组件混装分别验收。
+## 2. 构建架构，平台只注册一次
 
-| 边界           | 保持的约束                                                                                                                                                                                                          | 演进与失败处理                                                                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React 与 SDK   | 清单列出实际测试的 React、reconciler、SDK、CLI、模板、宿主版本和目标工具链                                                                                                                                          | 初期 SDK 与 CLI 成对升级。peer 范围内每个对外承诺的组合需通过生产包、Suspense、Context、外部 store 和卸载测试。未认证组合在发布检查中报出差异和可用组合        |
-| Frame v1       | 每个 Surface 从 revision 1 开始，首帧带完整 order，后续缺省时沿用。保留节点 ID、编辑序号和绝对滚动偏移                                                                                                              | 可选字段要有旧端安全默认值。破坏语义则升协议版本。乱序或部分提交后重建 Surface 和场景，从完整首帧恢复                                                          |
-| 原生字节流     | [编码器](../packages/sinex/src/binary.ts) 按帧选择 SX01、带 scrollRange 的 SX02、再带 scrollCoverage 的 SX03。[解码器](../packages/cli/native/src/scene.rs#L93-L121) 校验魔数、数量和区间。缓冲区仅在同步调用内借用 | 清单记录本载荷可能发出的格式集合，要求它是宿主解码集合的子集。只懂 SX01 的宿主拒绝可能发 SX03 的载荷。更改布局另设魔数，先发可读新旧格式的宿主，再启用新写入端 |
-| Runtime 与插件 | Request v1 含 id、method、params 和可选 timeout。构建插件、方法契约、小程序字段表各自标版本                                                                                                                         | 按方法声明所需版本和必选性。缺少必选项阻断，缺少可选项走业务降级。破坏性参数或错误语义改变需新版本。模板与写入端绑定同一字段表版本                             |
+**现状**。[CLI](../packages/cli/src/commands.ts#L121-L190) 分别派发 Web、verify、probe 和 portable，[portable](../packages/cli/src/portable.ts#L90-L130) 再判断方言、插件和原生目标。[variants](../packages/cli/src/variants.ts#L10-L27)、[watch](../packages/cli/src/watch.ts#L41-L46) 和 [RN Platform.select](../packages/sinex/src/react-native.tsx#L42-L50) 分别判断平台族。现有 [TargetPlugin](../packages/cli/src/index.ts#L130-L143) 只提供 build。第三方可以输出脚本，却无法通过同一声明获得原生文件回退、工具链检查和宿主验证。
 
-清单首次引入时，用基线的整套包作为旧版升级样本。没有清单的旧宿主只测试原配载荷，禁止单独替换脚本。为公开 API 记录引入、弃用、替代写法与最早移除版本。建议至少保留一个已发布的迁移版本，移除前通过外部应用升级和回退测试。兼容窗口随维护政策发布。
+**目标**。在 CLI 内把现有配置归一到一个注册表。保留内置目标、`miniPrograms` 和 `plugins` 的使用方式，新增可完整描述平台的 `platforms`。内置驱动与第三方驱动使用同一调用协议。以下是拟新增的类型草图。
 
-## 四、原生模块与权限
+```ts
+type Action = 'build' | 'sync' | 'dev' | 'preview' | 'verify' | 'probe' | 'doctor'
 
-**已有** [createRuntime](../packages/sinex/src/runtime.ts#L207-L273) 支持本地 handler 优先、探测、取消、默认 15 秒超时和每实例 128 个在途调用。[runNative](../packages/sinex/src/native.ts) 可注入 Runtime，但 [CLI 默认入口](../packages/cli/src/portable.ts#L120-L128) 直接调用 `runNative(App)`。内置桥接三项 storage 和可选 HTTP，`nativeHttp` 同时控制 Rust feature 与 [Android INTERNET](../packages/cli/src/native.ts#L203-L216)。[存储实现](../packages/cli/native/src/storage.rs#L64-L83) 写字符串后重命名，适合普通偏好。
+type BuildPlan = Readonly<{
+  target: string
+  variants: readonly string[]
+  action: Action
+  release: boolean
+  entries: readonly Readonly<{ route: string; source: string; group: string }>[]
+  runtimeEntry: string
+  modules: readonly string[]
+}>
 
-**改造** 复用 Operations、Transport 和 SinexError。将现有存储和网络作为首批注册项，保留调用方接口。**新建** 模块描述、宿主分派器、权限状态和生命周期事件，按以下顺序接入。
+interface BuildContext {
+  readonly root: string
+  readonly outDir: string
+  readonly config: SinexConfig
+  watch(path: string): void
+  report(result: { check: string; passed: boolean; detail: string }): void
+  bundle(input: { entry: string; bootstrap: string; format: 'iife' | 'cjs' }): Promise<Uint8Array>
+}
 
-1. **登记**。模块包提供名称、版本、支持目标、方法及输入输出模式、权限用途、平台依赖、线程和取消方式。应用在配置中显式允许方法并提供用途文案。CLI 取两者交集，检查重名、缺失实现、冲突版本、超出声明的权限。生成 Rust 静态注册表、移动工程依赖、Manifest、Info.plist 和 entitlements 差异供审查。新增模块可在外部应用中编译，无需修改框架源码。
-2. **授权**。`supports` 只说明方法可调用。宿主在每次操作时校验调用范围、参数、大小、前后台状态和系统授权。未声明默认拒绝。未询问时由用户动作触发申请，区分授权、受限、拒绝、禁止再询问和撤销。恢复前台时重新检查。拒绝映射为明确的权限结果，给出继续使用受限功能或打开设置的路径。JS 侧校验仅帮助开发者，宿主执行最终检查。链接进进程的原生代码必须单独审核。
-3. **执行**。调用携带宿主分配的会话代号、Surface 和请求 ID。UI 工作转平台主线程，I/O 走有界队列，结果送回 QuickJS 线程。先校验响应再结算一次。超时、卸载或取消时解除订阅、请求底层取消并忽略迟到回复。已发生的外部写入需要查询结果。持续事件用可释放订阅，暂停期间合并状态事件并限制积压。
-4. **接通系统**。[导航](../packages/sinex/src/navigation.ts) 现有 hash 与内存栈。增加冷启动和运行中深链，校验来源、路由和参数，鉴权完成后再交给页面。返回事件由当前页面优先消费，未消费再交给系统。实际测试重复投递、后台撤权、页面销毁和重启。
-5. **验证**。先接凭据保管和一项需要用户授权的设备能力。iOS 用 Keychain，Android 用 Keystore 保护的密钥加密凭据，注销时按账户清除。平台缺失对应保障时使用经过审查的服务端会话方案或禁用账户功能。禁止回落到普通偏好。支付、推送、相机按业务依赖单独验收。
+interface PlatformDriver {
+  name: string
+  apiVersion: 1
+  fallback: readonly string[]
+  runtimeEntry: string
+  build(plan: BuildPlan, ctx: BuildContext): Promise<void>
+  actions?: Partial<
+    Record<Exclude<Action, 'build'>, (plan: BuildPlan, ctx: BuildContext) => Promise<void>>
+  >
+}
+```
 
-## 五、SDK 分发与应用发布
+1. **发现**。每次读取配置后创建局部注册表，从内置描述、应用显式导入的方言和插件构造驱动。校验名称、重复注册、接口版本和支持的命令。禁止扫描并执行所有已安装包。`targets` 直接列出该表。无目标的 `verify` 和 `probe` 保持现有小程序集合，指定目标时按驱动派发。`doctor` 无参数保留环境概览，指定目标时只检查对应工具链。
+2. **解析**。一次算出 `variants = [target, ...fallback]`。Android 对项目内无扩展名相对引用依次尝试 `.android.tsx`、`.native.tsx` 对应的各组扩展名，再回到通用实现。Vite 和 esbuild 共享条件与监听路径。注入 `SINEX_TARGET` 和回退列表，RN 的 `Platform.select` 按相同顺序查找再取 default。保留 [variants.ts](../packages/cli/src/variants.ts#L27-L47) 对依赖目录的隔离。
+3. **构图**。把首页（逻辑路由 `/`）、其他路由和分包入口解析成 entries，把必选能力解析成平台实现。只有显式声明的可选实现参与构建。驱动决定入口代码、资源转换和原生工程生成。CLI 统一提供依赖跟踪、临时输出目录和产物清单。ctx.bundle 将选定入口的默认导出绑定为 App，再编译 bootstrap。`BuildPlan` 只保存可序列化数据，函数和系统句柄留在驱动及上下文。
+4. **执行**。build 调驱动主入口，其他动作只调用已登记的处理器。原生 sync 只发脚本与资源，dev 复用 [watchTarget](../packages/cli/src/watch.ts#L111-L164) 的暂存与增量发布，Web dev 由 Vite 保持服务。缺少动作时列出可用动作并停止。验证结果写入结构化报告，CLI 负责终端和 JSON 输出。
+5. **提交产物**。短生命周期任务成功后再发布暂存文件。开发监听保留厂商 IDE 的目录句柄和私有配置，资源先于入口更新。记录驱动生成的文件集合，删除过期的生成文件。若发布中断，下次据清单重建，禁止把半写入目录标为可用。构建插件与应用配置均作为可信 Node 代码运行，目录约定不构成沙箱。
 
-**已有** [create --local](../packages/cli/src/commands.ts#L31-L82) 生成本地 tarball。[package:local](../scripts/package-local.mjs) 写入锁文件、归档和 `SHA256SUMS`，[test:distribution](../scripts/test-distribution.mjs) 在临时目录校验并运行应用。摘要可核对内容，发布主体仍需独立验证。基线的 [CLI 帮助](../packages/cli/src/commands.ts#L14-L29) 明示原生构建缺少分发签名。
+新平台的构建驱动可以复用这套接口，也可选择自己的工具链。`fallback` 决定可复用的源文件实现，`runtimeEntry` 决定设备上执行的代码，`actions` 决定 CLI 提供的操作。这三个决定互相独立。
 
-**新建 SDK 发布流程**。发布负责人从受审提交锁定依赖和工具链，生成 SDK、CLI、模板、兼容矩阵、变更与迁移说明、第三方清单和许可材料。记录源提交、构建身份、锁文件摘要、制品摘要及依赖物料清单。使用受控发布身份签署清单，消费者从独立可信渠道取得验证依据，先验证来源和摘要再安装。禁止以相同版本覆盖内容。错误版本停止推荐，保留可追溯记录并发布修订版。用干净环境验证选定包源，拒绝摘要不符和错配组合，再演练上一版锁文件恢复。
+## 3. 运行时架构，按窗口或页面隔离
 
-**改造应用构建**。沿用 `version`、`buildNumber` 和应用 ID。为每次候选构建分配 `buildId`，绑定 SDK 清单、目标、ABI、模块、权限、脚本与资源摘要。CLI 提供可重复的渠道配置和工程导出，禁止依赖手改 `.sinex` 缓存。**新建发布阶段**由授权环境核对审批、身份、权限差异和输入摘要。签名凭据来自发布方密钥服务或临时凭据，普通 PR 与插件无权读取。分开记录签名前、签名后摘要及渠道回执，处理渠道重签。证书轮换和撤销需验证下一次覆盖升级。
+每个挂载点创建一个 Surface。原生窗口、Web 根元素和小程序 Page 实例都可以作为挂载点。宿主入口把 Adapter、初始 Viewport、Runtime 与页面地址装配在一起。同一页面内的 React 组件通过 [ScreenContext](../packages/sinex/src/portable/components.tsx#L15-L42) 读取这些对象。禁止用进程级的“当前页面”保存输入或回复目标。
 
-| 渠道    | 基线输出                                                                                            | 需新增的试发和恢复证据                                                                                                 |
-| ------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Android | [assembleRelease](../packages/cli/src/native.ts#L232-L247) 输出未签名 APK                           | 按渠道生成上传签名 AAB 或分发签名 APK，核对实际安装签名与 versionCode，测试轨道覆盖升级                                |
-| iOS     | [xcodebuild](../packages/cli/src/native.ts#L325-L353) 关闭签名并复制设备或模拟器 .app               | 匹配 Team、Bundle ID、描述文件与权限，执行 archive、export 和测试渠道安装，留存归档与回执                              |
-| 桌面    | [compile](../packages/cli/src/native.ts#L387-L409) 生成 macOS ad hoc 应用或 Windows、Linux 程序目录 | 按渠道完成 macOS 签名公证、Windows 签名安装器、Linux 包及仓库签名。测试安装、增量或整包更新、卸载和旧数据读取          |
-| Web     | [Vite 与可选离线缓存](../packages/cli/src/web.ts#L105-L141) 按内容更新缓存，激活时删除旧缓存        | 先上传版本化静态资源，再切入口。保留旧资源，测试旧标签页、离线重连与 Service Worker 切换。回切入口并验证缓存收敛       |
-| 小程序  | 生成平台工程，微信默认 `touristappid`                                                               | 注入真实 AppID，审查域名、隐私声明和权限，走厂商预览、体验与审核渠道，保留上传计量和真机结果，按渠道能力撤回或发修订版 |
+### 3.1 从首次挂载到一次受控输入
 
-**放量与停发**。同一候选制品先内部渠道，再小范围放量，最后扩大覆盖。每步核对实际版本、启动成功、崩溃与业务写入。发现数据丢失、重复写入、越权或超出约定故障预算立即暂停，记录受影响版本并通知发布负责人。商店限制降级时用更高构建号发布已验证的修复包。仅在渠道允许且数据兼容时回退二进制。`sync` 和开发载荷刷新不承担线上更新职责。
+```mermaid
+sequenceDiagram
+  participant H as 宿主入口
+  participant S as Surface
+  participant R as React 与 Scene
+  participant A as Adapter
+  participant V as 视图与输入法
+  H->>S: createSurface(adapter, viewport)
+  H->>S: render(App)
+  S->>R: 更新 React 根
+  R->>A: commit(revision 1, order, changed)
+  A->>V: 创建节点并建立 ID 映射
+  V->>V: 本地预览组合输入
+  V->>S: edit(id, 已确认文本, sequence 7)
+  S->>R: onChangeText 触发受控更新
+  R->>A: commit(revision 2, changed, editSequence 7)
+  A->>V: 更新受控值并确认序号
+  opt 本地已编辑到 8
+    V->>V: 保留序号 8 的本地值
+  end
+```
 
-## 六、可观测性和恢复
+这是带异步编辑器的示例，序号 7 和 8 属于同一个输入节点。同步宿主也可直接使用 `edit` 的返回值。渲染器在 [edit](../packages/sinex/src/renderer.ts#L201-L214) 拒绝过期编辑，并在受控组件拒绝变更时仍返回确认。Web 在 [compositionend](../packages/sinex/src/web.ts#L133-L157) 后提交组合输入，小程序从 [dataset](../packages/sinex/src/mini.ts#L462-L478) 找回节点 ID。增加密码或多行输入时必须同时扩展组件、协议和宿主编辑器，不能只修改样式。
 
-**已有** `Adapter.trace` 提供提交指标，[worker.rs](../packages/cli/native/src/worker.rs#L102-L112) 上送执行错误，微任务错误另行打印。[事件循环](../packages/cli/native/src/lib.rs#L496-L551) 初始化 GPU 时使用 `expect`，运行或应用帧失败时退出。[release 配置](../packages/cli/native/Cargo.toml#L43-L47) 剥离符号并启用 panic abort，[脚本打包](../packages/cli/src/portable.ts#L20-L64) 默认压缩且未输出 source map。
+**帧的最小语义**。现有 [Paint](../packages/sinex/src/portable/protocol.ts#L31-L68) 表达 view、text、button、checkbox、image、input 六种角色。布局统一用逻辑像素，Viewport.height 已扣除底部避让。宿主负责物理像素换算、实际文字栅格化、命中和映射读屏语义。设计上优先用现有角色组合新控件。需要新绘制语义时才扩协议，并为全部适配器补齐实现。
 
-**改造与新建**
+| 变化                | 渲染器发什么                                              | 接收端如何处理                                  |
+| ------------------- | --------------------------------------------------------- | ----------------------------------------------- |
+| 挂载两个节点        | `revision=1, order=[4,9], changed=[节点4,节点9]`          | 建立与 Surface 绑定的节点表和顺序               |
+| 仅修改节点 9 的颜色 | `revision=2, changed=[节点9]`，省略 order                 | 覆盖节点 9，保持顺序和节点 4                    |
+| 移除 4，新增 12     | `revision=3, removed=[4], changed=[节点12], order=[12,9]` | 先校验变更后的 ID 集与顺序完全一致，再一次应用  |
+| 仅更换点击回调      | 若绘制结果相同，不发帧                                    | 通过 `Surface.press(id)` 查当前活跃节点上的回调 |
 
-- 在打包时分开处理 JS 与私有 source map，按脚本摘要归档。QuickJS 为脚本设置可识别文件名并记录行列，验证实际引擎可提供的定位精度。在剥离前生成并归档匹配的原生调试信息，按目标记录 UUID、ELF Build ID 或 PDB 标识。发布前注入已知 JS 异常和原生崩溃，从实际发布包还原到业务与 Rust 源文件、位置和提交。映射缺失或不匹配时阻断对应目标。
-- 统一记录 `buildId`、平台与系统、临时会话、Surface、revision、方法名、错误类别、阶段和耗时。开发模式提供源映射堆栈、事件顺序和模块状态。生产只采集允许字段，过滤输入文本、请求体、令牌、路径参数和可识别数据。队列限量，离线可丢弃低优先级指标，上传失败不阻塞交互。按授权配置采样、访问、留存和删除。
-- 每个目标按设备档次、刷新率和真实负载建立冷启动、输入到呈现、帧间隔 P95/P99、内存峰值和长期趋势、CPU、耗电、无崩溃会话比例与业务成功率基线。发布前约定样本量、观察窗口和阈值，记录分母及缺测。用同条件上版作对照，历史[性能样本](performance.md)只用于设计负载。
+[Scene.commit](../packages/sinex/src/portable/scene.ts#L279-L389) 在布局变化时更新几何与顺序，纯绘制变化只检查脏节点。[DisplayList.apply](../packages/sinex/src/display-list.ts#L30-L66) 和 [Rust Scene.apply](../packages/cli/native/src/scene.rs#L215-L258) 校验连续 revision。列表的 `scrollRange` 表示无需请求新布局的区间，`scrollCoverage` 表示已挂载内容能够覆盖的区间。滑出前者后通知 Surface，原生端越出后者时保留已提交画面，待新内容到达再呈现。
 
-| 注入的故障                     | 恢复路径                                                                                                                                     | 验收观察                                                                                         |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 组件异常、工作线程失败、坏帧   | 组件错误边界保留可用页面。线程或场景失效时停止接收旧事件，释放 Runtime，建立新会话并重挂载                                                   | 只接受新会话的完整首帧和回复，旧请求不会更新新页面                                               |
-| GPU 初始化失败或设备丢失       | 改为显式错误，暂停绘制，有限次重建设备和资源。失败后显示独立于 GPU 的系统提示                                                                | 提示可操作，无无限重试或空白窗口                                                                 |
-| 原生进程终止或连续启动失败     | 启动前持久化尝试记录，达到可交互健康点后清除。由系统采集崩溃，下次启动超过阈值时进入最小恢复页，停用可选模块                                 | panic abort 后不依赖进程内清理，冷启动能导出脱敏诊断并提示更新                                   |
-| 写入后断网、系统回收、升级中断 | 业务层持久化操作 ID 和待确认状态，服务端按 ID 去重。重启先查结果，再决定重试。数据结构先扩展兼容读写，再分批迁移，保留检查点直到退出回退窗口 | 已确认记录可读，未知结果显示待确认，同一操作只产生一次业务效果。旧客户端读取和迁移中断恢复均实测 |
+### 3.2 同步、异步和跨线程传递
 
-## 七、小程序多方言与包体
+| 路径          | 转换位置                                                                                                                                                     | 顺序与内存约束                                                                                                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DOM 或 Canvas | Web 按 ID 更新元素。[Canvas](../packages/sinex/src/canvas.ts#L340-L379) 更新 DisplayList 并合并脏区                                                          | 在 JS 线程应用增量，绘制可延后。热路径直接迭代节点，完整快照留给测试和导出                                                                                                                                 |
+| 小程序        | [miniAdapter](../packages/sinex/src/mini.ts#L169-L245) 把节点 ID 映射到可复用槽位与字段路径                                                                  | 默认 direct。确认回调可靠时才使用 [createFrameQueue](../packages/sinex/src/frame-queue.ts#L42-L105)。每个 Surface 一帧在途，另留一份稀疏待发状态。源帧 2、3 合并后输出序号 2，保留 sourceRevision 3 作诊断 |
+| Rust 原生     | [createFrameWriter](../packages/sinex/src/binary.ts#L41-L91) 写可复用缓冲区。[worker](../packages/cli/native/src/worker.rs#L52-L70) 在同步调用内解码有效前缀 | QuickJS 线程持有 React 和布局，事件循环持有 Rust 场景、窗口和 GPU。只把解码后的自有数据跨线程发送。反向事件走 Input 队列，连续滚动和尺寸可合并，不跨过按压、编辑或能力回复                                 |
 
-**已有** [方言表](../packages/cli/src/index.ts#L74-L128) 描述微信 wx、抖音 tt、支付宝 my、百度 swan、快手 ks。支付宝使用 options 存储与 headers，百度采用 `s-for` 和 `in`，百度、快手关闭循环 key。[构建器](../packages/cli/src/miniprogram.ts#L215-L278) 将多页静态导入同一 `sinex-pages.js`，页面入口按索引取出组件。[Studio 微信历史记录](results/verify-studio.json) 的总目录为 1,597,085 B，样式占 1,370,506 B，应先拆出字体与样式贡献再决定优化项。
+### 3.3 生命周期与故障边界
 
-**改造与新建**
+以下是拟统一的宿主生命周期。状态由挂载入口管理，Surface 继续提供有限的渲染与交互方法。
 
-1. **按方言记录能力**。在现有描述上登记已测客户端、基础库、编译器版本、数组路径写入、回调可靠性、分包规则、权限和预算来源。把模板生成、API 参数转换、生命周期以及厂商编译分别测试。共享 [mini-schema](../packages/sinex/src/mini-schema.ts) 的字段顺序，第三方扩展限制在对应目标和页面实例内。
-2. **按路由构建**。新增主包和分包归属，由 CLI 先生成页面依赖图。将 [bundleFor](../packages/cli/src/portable.ts#L14-L25) 的固定 App 导入改为可按包选择入口，避免每个分包拉入首页。主包仅保留启动路径与允许共用的运行时，详情页随分包加载。按平台规则处理共享依赖与独立分包，禁止非法跨包引用、循环依赖及同一运行环境中重复加载 React。生成对应平台的路由清单、页面注册和资源索引。用多页示例验证直达详情、加载失败、返回和分包升级。无分包能力时仅在预算内输出单包。
-3. **按两种口径验收**。[verify.ts](../packages/cli/src/verify.ts#L98-L124) 现有 `maxBytes` 检查未压缩目录。扩展为分主包、各分包、总量、首屏依赖及脚本、字体、图片、模板的差异报告，同时让厂商工具回传实际上传计量。按目标版本登记限额、来源和余量。任一硬限制超出、正式渠道缺计量或缺编译记录都阻断发布。
-4. **按内容选字体**。[miniFontCss](../packages/cli/src/fonts.ts#L107-L133) 支持从脚本提取预设字库子集。分包后汇总对应入口，静态文案保留允许的字集和许可文件，远端内容和用户输入另测系统回退或完整字库。用动态中文、目标语种和未知字符验证缺字、换行和首屏时延。
-5. **按终端验证更新**。默认使用 direct，数组路径不可靠时用 plain。行模板只用于满足 indexed 和重复结构约束的页面。启用 coalesce 前在真实基础库验证确认回调，测补丁字节、频率与等待时间。回调丢失时销毁旧队列，重新挂载并切换到 direct，避免重复应用部分增量。分别记录 setData 回调时间与用户实际可见时间。
+```mermaid
+stateDiagram-v2
+  [*] --> Mounting
+  Mounting --> Active: 首帧已应用
+  Active --> Suspended: 页面隐藏或窗口暂停
+  Suspended --> Active: 恢复并同步视口
+  Active --> Closing: 卸载或传输失效
+  Suspended --> Closing: 系统关闭
+  Mounting --> Closing: 初始化失败
+  Closing --> Closed: 清理结束
+  Closed --> [*]
+```
 
-## 八、测试、CI 与发布判定
+- **挂载**。入口创建会话标识和新的 Surface。先登记事件接收方，再 render，防止同步回调找不到目标。现有 [createMiniPage](../packages/sinex/src/mini.ts#L392-L447) 用 WeakMap 按页面实例保存对象。原生现有 [runNative](../packages/sinex/src/native.ts#L67-L95) 在首次 size 到达时创建单个 Surface，多窗口需要在入口增加会话路由。
+- **暂停**。保留场景和应用状态，停止排帧。合并可替代的尺寸和滚动事件，回复按请求保存，恢复后重新核对权限、视口与超时。原生现有 [pump](../packages/cli/native/src/worker.rs#L144-L220) 暂停时把输入放入 backlog。改造时按事件种类限量，无法保证顺序时关闭该会话并上报。
+- **关闭**。先停外部输入和新请求，再调用 `surface.unmount()`。允许卸载提交在 Adapter 释放前完成本地清理。渲染器释放自己创建的 Runtime 并调用 `adapter.dispose`，外部注入的 Runtime 由创建者释放。释放队列、订阅、编辑器和视图资源。重复关闭无副作用。
+- **故障**。坏帧、确认丢失或部分写入后停止旧增量流，先隔离旧视图和异步回调，重新创建会话、队列与场景，从 revision 1 全量挂载。单纯 GPU 资源丢失时优先从有效 Rust 场景重绘。若宿主无法重建，向嵌入方返回可定位的错误。现有 [lib.rs](../packages/cli/native/src/lib.rs#L496-L551) 仍有初始化 expect 与错误退出路径，需改造为上述分级处理。
 
-**已有** [verify.yml](../.github/workflows/verify.yml) 将报告、分发、Web E2E 串在同一任务，桌面在 Rust 检查后才执行性能与网络步骤，移动端运行构建。[基线运行记录](https://github.com/fei-bai-inc/sinex/actions/runs/52893523217) 中报告导航超时，三项桌面任务在 Clippy 失败。后续跳过的检查缺少结果。以下命令取自根目录 [package.json](../package.json)，分层和新增检查为提议。
+## 4. 系统能力与原生模块
 
-| 执行时机               | 复用的入口                                                                                                                                                  | 改造或新建的检查与证据                                                                                                                                                                                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 每次 PR 的基础检查     | `npm ci`、`npm run format:check`、`npm run check`、`npm test`、`npm run test:rust`                                                                          | 固定 Node、Rust 和平台工具链，保留 [Clippy 严格检查](../scripts/test-rust.mjs#L87-L105)，单列工具链升级任务。用 [适配器测试](../tests/conformance.test.mjs)、[帧队列测试](../tests/frame-queue.test.mjs) 和 Rust 夹具做跨语言字节、乱序、截断及版本错配回归 |
-| 每次 PR 的独立集成任务 | `npm run test:pack`、`npm run test:pack -- --react-native`、`npm run test:e2e`、`npm run test:network -- --web-only`、`npm run test:report`                 | 分开报告、应用交互、网络、插件与分发。报告失败上传导航、控制台和页面诊断，其他任务照常运行。按支持范围补浏览器引擎和实际设备                                                                                                                                |
-| 方言和宿主回归         | `npm run sinex -- verify --json`、`npm run mini -- verify`、`npm run test:mini:scenes`、`npm run test:mini:pixels`、`npm run test:gpu`                      | 区分真实目录检查、[固定探针回放](../packages/cli/src/verify.ts#L51-L95)、厂商编译、真机业务结果。`checks: 0` 表示没有额外校验。GPU 对比需有对应运行环境，软件渲染结果单列                                                                                   |
-| 夜间与候选版           | `npm run sinex -- build ios`、`npm run sinex -- build android` 后分别运行 `npm run test:ios`、`npm run test:android`                                        | [iOS](../scripts/test-ios.mjs) 需要 `SINEX_IOS_SIMULATOR`，[Android](../scripts/test-android.mjs) 需要 `SINEX_ANDROID_EMULATOR` 和 debug APK。另建签名包真机任务，覆盖权限、生命周期、键盘、读屏、网络故障、资源消耗与恢复                                  |
-| 发布前                 | `npm run package:local` 后运行 `npm run test:distribution`，按目标运行 `npm run sinex -- build android --release` 或 `npm run sinex -- build ios --release` | 另验实际分发来源、签名与渠道回执、外部应用升级、数据迁移、故障定位和停发演练。候选版清单关联设备、版本、命令、结果、日志及脱敏截图                                                                                                                          |
+设备调用与绘制帧分别传输。现有 [createRuntime](../packages/sinex/src/runtime.ts#L207-L273) 已管理编号、取消、默认 15 秒超时和每实例 128 个在途调用。[原生桥](../packages/sinex/src/native.ts#L18-L65) 目前按方法选择 `__sxStorage` 或 `__sxHttp`。新增模块若继续增加全局函数，每项能力都要改 SDK 和 Rust worker。目标是固定调用入口，由构建阶段生成静态方法表。
 
-**新建判定规则**。合并门槛使用同一提交的必要检查集合，基础任务与对应目标必需任务独立汇总。发布门槛进一步要求同一候选制品的真实渠道证据。取消、跳过、超时、版本不符和证据缺失均不能计为通过。非目标平台记录实验结果，新增正式目标时同步扩大必要检查集合。
+```mermaid
+sequenceDiagram
+  participant U as 组件
+  participant R as Runtime
+  participant T as Transport
+  participant G as 宿主分派器
+  participant M as 平台模块
+  U->>R: invoke(method, params, options)
+  R->>R: 校验、分配 id、登记取消和超时
+  R->>T: send(Request v1, signal)
+  T->>G: 会话标识与请求
+  G->>G: 核对方法版本、参数、范围与授权
+  alt 系统允许调用
+    G->>M: 分派至主线程或 I/O 队列
+    M-->>G: 返回结果或平台错误
+  else 未获授权
+    G->>G: 生成拒绝结果
+  end
+  G-->>T: 会话标识、id 与结果
+  T-->>R: 仅结算仍在途的请求
+  R-->>U: 类型化结果或 SinexError
+```
 
-## 九、里程碑与逐项验收
+**新增模块的构成**
 
-**建议按依赖推进**。M0 恢复可复现的基线并确定业务范围。M1 建立版本清单、独立分发和可观测的候选包，签名链与故障恢复可并行。M2 在选定渠道完成真实试点和升级演练，全部适用的 P0 通过后才对外承诺该范围。M3 扩展业务与插件，M4 按需求逐端增加支持并维护已发版本。首发依赖的 P1 或 P2 能力提前到 M2 验收，账户业务必须先完成权限和凭据保管。
+| 文件与归属                 | 内容                                                                     | 由谁消费                                         |
+| -------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------ |
+| 模块包的 `operations.d.ts` | 用声明合并扩展 `sinex/runtime` 的 Operations，约定方法名、输入和输出     | 业务 TypeScript 与模块作者                       |
+| 模块包的构建描述           | 方法版本、目标实现、参数及响应校验、权限用途、线程、取消策略、依赖与资源 | CLI 按目标生成类型索引、依赖、权限差异和注册代码 |
+| JS 平台实现                | 浏览器 API 或小程序扩展，页面销毁时解除订阅                              | 对应平台的 Transport 或本地 handler              |
+| 原生实现                   | Rust 模块与可选的 Kotlin、Swift 或系统绑定                               | 应用生成工程的静态注册表，启动时注入 worker      |
 
-**统一业务样本**。在仓库外用正式交付材料建立一个可升级的应用。以工单为例，上一版打开列表、进入详情、保存偏好并提交表单。模拟服务端已写入但客户端未收到响应，切后台并回收进程，覆盖安装候选版后重启。检查列表和详情一致、工单只创建一次、偏好仍在、离线状态可见、联网后可确认结果。用目标输入法、键盘和读屏各走完一次，再注入候选版故障，演练停发和恢复。框架提供桥接、诊断和发布工具，应用与服务端负责业务幂等、数据迁移与对账。
+**以读取当前位置为例**。方法 `location.current` 由外部模块声明，应用在配置中启用并提供用途。构建器检查是否有当前目标实现、是否重复注册、权限声明是否完整。Android 将所需权限和依赖写入生成工程，iOS 写入用途说明并链接系统框架。Web 使用浏览器定位 API，小程序走各自授权与 API。宿主入口按模块描述生成方法表，核心渲染器、Frame 与 SX 格式保持原样。
 
-下表沿用商业可用性评估的缺口顺序。P2 拆成平台、插件与维护三项，方便逐项签收。每行列出建议责任方和需要留下的结果。
+**调用约束**。`supports` 表示该方法已装配，用户仍可能拒绝授权。调用前由平台实现复核系统权限，区分首次询问、拒绝、受限与授权后撤销。未声明的方法不可调用。新版权限拒绝结果须与现有 `UNAVAILABLE`、`INVALID`、`TIMEOUT` 和 `ABORTED` 区分，在兼容表中声明错误契约版本。设备动作由宿主按需申请，模块链接进应用后属于受信代码，注册表仅控制经桥接发起的调用。
 
-| 缺口                 | 阶段与责任方        | 改造或新建的交付物                                                | 通过依据                                                                                                                                            |
-| -------------------- | ------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P0-1 可复现主线      | M0 工具链           | 第八节的工具链锁定、Clippy 修复、报告诊断与独立任务、必要检查规则 | 同一提交的完整任务清单，报告失败仍有独立业务结果，必需检查全部通过                                                                                  |
-| P0-2 授权与 SDK 来源 | M1 发布与授权负责人 | 第一、三、五节的授权条款、第三方声明、受控包源和版本清单          | 独立团队完成来源验证、空目录安装、整套升级和回退                                                                                                    |
-| P0-3 渠道交付        | M1 至 M2 渠道负责人 | 第五节的工程导出、签名或部署与停发流程                            | 测试渠道安装记录、上版覆盖升级、数据保留、失败恢复与渠道回执                                                                                        |
-| P0-4 生产故障        | M1 至 M2 宿主与运维 | 第六节的私有映射、诊断、隔离和启动恢复                            | 适用的 JS 与原生堆栈可还原，故障注入后无启动循环、无已确认数据丢失                                                                                  |
-| P0-5 真实业务        | M2 应用与测试       | 第四、六、八节的权限、设备清单与统一业务样本                      | 各承诺环境有弱网、离线、系统回收、输入、读屏和升级记录，服务端核对无重复写入                                                                        |
-| P1-1 原生系统能力    | M3 宿主             | 第四节的模块注册、权限、深链、系统返回与生命周期                  | 外部团队独立接入两项能力，覆盖授权、拒绝、撤销、取消与重启                                                                                          |
-| P1-2 业务 UI         | M3 渲染与组件       | 第二节的编辑、媒体、文件、复杂排版、手势和 RN 迁移诊断            | 真实页面覆盖密码与多行、缓存淘汰、传输中断、滚动冲突和不支持的属性                                                                                  |
-| P1-3 无障碍与语言    | M3 各宿主           | 第二节的语义、焦点、字体和输入法适配                              | 系统读屏、键盘、大字、中文组合输入与目标语言可完成业务，桌面另验快捷键                                                                              |
-| P1-4 兼容与调试      | M3 SDK 与工具链     | 第三、六节的兼容矩阵、弃用日志、迁移示例与开发调试                | 上版外部工程可迁移，错误组合有明确诊断，业务源码位置可追溯                                                                                          |
-| P1-5 小程序规模      | M3 小程序           | 第七节的分包、字体、按需加载、更新与预算报告                      | 各承诺方言的真实业务包通过厂商计量、冷启动和更新延迟门槛                                                                                            |
-| P2-1 扩平台          | M4 平台负责人       | 第五、七、八节的平台验收矩阵                                      | Windows、Linux 覆盖实际窗口与显卡，支付宝、百度、快手补厂商编译和设备验证。微信、抖音也须有真实客户端记录。每个新增目标独立完成交付、升级和故障复现 |
-| P2-2 插件维护        | M4 SDK 与插件维护者 | 第三、四节的插件版本矩阵与契约测试                                | 对维护中的 SDK 逐版安装构建插件、运行适配器与模块，验证冲突、降级和卸载                                                                             |
-| P2-3 长期维护        | M4 发布与值班负责人 | 新建发布节奏、维护截止表、故障分级、响应与安全更新流程            | 每条支持线明确责任人、响应时限和截止日。演练接报、定级、回补、签发、客户通知和复盘                                                                  |
+**并发与隔离**。保留 Request v1 的 `{version, id, method, params, timeout}`。跨线程信封另带会话标识，每个挂载实例独立编号，原生回复用 `会话标识 + id` 寻址。当前 [worker 的 Reply](../packages/cli/native/src/worker.rs#L11-L21) 仅带 u32 编号，升级前保持单实例。关闭、超时和取消竞争时只结算一次，迟到回复丢弃。平台不能停止底层操作时，也必须解除回调。大文件由宿主流式读写，跨桥只传受当前会话约束的资源标识。
 
-每次版本评审按目标列出**仅生成、已验证宿主、已通过渠道试点、正式维护**四级证据。进入正式维护前，须登记支持边界、退出日期、事故联系人及安全补丁路径。设备、渠道或关键依赖变化时重新验证受影响的组合，保留原版本的验收记录。
+**导航与诊断**。应用路由沿用 [hash 或内存栈](../packages/sinex/src/navigation.ts)，平台入口负责将系统返回和深链转成经验证的路由事件，小程序保留 Page 栈。用已有 `Adapter.trace` 加上会话、源帧号、呈现帧号、请求 ID、阶段及错误类别定位问题。禁止记录输入内容、请求体或凭据。框架提供事件出口、版本和源码映射，宿主可自行接收。
+
+## 5. 全平台兼容如何实现
+
+**公共契约**覆盖组件角色、逻辑布局、文本与资源、事件顺序、受控输入、滚动、无障碍语义、生命周期、能力探测与错误行为。用同一应用和同一组交互验证所有内置目标。物理字体、栅格化和系统授权交互由平台实现。设备特有能力单列，必选能力缺少实现时构建明确失败，可选能力由调用方通过 `supports` 选择路径。目标兼容范围与已验证结果分别记录，现状证据见[平台记录](targets.md)。
+
+| 目标     | 构建驱动与运行时路径                               | 平台要实现和验证的差异                                   |
+| -------- | -------------------------------------------------- | -------------------------------------------------------- |
+| web      | Vite → [mount](../packages/sinex/src/web.ts) → DOM | 元素复用、组合输入、ARIA、键盘、滚动容器、浏览器能力探测 |
+| ios      | Xcode 工程 → QuickJS → SX → Rust 场景 → wgpu       | UIKit 输入与语义桥、安全区、前后台及设备资源重建         |
+| android  | Gradle、NDK → 同一原生链路                         | Activity、系统返回、IME、辅助功能、窗口和权限撤销        |
+| macos    | 应用包 → 同一原生链路                              | 窗口缩放、Metal、输入法、菜单快捷键与系统读屏            |
+| windows  | 桌面程序与资源 → 同一原生链路                      | 真实窗口、不同 DPI、显卡、中文输入与 UI 自动化语义       |
+| linux    | 桌面程序与资源 → 同一原生链路                      | X11、Wayland、软件与硬件绘制、输入法与桌面辅助技术       |
+| wechat   | wx、WXML、WXSS → Page 与 setData                   | wx 指令、事件绑定、嵌套数组路径与回调                    |
+| douyin   | tt、TTML、TTSS → 同一小程序链路                    | tt 指令、窗口信息、安全区和回调                          |
+| alipay   | my、AXML、ACSS → 同一小程序链路                    | onTap、onInput、options 存储与 headers                   |
+| baidu    | swan、SWAN、CSS → 同一小程序链路                   | `s-for` 的 in 语法、无 key 循环与重排                    |
+| kuaishou | ks、KSML、CSS → 同一小程序链路                     | ks 指令、无 key 循环与字段补丁                           |
+
+[Canvas](../packages/sinex/src/canvas.ts#L5-L57) 是可复用的绘制实现，可嵌入不同设备。`sinex/react-native` 是 [API 适配层](../packages/sinex/src/react-native.tsx#L1-L32)，把支持的 RN 属性转换为同一套组件。两者都可被多个目标复用。第三方 RN 库若依赖 Yoga、NativeModules 或平台专有视图，需按依赖补适配，并在构建诊断中列出缺项。
+
+### 5.1 小程序的方言与分包
+
+[现有方言表](../packages/cli/src/index.ts#L5-L128) 已描述指令、循环、事件、API 和项目文件。只改变语法和 API 形状时增加描述即可。若新平台缺少 Page 或 setData，改用独立平台驱动和 Adapter，避免把宿主生命周期差异带进每个页面。
+
+[buildMini](../packages/cli/src/miniprogram.ts#L215-L278) 将多页静态导入 `sinex-pages.js`，[bundleFor](../packages/cli/src/portable.ts#L14-L25) 还会固定导入 App。单改路由配置无法分离首页依赖。把两处一起改为按 BuildPlan 的 group 生成入口。
+
+```mermaid
+flowchart LR
+  A[页面与静态依赖图] --> B[按平台规则分组]
+  B --> C[主包：首页与允许共用的运行时]
+  B --> D[详情分包：页面与私有资源]
+  C --> E[路由表、方言模板与资源索引]
+  D --> E
+  E --> F[本地逐包预算]
+  F --> G[厂商编译与实际包体计量]
+```
+
+主包禁止静态引用分包页面。同一 JS 环境只保留一个 React 与 ScreenContext 实例。独立环境按厂商要求自带运行时。分组后检查跨包引用和重复依赖，按平台生成路由清单与 require 路径。没有分包能力的目标仍生成单包，超限时指出最大的依赖与资源。
+
+[mini-schema](../packages/sinex/src/mini-schema.ts) 同时约束模板和数据写入。数组路径可靠时用 indexed，缺失时用 plain。行模板只覆盖结构满足要求的重复片段。[字体子集](../packages/cli/src/fonts.ts#L107-L133) 按实际加载范围收集静态字形，动态内容另验系统回退或完整字库。限额分别记录主包、各分包、总量和首屏依赖，区分本地目录字节与厂商计量。[verify](../packages/cli/src/verify.ts#L98-L124) 现有 maxBytes 只约束本地目录，需扩展为逐包检查。
+
+### 5.2 原生宿主的可替换边界
+
+[原生构建](../packages/cli/src/native.ts#L356-L408) 现在把五个目标的工程分支放在 compile 内。将 Cargo 参数、资源清单和 JS 编码器保留为共用构件。各原生驱动独立选择 Rust target、链接器、窗口入口、输入法、语义桥和工程模板。把 [Scene.apply 中的平台语义通知](../packages/cli/native/src/scene.rs#L243-L245) 移至宿主提交阶段，由平台挂接回调。场景只校验并更新节点。平台实现从已校验的增量获取语义变更，避免每帧复制全树。
+
+新增原生系统有两条路径。若能运行现有 QuickJS、窗口和 GPU 依赖，复用原生链路并增加工程驱动与系统绑定。若平台要求不同引擎或绘图 API，则实现自己的 JS 入口与 Adapter，直接消费 Frame，或通过 SX 接到其他语言实现。核心协议保持相同。依赖图、队列和能力边界都不要求设备运行 Node。
+
+## 6. 第十二个平台如何在仓库外接入
+
+假设新目标 `kiosk` 有 JS 引擎、同步 Canvas 2D、设备键盘与触摸输入。应用仍然渲染原来的 App。平台作者发布一个含两个子路径的 npm 包。以下 `sinex-platform-kiosk` 是示例包名，以下接口为提案。可对照今天已能工作的 [panel 插件](../examples/studio/targets/panel.ts) 与 [Studio 配置](../examples/studio/sinex.config.ts)。
+
+```text
+sinex-platform-kiosk/
+  package.json       exports 显式列出 ./build 和 ./runtime
+  src/build.ts       声明目标、入口与打包方式
+  src/runtime.tsx    将设备事件接到 mountCanvas
+  src/transport.ts   实现受支持的方法与取消
+  tests/             读取设备实际呈现状态并回放契约测试
+```
+
+**应用只登记一次**。以下配置中的 `platforms` 为新增字段。应用保留原来的 `src/App.tsx` 与业务依赖。
+
+```ts
+import { defineConfig } from '@sinex/cli'
+import { kiosk } from 'sinex-platform-kiosk/build'
+
+export default defineConfig({
+  id: 'dev.example.terminal',
+  name: 'Terminal',
+  entry: 'src/App.tsx',
+  platforms: [kiosk],
+})
+```
+
+**平台包的 Node 入口**。复用 CLI 的 JS 打包和资源阶段。这里仅登记 build，额外命令可由驱动复用公共处理器。
+
+```ts
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import type { PlatformDriver } from '@sinex/cli'
+
+export const kiosk: PlatformDriver = {
+  name: 'kiosk',
+  apiVersion: 1,
+  fallback: [],
+  runtimeEntry: 'sinex-platform-kiosk/runtime',
+  async build(plan, ctx) {
+    const home = plan.entries.find((entry) => entry.route === '/')
+    if (!home) throw new Error('Missing kiosk entry')
+    const script = await ctx.bundle({
+      entry: home.source,
+      bootstrap: 'import { start } from ' + JSON.stringify(plan.runtimeEntry) + '; start(App)',
+      format: 'iife',
+    })
+    await writeFile(join(ctx.outDir, 'kiosk.js'), script)
+  },
+}
+```
+
+**设备入口的接线**。`start(App)` 从设备取得 CanvasPort、视口和事件源，创建 `createRuntime(transport)` 并通过 `mountCanvas` 的 options 注入。初始化失败时释放已获得的资源。设备只加载 `kiosk.js` 与资源目录。下面各行都是该平台作者应实现的绑定。
+
+| 设备事件                 | 现有 SDK 接口                                                             | 易错点                                                              |
+| ------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 点击与滚动               | `surface.tap(x,y)`、`surface.scroll(y)`                                   | 点击坐标转为视口逻辑像素，滚动传绝对偏移。Canvas 自行加滚动量做命中 |
+| 获得输入焦点、编辑、确认 | `onInput(field)`、`surface.edit(id,value,sequence)`、`surface.submit(id)` | 组合输入留在设备编辑器，提交时保留节点 ID 与编辑序号                |
+| 旋转、图片完成、下一帧   | `surface.resize(viewport)`、`surface.invalidate()`、`requestFrame(draw)`  | 物理缓冲按 scale 调整，刷新异步排队                                 |
+| 读屏与卸载               | `onCommit(frame,display)`、`surface.unmount()`、`runtime.dispose()`       | 增量同步系统语义。断开输入源并释放该入口创建的 Runtime              |
+
+**扩展成本的检验方法**。用公开 npm 安装的 SDK 与 CLI，在框架仓库外运行 `sinex targets`、`sinex build kiosk`，并对设备回读运行 `verifyAdapter`。删除平台包及其注册后，其他 11 个目标的依赖图和行为保持不变。若需要在核心添加 `if (target === 'kiosk')`，就说明该能力尚未抽到正确的边界。
+
+## 7. 公开 npm、开源与版本兼容
+
+**公开 npm**。沿用现有 [sinex](../packages/sinex/package.json) 和 [@sinex/cli](../packages/cli/package.json) 的包边界。应用把 SDK 放入 dependencies，CLI 放入 devDependencies。独立平台包按需安装，通过 peerDependencies 声明兼容版本，React、SDK 和 CLI 由应用提供。平台作者通过公开 exports 取得类型、构建工具和测试接口，禁止深层导入框架源码。Rust 宿主源码、Cargo.lock、模板和字体继续随 CLI 包分发，只有原生目标调用原生工具链。
+
+**开源可用**。公开核心、内置驱动、宿主、模板、平台接口、测试夹具和本地构建方法。项目根目录及 npm 包附带一致的开源许可文本、SPDX 标识、版权与第三方声明。具体许可证标识以权利人确认的开源条款为准。区分框架代码、生成项目、字体及第三方依赖的再分发义务。使用公开依赖可以构建框架和运行公共契约测试。厂商工具、专属账号和应用签名材料由对应环境提供。
+
+**版本兼容表**。构建生成 `sinex-manifest.json`，记录 target、驱动版本、SDK、CLI、React、reconciler、宿主、协议集合、必需方法和资源摘要。原生载荷可独立替换时，宿主先读取清单再执行 JS。Web 和小程序由同一次构建绑定脚本、模板与资源。首个引入清单的版本对旧版整包做升级测试，旧宿主继续使用原配载荷。
+
+| 契约              | 兼容判定                                                                                                           | 遇到不匹配                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| SDK、CLI 与 React | 初期沿用 CLI 对 SDK 的精确版本配对。现有 React peer 为 `^19.3.0`，reconciler 固定 `0.34.0`，逐组合测试内部 ABI     | 提示实际版本和已验证组合，禁止静默加载另一份 React                               |
+| 平台驱动与模块    | driver apiVersion 必须被 CLI 支持，模块方法按版本匹配，必需实现均须存在                                            | 在生成工程前报告缺少的目标、方法与版本                                           |
+| Frame 与 SX       | Frame v1 是语义契约。SX01 为普通帧，SX02 增加范围，SX03 增加覆盖区间。要求载荷可能输出的格式集合包含于宿主解码集合 | 只支持 SX01 的宿主拒绝可能产生 SX03 的应用。新布局增加新魔数，先扩读端再启用写端 |
+| 模板与字段表      | 生成模板、页面写入端以及分包共享相同的字段表版本                                                                   | 列索引改变时一起重建所有相关产物，旧缓存不能混用                                 |
+
+发布到 npm 前，用 `npm pack` 的实际文件在空目录安装，检查 exports、类型、模板、原生源码与许可文件。使用受控发布身份将两个包公开发布，校验 registry 中精确版本的完整性并从仓库外重新安装。两个包均可用且独立应用通过后再更新默认推荐版本。应用可按锁文件回到上一组兼容版本。新增公开 API 走向后兼容版本，破坏性改动提供弃用期、迁移示例和对应版本的契约测试。
+
+## 8. 从当前代码迁移到目标结构
+
+每一步同时保留全部内置平台的回归覆盖。按模块依赖顺序迁移，先固定外部行为，再替换内部实现。
+
+| 顺序           | 改动范围                                                                                                                                                                                          | 验证架构是否成立                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| A 固化契约     | 复用 [adapterTrace 与 verifyAdapter](../packages/sinex/src/conformance.tsx#L74-L175)，加入输入逆序、权限撤销、迟到回复、重复卸载与错误帧                                                          | 同一轨迹对比各适配器回读的逻辑树。非 JS 宿主按 SX 字节回放。另验真实像素、输入法和读屏                         |
+| B 收敛构建     | 新建 registry 和 plan，改造 commands、portable、variants、watch、[probe](../packages/cli/src/probe.ts)、verify 与 RN 目标选择                                                                     | 11 个目标、已有 miniPrograms、panel 和 snapshot 全部从同一注册表派发。无重复目标，原有命令与文件优先级保持一致 |
+| C 隔离运行时   | 将 [renderer.ts 的 web 默认分支](../packages/sinex/src/renderer.ts#L119-L133) 下移到宿主装配入口。保留现有公开工厂的默认行为，内部渲染路径只接收已装配的依赖。原生模块表先接管现有存储和可选 HTTP | 同一应用可以替换 Transport 而不改绘制逻辑。两个挂载点的输入、取消、回复与卸载互不干扰                          |
+| D 验证可扩展性 | 外部作者用本地 npm 归档按第六节接入新设备，另以一个自定义方言验证分包，以独立原生模块验证权限                                                                                                     | 外部工程只依赖公开接口。现有 11 个目标继续通过契约，新增目标不修改核心和 CLI 命令分派                          |
+| E 公开分发     | 补齐 exports、开源材料、兼容清单与 npm 发布流程                                                                                                                                                   | 外部应用从公开 npm 安装、构建、升级和回退。平台作者在独立仓库运行同一套契约测试                                |
+
+**现有验证入口**。仓库根目录的 [scripts](../package.json) 提供 `npm run check`、`npm test`、`npm run test:rust`、`npm run test:pack`、`npm run test:e2e` 和 `npm run sinex -- verify --json`。现有 `verify` 只在模拟环境回放固定探针。新增的跨目标验证必须把模拟回放、厂商编译、真实设备交互分开记录。每个目标都需有对应的设备结果，才能据此声明兼容。
